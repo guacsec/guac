@@ -616,7 +616,7 @@ func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
 		if vulnerability.Affects != nil {
 			for _, affect := range *vulnerability.Affects {
 				vi, err := c.getAffectedPackages(ctx, vuln, vd, affect)
-				if vi == nil || err != nil {
+				if err != nil {
 					return fmt.Errorf("failed to get affected packages for vulnerability %s - %v", vulnerability.ID, err)
 				}
 				foundVexIngest = append(foundVexIngest, vi...)
