@@ -66,6 +66,7 @@ func TestParser(t *testing.T) {
 				CertifyLegal: &generated.CertifyLegalInputSpec{
 					DiscoveredLicense: "Apache-2.0",
 					DeclaredLicense:   "Apache-2.0",
+					Attribution:       "Copyright 2005-2006 Tim Fennell,Copyright 1999-2012 Apache Software Foundation,Copyright 1999-2005 The Apache Software Foundation",
 					Justification:     "Retrieved from ClearlyDefined",
 					TimeScanned:       tm,
 				},
