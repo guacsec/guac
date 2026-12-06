@@ -63,8 +63,8 @@ type githubCollector struct {
 	owner             string
 	repo              string
 	// lastIngestedRun records, per workflow id, the run already sent downstream.
-	lastIngestedRun   map[int64]int64
-	Metrics           metrics.MetricCollector
+	lastIngestedRun map[int64]int64
+	Metrics         metrics.MetricCollector
 }
 
 type Config struct {
