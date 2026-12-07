@@ -20,7 +20,6 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
-	"slices"
 	"strings"
 	"time"
 
@@ -473,7 +472,8 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 		}
 	}
 
-	var directDependencies, indirectDependencies []string
+	rootRef := c.cdxBom.Metadata.Component.BOMRef
+	reachable := c.reachablePackageRefs(rootRef)
 	accountForPackages := map[string]bool{}
 
 	// Note: some sboms do not account for all packages via c.cdxBom.Dependencies.
@@ -488,9 +488,9 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 			continue
 		}
 		accountForPackages[deps.Ref] = true
-		if deps.Ref == c.cdxBom.Metadata.Component.BOMRef {
+		if deps.Ref == rootRef {
 			dependencyType = model.DependencyTypeDirect
-		} else if slices.Contains(directDependencies, deps.Ref) || slices.Contains(indirectDependencies, deps.Ref) {
+		} else if reachable[deps.Ref] {
 			dependencyType = model.DependencyTypeIndirect
 		} else {
 			p, err := common.GetIsDep(topLevelPkgs[0], currPkg, []*model.PkgInputSpec{}, "top-level package GUAC heuristic connecting to each file/package", model.DependencyTypeUnknown)
@@ -514,15 +514,9 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 						}
 						if p != nil {
 							preds.IsDependency = append(preds.IsDependency, *p)
-							switch dependencyType {
-							case model.DependencyTypeDirect:
-								directDependencies = append(directDependencies, depPkgRef)
-							case model.DependencyTypeIndirect:
-								indirectDependencies = append(indirectDependencies, depPkgRef)
-							}
 						}
 
-						if deps.Ref != c.cdxBom.Metadata.Component.BOMRef {
+						if deps.Ref != rootRef {
 							justificationStr := "CDX BOM Dependency"
 							if dependencyType == model.DependencyTypeUnknown {
 								justificationStr = "top-level package GUAC heuristic connecting to each file/package"
@@ -550,6 +544,31 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	preds.IsDependency = append(preds.IsDependency, common.CreateTopLevelIsDeps(topLevelPkgs[0], c.packagePackages, nil, "top-level package GUAC heuristic connecting to each file/package")...)
 
 	return preds
+}
+
+// reachablePackageRefs follows declared edges from the root independently of BOM entry order.
+func (c *cyclonedxParser) reachablePackageRefs(rootRef string) map[string]bool {
+	children := make(map[string][]string, len(*c.cdxBom.Dependencies))
+	for _, dep := range *c.cdxBom.Dependencies {
+		if dep.Dependencies != nil {
+			children[dep.Ref] = append(children[dep.Ref], (*dep.Dependencies)...)
+		}
+	}
+
+	reachable := map[string]bool{rootRef: true}
+	pending := []string{rootRef}
+	for len(pending) > 0 {
+		last := len(pending) - 1
+		ref := pending[last]
+		pending = pending[:last]
+		for _, child := range children[ref] {
+			if _, exists := c.packagePackages[child]; exists && !reachable[child] {
+				reachable[child] = true
+				pending = append(pending, child)
+			}
+		}
+	}
+	return reachable
 }
 
 func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {

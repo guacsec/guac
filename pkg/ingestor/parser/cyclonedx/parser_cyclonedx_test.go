@@ -18,6 +18,7 @@ package cyclonedx
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 
 	cdx "github.com/CycloneDX/cyclonedx-go"
@@ -249,6 +250,69 @@ func Test_cyclonedxParser(t *testing.T) {
 			preds := s.GetPredicates(ctx)
 			if d := cmp.Diff(tt.wantPredicates, preds, testdata.IngestPredicatesCmpOpts...); len(d) != 0 {
 				t.Errorf("cyclondx.GetPredicate mismatch values (+got, -expected): %s", d)
+			}
+		})
+	}
+}
+
+func TestDependencyClassificationIgnoresCycloneDXEntryOrder(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	components := []cdx.Component{
+		{BOMRef: "app", Type: cdx.ComponentTypeApplication, Name: "app", PackageURL: "pkg:npm/app@1.0.0"},
+		{BOMRef: "a", Type: cdx.ComponentTypeLibrary, Name: "a", PackageURL: "pkg:npm/a@1.0.0"},
+		{BOMRef: "b", Type: cdx.ComponentTypeLibrary, Name: "b", PackageURL: "pkg:npm/b@1.0.0"},
+		{BOMRef: "c", Type: cdx.ComponentTypeLibrary, Name: "c", PackageURL: "pkg:npm/c@1.0.0"},
+		{BOMRef: "disconnected", Type: cdx.ComponentTypeLibrary, Name: "disconnected", PackageURL: "pkg:npm/disconnected@1.0.0"},
+	}
+	dependencies := []cdx.Dependency{
+		{Ref: "app", Dependencies: &[]string{"a"}},
+		{Ref: "a", Dependencies: &[]string{"b"}},
+		{Ref: "b", Dependencies: &[]string{"c"}},
+		{Ref: "c", Dependencies: &[]string{}},
+	}
+	reversed := slices.Clone(dependencies)
+	slices.Reverse(reversed)
+	type edge struct {
+		from, to string
+		kind     model.DependencyType
+	}
+	want := map[edge]int{
+		{"app", "a", model.DependencyTypeDirect}:             1,
+		{"a", "b", model.DependencyTypeDirect}:               1,
+		{"b", "c", model.DependencyTypeDirect}:               1,
+		{"app", "b", model.DependencyTypeIndirect}:           1,
+		{"app", "c", model.DependencyTypeIndirect}:           1,
+		{"app", "disconnected", model.DependencyTypeUnknown}: 1,
+	}
+	for _, tt := range []struct {
+		name         string
+		dependencies []cdx.Dependency
+	}{
+		{name: "root first", dependencies: dependencies},
+		{name: "root last", dependencies: reversed},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			bom := cdx.NewBOM()
+			bom.Metadata = &cdx.Metadata{Component: &components[0]}
+			libraries := components[1:]
+			bom.Components = &libraries
+			bom.Dependencies = &tt.dependencies
+			blob, err := json.Marshal(bom)
+			if err != nil {
+				t.Fatal(err)
+			}
+			parser := NewCycloneDXParser()
+			if err := parser.Parse(ctx, &processor.Document{
+				Blob: blob, Format: processor.FormatJSON, Type: processor.DocumentCycloneDX,
+			}); err != nil {
+				t.Fatal(err)
+			}
+			got := map[edge]int{}
+			for _, dep := range parser.GetPredicates(ctx).IsDependency {
+				got[edge{dep.Pkg.Name, dep.DepPkg.Name, dep.IsDependency.DependencyType}]++
+			}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("dependency edges (-want +got):\n%s", diff)
 			}
 		})
 	}
