@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _CertifyLegal_id(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyLegal_subject(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _CertifyLegal_subject(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type PackageOrSource does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "PackageOrSource")
 }
 
 func (ec *executionContext) _CertifyLegal_declaredLicense(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -97,7 +96,7 @@ func (ec *executionContext) _CertifyLegal_declaredLicense(ctx context.Context, f
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_declaredLicense(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegal_declaredLicenses(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -156,7 +155,7 @@ func (ec *executionContext) _CertifyLegal_discoveredLicense(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_discoveredLicense(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegal_discoveredLicenses(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -215,7 +214,7 @@ func (ec *executionContext) _CertifyLegal_attribution(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_attribution(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegal_justification(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -240,7 +239,7 @@ func (ec *executionContext) _CertifyLegal_justification(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegal_timeScanned(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -265,7 +264,7 @@ func (ec *executionContext) _CertifyLegal_timeScanned(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_timeScanned(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "Time")
 }
 
 func (ec *executionContext) _CertifyLegal_origin(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -290,7 +289,7 @@ func (ec *executionContext) _CertifyLegal_origin(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegal_collector(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -315,7 +314,7 @@ func (ec *executionContext) _CertifyLegal_collector(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegal_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegal) (ret graphql.Marshaler) {
@@ -340,7 +339,7 @@ func (ec *executionContext) _CertifyLegal_documentRef(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegal_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegal", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyLegalConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegalConnection) (ret graphql.Marshaler) {
@@ -365,7 +364,7 @@ func (ec *executionContext) _CertifyLegalConnection_totalCount(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegalConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegalConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegalConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _CertifyLegalConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegalConnection) (ret graphql.Marshaler) {
@@ -458,7 +457,7 @@ func (ec *executionContext) _CertifyLegalEdge_cursor(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_CertifyLegalEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyLegalEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyLegalEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyLegalEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.CertifyLegalEdge) (ret graphql.Marshaler) {
@@ -578,6 +577,18 @@ func (ec *executionContext) unmarshalInputCertifyLegalInputSpec(ctx context.Cont
 	return it, nil
 }
 
+// UnmarshalCertifyLegalInputSpec unmarshals raw into the CertifyLegalInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCertifyLegalInputSpec(ctx context.Context, raw any) (model.CertifyLegalInputSpec, error) {
+	var out model.CertifyLegalInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CertifyLegalInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputCertifyLegalSpec(ctx context.Context, obj any) (model.CertifyLegalSpec, error) {
 	var it model.CertifyLegalSpec
 	if obj == nil {
@@ -685,6 +696,18 @@ func (ec *executionContext) unmarshalInputCertifyLegalSpec(ctx context.Context, 
 	return it, nil
 }
 
+// UnmarshalCertifyLegalSpec unmarshals raw into the CertifyLegalSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCertifyLegalSpec(ctx context.Context, raw any) (model.CertifyLegalSpec, error) {
+	var out model.CertifyLegalSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CertifyLegalSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -699,8 +722,7 @@ func (ec *executionContext) _CertifyLegal(ctx context.Context, sel ast.Selection
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyLegalImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -774,14 +796,10 @@ func (ec *executionContext) _CertifyLegal(ctx context.Context, sel ast.Selection
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -792,8 +810,7 @@ func (ec *executionContext) _CertifyLegalConnection(ctx context.Context, sel ast
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyLegalConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -822,14 +839,10 @@ func (ec *executionContext) _CertifyLegalConnection(ctx context.Context, sel ast
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -840,8 +853,7 @@ func (ec *executionContext) _CertifyLegalEdge(ctx context.Context, sel ast.Selec
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyLegalEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -865,14 +877,10 @@ func (ec *executionContext) _CertifyLegalEdge(ctx context.Context, sel ast.Selec
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -899,9 +907,7 @@ func (ec *executionContext) marshalNCertifyLegal2ᚕᚖgithubᚗcomᚋguacsecᚋ
 
 func (ec *executionContext) marshalNCertifyLegal2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyLegal(ctx context.Context, sel ast.SelectionSet, v *model.CertifyLegal) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyLegal!")
 		return graphql.Null
 	}
 	return ec._CertifyLegal(ctx, sel, v)
@@ -925,9 +931,7 @@ func (ec *executionContext) marshalNCertifyLegalEdge2ᚕᚖgithubᚗcomᚋguacse
 
 func (ec *executionContext) marshalNCertifyLegalEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyLegalEdge(ctx context.Context, sel ast.SelectionSet, v *model.CertifyLegalEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyLegalEdge!")
 		return graphql.Null
 	}
 	return ec._CertifyLegalEdge(ctx, sel, v)

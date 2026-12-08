@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _HasSBOM_id(ctx context.Context, field graphql.Colle
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasSBOM_subject(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _HasSBOM_subject(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type PackageOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "PackageOrArtifact")
 }
 
 func (ec *executionContext) _HasSBOM_uri(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -97,7 +96,7 @@ func (ec *executionContext) _HasSBOM_uri(ctx context.Context, field graphql.Coll
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_uri(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_algorithm(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -122,7 +121,7 @@ func (ec *executionContext) _HasSBOM_algorithm(ctx context.Context, field graphq
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_algorithm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_digest(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -147,7 +146,7 @@ func (ec *executionContext) _HasSBOM_digest(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_digest(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_downloadLocation(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -172,7 +171,7 @@ func (ec *executionContext) _HasSBOM_downloadLocation(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_downloadLocation(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_knownSince(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -197,7 +196,7 @@ func (ec *executionContext) _HasSBOM_knownSince(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_knownSince(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "Time")
 }
 
 func (ec *executionContext) _HasSBOM_origin(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -222,7 +221,7 @@ func (ec *executionContext) _HasSBOM_origin(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_collector(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -247,7 +246,7 @@ func (ec *executionContext) _HasSBOM_collector(ctx context.Context, field graphq
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -272,7 +271,7 @@ func (ec *executionContext) _HasSBOM_documentRef(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSBOM_includedSoftware(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -297,7 +296,7 @@ func (ec *executionContext) _HasSBOM_includedSoftware(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOM_includedSoftware(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, errors.New("field of type PackageOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOM", field, false, false, "PackageOrArtifact")
 }
 
 func (ec *executionContext) _HasSBOM_includedDependencies(ctx context.Context, field graphql.CollectedField, obj *model.HasSbom) (ret graphql.Marshaler) {
@@ -390,7 +389,7 @@ func (ec *executionContext) _HasSBOMConnection_totalCount(ctx context.Context, f
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOMConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOMConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOMConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _HasSBOMConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.HasSBOMConnection) (ret graphql.Marshaler) {
@@ -483,7 +482,7 @@ func (ec *executionContext) _HasSBOMEdge_cursor(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_HasSBOMEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSBOMEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSBOMEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasSBOMEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.HasSBOMEdge) (ret graphql.Marshaler) {
@@ -575,6 +574,18 @@ func (ec *executionContext) unmarshalInputHasSBOMIncludesInputSpec(ctx context.C
 	return it, nil
 }
 
+// UnmarshalHasSBOMIncludesInputSpec unmarshals raw into the HasSBOMIncludesInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasSBOMIncludesInputSpec(ctx context.Context, raw any) (model.HasSBOMIncludesInputSpec, error) {
+	var out model.HasSBOMIncludesInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasSBOMIncludesInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputHasSBOMInputSpec(ctx context.Context, obj any) (model.HasSBOMInputSpec, error) {
 	var it model.HasSBOMInputSpec
 	if obj == nil {
@@ -652,6 +663,18 @@ func (ec *executionContext) unmarshalInputHasSBOMInputSpec(ctx context.Context, 
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalHasSBOMInputSpec unmarshals raw into the HasSBOMInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasSBOMInputSpec(ctx context.Context, raw any) (model.HasSBOMInputSpec, error) {
+	var out model.HasSBOMInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasSBOMInputSpec", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputHasSBOMSpec(ctx context.Context, obj any) (model.HasSBOMSpec, error) {
@@ -768,6 +791,18 @@ func (ec *executionContext) unmarshalInputHasSBOMSpec(ctx context.Context, obj a
 	return it, nil
 }
 
+// UnmarshalHasSBOMSpec unmarshals raw into the HasSBOMSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasSBOMSpec(ctx context.Context, raw any) (model.HasSBOMSpec, error) {
+	var out model.HasSBOMSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasSBOMSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -782,8 +817,7 @@ func (ec *executionContext) _HasSBOM(ctx context.Context, sel ast.SelectionSet, 
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSBOMImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -862,14 +896,10 @@ func (ec *executionContext) _HasSBOM(ctx context.Context, sel ast.SelectionSet, 
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -880,8 +910,7 @@ func (ec *executionContext) _HasSBOMConnection(ctx context.Context, sel ast.Sele
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSBOMConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -910,14 +939,10 @@ func (ec *executionContext) _HasSBOMConnection(ctx context.Context, sel ast.Sele
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -928,8 +953,7 @@ func (ec *executionContext) _HasSBOMEdge(ctx context.Context, sel ast.SelectionS
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSBOMEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -953,14 +977,10 @@ func (ec *executionContext) _HasSBOMEdge(ctx context.Context, sel ast.SelectionS
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -987,9 +1007,7 @@ func (ec *executionContext) marshalNHasSBOM2ᚕᚖgithubᚗcomᚋguacsecᚋguac�
 
 func (ec *executionContext) marshalNHasSBOM2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasSbom(ctx context.Context, sel ast.SelectionSet, v *model.HasSbom) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasSBOM!")
 		return graphql.Null
 	}
 	return ec._HasSBOM(ctx, sel, v)
@@ -1013,9 +1031,7 @@ func (ec *executionContext) marshalNHasSBOMEdge2ᚕᚖgithubᚗcomᚋguacsecᚋg
 
 func (ec *executionContext) marshalNHasSBOMEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasSBOMEdge(ctx context.Context, sel ast.SelectionSet, v *model.HasSBOMEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasSBOMEdge!")
 		return graphql.Null
 	}
 	return ec._HasSBOMEdge(ctx, sel, v)

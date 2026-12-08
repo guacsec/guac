@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _HasMetadata_id(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasMetadata_subject(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _HasMetadata_subject(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type PackageSourceOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "PackageSourceOrArtifact")
 }
 
 func (ec *executionContext) _HasMetadata_key(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -97,7 +96,7 @@ func (ec *executionContext) _HasMetadata_key(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_key(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasMetadata_value(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -122,7 +121,7 @@ func (ec *executionContext) _HasMetadata_value(ctx context.Context, field graphq
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_value(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasMetadata_timestamp(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -147,7 +146,7 @@ func (ec *executionContext) _HasMetadata_timestamp(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_timestamp(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "Time")
 }
 
 func (ec *executionContext) _HasMetadata_justification(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -172,7 +171,7 @@ func (ec *executionContext) _HasMetadata_justification(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasMetadata_origin(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -197,7 +196,7 @@ func (ec *executionContext) _HasMetadata_origin(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasMetadata_collector(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -222,7 +221,7 @@ func (ec *executionContext) _HasMetadata_collector(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasMetadata_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadata) (ret graphql.Marshaler) {
@@ -247,7 +246,7 @@ func (ec *executionContext) _HasMetadata_documentRef(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadata_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasMetadataConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadataConnection) (ret graphql.Marshaler) {
@@ -272,7 +271,7 @@ func (ec *executionContext) _HasMetadataConnection_totalCount(ctx context.Contex
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadataConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadataConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadataConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _HasMetadataConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadataConnection) (ret graphql.Marshaler) {
@@ -365,7 +364,7 @@ func (ec *executionContext) _HasMetadataEdge_cursor(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_HasMetadataEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasMetadataEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasMetadataEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasMetadataEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.HasMetadataEdge) (ret graphql.Marshaler) {
@@ -478,6 +477,18 @@ func (ec *executionContext) unmarshalInputHasMetadataInputSpec(ctx context.Conte
 	return it, nil
 }
 
+// UnmarshalHasMetadataInputSpec unmarshals raw into the HasMetadataInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasMetadataInputSpec(ctx context.Context, raw any) (model.HasMetadataInputSpec, error) {
+	var out model.HasMetadataInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasMetadataInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputHasMetadataSpec(ctx context.Context, obj any) (model.HasMetadataSpec, error) {
 	var it model.HasMetadataSpec
 	if obj == nil {
@@ -564,6 +575,18 @@ func (ec *executionContext) unmarshalInputHasMetadataSpec(ctx context.Context, o
 	return it, nil
 }
 
+// UnmarshalHasMetadataSpec unmarshals raw into the HasMetadataSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasMetadataSpec(ctx context.Context, raw any) (model.HasMetadataSpec, error) {
+	var out model.HasMetadataSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasMetadataSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -578,8 +601,7 @@ func (ec *executionContext) _HasMetadata(ctx context.Context, sel ast.SelectionS
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasMetadataImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -638,14 +660,10 @@ func (ec *executionContext) _HasMetadata(ctx context.Context, sel ast.SelectionS
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -656,8 +674,7 @@ func (ec *executionContext) _HasMetadataConnection(ctx context.Context, sel ast.
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasMetadataConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -686,14 +703,10 @@ func (ec *executionContext) _HasMetadataConnection(ctx context.Context, sel ast.
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -704,8 +717,7 @@ func (ec *executionContext) _HasMetadataEdge(ctx context.Context, sel ast.Select
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasMetadataEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -729,14 +741,10 @@ func (ec *executionContext) _HasMetadataEdge(ctx context.Context, sel ast.Select
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -763,9 +771,7 @@ func (ec *executionContext) marshalNHasMetadata2ᚕᚖgithubᚗcomᚋguacsecᚋg
 
 func (ec *executionContext) marshalNHasMetadata2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasMetadata(ctx context.Context, sel ast.SelectionSet, v *model.HasMetadata) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasMetadata!")
 		return graphql.Null
 	}
 	return ec._HasMetadata(ctx, sel, v)
@@ -789,9 +795,7 @@ func (ec *executionContext) marshalNHasMetadataEdge2ᚕᚖgithubᚗcomᚋguacsec
 
 func (ec *executionContext) marshalNHasMetadataEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasMetadataEdge(ctx context.Context, sel ast.SelectionSet, v *model.HasMetadataEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasMetadataEdge!")
 		return graphql.Null
 	}
 	return ec._HasMetadataEdge(ctx, sel, v)

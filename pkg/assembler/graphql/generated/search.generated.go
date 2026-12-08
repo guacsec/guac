@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -46,7 +45,7 @@ func (ec *executionContext) _FindSoftwareConnection_totalCount(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_FindSoftwareConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("FindSoftwareConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("FindSoftwareConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _FindSoftwareConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.FindSoftwareConnection) (ret graphql.Marshaler) {
@@ -139,7 +138,7 @@ func (ec *executionContext) _SoftwareEdge_cursor(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_SoftwareEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SoftwareEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("SoftwareEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _SoftwareEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.SoftwareEdge) (ret graphql.Marshaler) {
@@ -164,7 +163,7 @@ func (ec *executionContext) _SoftwareEdge_node(ctx context.Context, field graphq
 	)
 }
 func (ec *executionContext) fieldContext_SoftwareEdge_node(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SoftwareEdge", field, false, false, errors.New("field of type PackageSourceOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("SoftwareEdge", field, false, false, "PackageSourceOrArtifact")
 }
 
 // endregion **************************** field.gotpl *****************************
@@ -185,8 +184,7 @@ func (ec *executionContext) _FindSoftwareConnection(ctx context.Context, sel ast
 	fields := graphql.CollectFields(ec.OperationContext, sel, findSoftwareConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -215,14 +213,10 @@ func (ec *executionContext) _FindSoftwareConnection(ctx context.Context, sel ast
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -233,8 +227,7 @@ func (ec *executionContext) _SoftwareEdge(ctx context.Context, sel ast.Selection
 	fields := graphql.CollectFields(ec.OperationContext, sel, softwareEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -258,14 +251,10 @@ func (ec *executionContext) _SoftwareEdge(ctx context.Context, sel ast.Selection
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -302,9 +291,7 @@ func (ec *executionContext) marshalNSoftwareEdge2ᚕᚖgithubᚗcomᚋguacsecᚋ
 
 func (ec *executionContext) marshalNSoftwareEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSoftwareEdge(ctx context.Context, sel ast.SelectionSet, v *model.SoftwareEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SoftwareEdge!")
 		return graphql.Null
 	}
 	return ec._SoftwareEdge(ctx, sel, v)
