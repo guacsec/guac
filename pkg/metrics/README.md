@@ -32,7 +32,7 @@ More details are available here:
 Prometheus metrics are available on many cli tools using the
 `enable-prometheus` option. This starts an http server (if not already started)
 and serves metrics on the `/metrics` endpoint. Custom metrics are available for
-those GUAC packages that are manaully instrumented. The instructions for adding
+those GUAC packages that are manually instrumented. The instructions for adding
 manual instrumentation to other GUAC packages is described below:
 
 ### Usage
