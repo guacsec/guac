@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _CertifyScorecard_id(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_CertifyScorecard_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyScorecard", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyScorecard", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyScorecard_source(ctx context.Context, field graphql.CollectedField, obj *model.CertifyScorecard) (ret graphql.Marshaler) {
@@ -140,7 +139,7 @@ func (ec *executionContext) _CertifyScorecardConnection_totalCount(ctx context.C
 	)
 }
 func (ec *executionContext) fieldContext_CertifyScorecardConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyScorecardConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyScorecardConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _CertifyScorecardConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.CertifyScorecardConnection) (ret graphql.Marshaler) {
@@ -233,7 +232,7 @@ func (ec *executionContext) _CertifyScorecardEdge_cursor(ctx context.Context, fi
 	)
 }
 func (ec *executionContext) fieldContext_CertifyScorecardEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyScorecardEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyScorecardEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyScorecardEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.CertifyScorecardEdge) (ret graphql.Marshaler) {
@@ -326,7 +325,7 @@ func (ec *executionContext) _Scorecard_aggregateScore(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_aggregateScore(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type Float does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "Float")
 }
 
 func (ec *executionContext) _Scorecard_timeScanned(ctx context.Context, field graphql.CollectedField, obj *model.Scorecard) (ret graphql.Marshaler) {
@@ -351,7 +350,7 @@ func (ec *executionContext) _Scorecard_timeScanned(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_timeScanned(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "Time")
 }
 
 func (ec *executionContext) _Scorecard_scorecardVersion(ctx context.Context, field graphql.CollectedField, obj *model.Scorecard) (ret graphql.Marshaler) {
@@ -376,7 +375,7 @@ func (ec *executionContext) _Scorecard_scorecardVersion(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_scorecardVersion(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "String")
 }
 
 func (ec *executionContext) _Scorecard_scorecardCommit(ctx context.Context, field graphql.CollectedField, obj *model.Scorecard) (ret graphql.Marshaler) {
@@ -401,7 +400,7 @@ func (ec *executionContext) _Scorecard_scorecardCommit(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_scorecardCommit(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "String")
 }
 
 func (ec *executionContext) _Scorecard_origin(ctx context.Context, field graphql.CollectedField, obj *model.Scorecard) (ret graphql.Marshaler) {
@@ -426,7 +425,7 @@ func (ec *executionContext) _Scorecard_origin(ctx context.Context, field graphql
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "String")
 }
 
 func (ec *executionContext) _Scorecard_collector(ctx context.Context, field graphql.CollectedField, obj *model.Scorecard) (ret graphql.Marshaler) {
@@ -451,7 +450,7 @@ func (ec *executionContext) _Scorecard_collector(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "String")
 }
 
 func (ec *executionContext) _Scorecard_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.Scorecard) (ret graphql.Marshaler) {
@@ -476,7 +475,7 @@ func (ec *executionContext) _Scorecard_documentRef(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_Scorecard_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Scorecard", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("Scorecard", field, false, false, "String")
 }
 
 func (ec *executionContext) _ScorecardCheck_check(ctx context.Context, field graphql.CollectedField, obj *model.ScorecardCheck) (ret graphql.Marshaler) {
@@ -501,7 +500,7 @@ func (ec *executionContext) _ScorecardCheck_check(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_ScorecardCheck_check(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("ScorecardCheck", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("ScorecardCheck", field, false, false, "String")
 }
 
 func (ec *executionContext) _ScorecardCheck_score(ctx context.Context, field graphql.CollectedField, obj *model.ScorecardCheck) (ret graphql.Marshaler) {
@@ -526,7 +525,7 @@ func (ec *executionContext) _ScorecardCheck_score(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_ScorecardCheck_score(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("ScorecardCheck", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("ScorecardCheck", field, false, false, "Int")
 }
 
 // endregion **************************** field.gotpl *****************************
@@ -630,6 +629,18 @@ func (ec *executionContext) unmarshalInputCertifyScorecardSpec(ctx context.Conte
 	return it, nil
 }
 
+// UnmarshalCertifyScorecardSpec unmarshals raw into the CertifyScorecardSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCertifyScorecardSpec(ctx context.Context, raw any) (model.CertifyScorecardSpec, error) {
+	var out model.CertifyScorecardSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CertifyScorecardSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputScorecardCheckInputSpec(ctx context.Context, obj any) (model.ScorecardCheckInputSpec, error) {
 	var it model.ScorecardCheckInputSpec
 	if obj == nil {
@@ -667,6 +678,18 @@ func (ec *executionContext) unmarshalInputScorecardCheckInputSpec(ctx context.Co
 	return it, nil
 }
 
+// UnmarshalScorecardCheckInputSpec unmarshals raw into the ScorecardCheckInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalScorecardCheckInputSpec(ctx context.Context, raw any) (model.ScorecardCheckInputSpec, error) {
+	var out model.ScorecardCheckInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ScorecardCheckInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputScorecardCheckSpec(ctx context.Context, obj any) (model.ScorecardCheckSpec, error) {
 	var it model.ScorecardCheckSpec
 	if obj == nil {
@@ -702,6 +725,18 @@ func (ec *executionContext) unmarshalInputScorecardCheckSpec(ctx context.Context
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalScorecardCheckSpec unmarshals raw into the ScorecardCheckSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalScorecardCheckSpec(ctx context.Context, raw any) (model.ScorecardCheckSpec, error) {
+	var out model.ScorecardCheckSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ScorecardCheckSpec", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputScorecardInputSpec(ctx context.Context, obj any) (model.ScorecardInputSpec, error) {
@@ -783,6 +818,18 @@ func (ec *executionContext) unmarshalInputScorecardInputSpec(ctx context.Context
 	return it, nil
 }
 
+// UnmarshalScorecardInputSpec unmarshals raw into the ScorecardInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalScorecardInputSpec(ctx context.Context, raw any) (model.ScorecardInputSpec, error) {
+	var out model.ScorecardInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "ScorecardInputSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -797,8 +844,7 @@ func (ec *executionContext) _CertifyScorecard(ctx context.Context, sel ast.Selec
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyScorecardImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -827,14 +873,10 @@ func (ec *executionContext) _CertifyScorecard(ctx context.Context, sel ast.Selec
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -845,8 +887,7 @@ func (ec *executionContext) _CertifyScorecardConnection(ctx context.Context, sel
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyScorecardConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -875,14 +916,10 @@ func (ec *executionContext) _CertifyScorecardConnection(ctx context.Context, sel
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -893,8 +930,7 @@ func (ec *executionContext) _CertifyScorecardEdge(ctx context.Context, sel ast.S
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyScorecardEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -918,14 +954,10 @@ func (ec *executionContext) _CertifyScorecardEdge(ctx context.Context, sel ast.S
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -936,8 +968,7 @@ func (ec *executionContext) _Scorecard(ctx context.Context, sel ast.SelectionSet
 	fields := graphql.CollectFields(ec.OperationContext, sel, scorecardImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -991,14 +1022,10 @@ func (ec *executionContext) _Scorecard(ctx context.Context, sel ast.SelectionSet
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1009,8 +1036,7 @@ func (ec *executionContext) _ScorecardCheck(ctx context.Context, sel ast.Selecti
 	fields := graphql.CollectFields(ec.OperationContext, sel, scorecardCheckImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1034,14 +1060,10 @@ func (ec *executionContext) _ScorecardCheck(ctx context.Context, sel ast.Selecti
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1068,9 +1090,7 @@ func (ec *executionContext) marshalNCertifyScorecard2ᚕᚖgithubᚗcomᚋguacse
 
 func (ec *executionContext) marshalNCertifyScorecard2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyScorecard(ctx context.Context, sel ast.SelectionSet, v *model.CertifyScorecard) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyScorecard!")
 		return graphql.Null
 	}
 	return ec._CertifyScorecard(ctx, sel, v)
@@ -1094,9 +1114,7 @@ func (ec *executionContext) marshalNCertifyScorecardEdge2ᚕᚖgithubᚗcomᚋgu
 
 func (ec *executionContext) marshalNCertifyScorecardEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyScorecardEdge(ctx context.Context, sel ast.SelectionSet, v *model.CertifyScorecardEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyScorecardEdge!")
 		return graphql.Null
 	}
 	return ec._CertifyScorecardEdge(ctx, sel, v)
@@ -1109,9 +1127,7 @@ func (ec *executionContext) unmarshalNCertifyScorecardSpec2githubᚗcomᚋguacse
 
 func (ec *executionContext) marshalNScorecard2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐScorecard(ctx context.Context, sel ast.SelectionSet, v *model.Scorecard) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "Scorecard!")
 		return graphql.Null
 	}
 	return ec._Scorecard(ctx, sel, v)
@@ -1135,9 +1151,7 @@ func (ec *executionContext) marshalNScorecardCheck2ᚕᚖgithubᚗcomᚋguacsec�
 
 func (ec *executionContext) marshalNScorecardCheck2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐScorecardCheck(ctx context.Context, sel ast.SelectionSet, v *model.ScorecardCheck) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "ScorecardCheck!")
 		return graphql.Null
 	}
 	return ec._ScorecardCheck(ctx, sel, v)
@@ -1200,9 +1214,7 @@ func (ec *executionContext) marshalNTime2timeᚐTime(ctx context.Context, sel as
 	_ = sel
 	res := graphql.MarshalTime(v)
 	if res == graphql.Null {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullFromMarshaler(ctx, "Time!")
 	}
 	return res
 }

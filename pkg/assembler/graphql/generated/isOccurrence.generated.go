@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"math"
 	"strconv"
@@ -47,7 +46,7 @@ func (ec *executionContext) _IsOccurrence_id(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrence_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, "ID")
 }
 
 func (ec *executionContext) _IsOccurrence_subject(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrence) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _IsOccurrence_subject(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrence_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, errors.New("field of type PackageOrSource does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, "PackageOrSource")
 }
 
 func (ec *executionContext) _IsOccurrence_artifact(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrence) (ret graphql.Marshaler) {
@@ -131,7 +130,7 @@ func (ec *executionContext) _IsOccurrence_justification(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrence_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsOccurrence_origin(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrence) (ret graphql.Marshaler) {
@@ -156,7 +155,7 @@ func (ec *executionContext) _IsOccurrence_origin(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrence_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsOccurrence_collector(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrence) (ret graphql.Marshaler) {
@@ -181,7 +180,7 @@ func (ec *executionContext) _IsOccurrence_collector(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrence_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsOccurrence_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrence) (ret graphql.Marshaler) {
@@ -206,7 +205,7 @@ func (ec *executionContext) _IsOccurrence_documentRef(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrence_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrence", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsOccurrenceConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrenceConnection) (ret graphql.Marshaler) {
@@ -231,7 +230,7 @@ func (ec *executionContext) _IsOccurrenceConnection_totalCount(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrenceConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrenceConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrenceConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _IsOccurrenceConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrenceConnection) (ret graphql.Marshaler) {
@@ -324,7 +323,7 @@ func (ec *executionContext) _IsOccurrenceEdge_cursor(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_IsOccurrenceEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsOccurrenceEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("IsOccurrenceEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _IsOccurrenceEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.IsOccurrenceEdge) (ret graphql.Marshaler) {
@@ -416,6 +415,18 @@ func (ec *executionContext) unmarshalInputIsOccurrenceInputSpec(ctx context.Cont
 	return it, nil
 }
 
+// UnmarshalIsOccurrenceInputSpec unmarshals raw into the IsOccurrenceInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalIsOccurrenceInputSpec(ctx context.Context, raw any) (model.IsOccurrenceInputSpec, error) {
+	var out model.IsOccurrenceInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "IsOccurrenceInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputIsOccurrenceSpec(ctx context.Context, obj any) (model.IsOccurrenceSpec, error) {
 	var it model.IsOccurrenceSpec
 	if obj == nil {
@@ -488,6 +499,18 @@ func (ec *executionContext) unmarshalInputIsOccurrenceSpec(ctx context.Context, 
 	return it, nil
 }
 
+// UnmarshalIsOccurrenceSpec unmarshals raw into the IsOccurrenceSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalIsOccurrenceSpec(ctx context.Context, raw any) (model.IsOccurrenceSpec, error) {
+	var out model.IsOccurrenceSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "IsOccurrenceSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputPackageOrSourceInput(ctx context.Context, obj any) (model.PackageOrSourceInput, error) {
 	var it model.PackageOrSourceInput
 	if obj == nil {
@@ -523,6 +546,18 @@ func (ec *executionContext) unmarshalInputPackageOrSourceInput(ctx context.Conte
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalPackageOrSourceInput unmarshals raw into the PackageOrSourceInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPackageOrSourceInput(ctx context.Context, raw any) (model.PackageOrSourceInput, error) {
+	var out model.PackageOrSourceInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PackageOrSourceInput", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputPackageOrSourceInputs(ctx context.Context, obj any) (model.PackageOrSourceInputs, error) {
@@ -562,6 +597,18 @@ func (ec *executionContext) unmarshalInputPackageOrSourceInputs(ctx context.Cont
 	return it, nil
 }
 
+// UnmarshalPackageOrSourceInputs unmarshals raw into the PackageOrSourceInputs input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPackageOrSourceInputs(ctx context.Context, raw any) (model.PackageOrSourceInputs, error) {
+	var out model.PackageOrSourceInputs
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PackageOrSourceInputs", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputPackageOrSourceSpec(ctx context.Context, obj any) (model.PackageOrSourceSpec, error) {
 	var it model.PackageOrSourceSpec
 	if obj == nil {
@@ -597,6 +644,18 @@ func (ec *executionContext) unmarshalInputPackageOrSourceSpec(ctx context.Contex
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalPackageOrSourceSpec unmarshals raw into the PackageOrSourceSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPackageOrSourceSpec(ctx context.Context, raw any) (model.PackageOrSourceSpec, error) {
+	var out model.PackageOrSourceSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PackageOrSourceSpec", raw, &out)
+	return out, err
 }
 
 // endregion **************************** input.gotpl *****************************
@@ -640,8 +699,7 @@ func (ec *executionContext) _IsOccurrence(ctx context.Context, sel ast.Selection
 	fields := graphql.CollectFields(ec.OperationContext, sel, isOccurrenceImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -690,14 +748,10 @@ func (ec *executionContext) _IsOccurrence(ctx context.Context, sel ast.Selection
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -708,8 +762,7 @@ func (ec *executionContext) _IsOccurrenceConnection(ctx context.Context, sel ast
 	fields := graphql.CollectFields(ec.OperationContext, sel, isOccurrenceConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -738,14 +791,10 @@ func (ec *executionContext) _IsOccurrenceConnection(ctx context.Context, sel ast
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -756,8 +805,7 @@ func (ec *executionContext) _IsOccurrenceEdge(ctx context.Context, sel ast.Selec
 	fields := graphql.CollectFields(ec.OperationContext, sel, isOccurrenceEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -781,14 +829,10 @@ func (ec *executionContext) _IsOccurrenceEdge(ctx context.Context, sel ast.Selec
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -815,9 +859,7 @@ func (ec *executionContext) marshalNIsOccurrence2ᚕᚖgithubᚗcomᚋguacsecᚋ
 
 func (ec *executionContext) marshalNIsOccurrence2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐIsOccurrence(ctx context.Context, sel ast.SelectionSet, v *model.IsOccurrence) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "IsOccurrence!")
 		return graphql.Null
 	}
 	return ec._IsOccurrence(ctx, sel, v)
@@ -841,9 +883,7 @@ func (ec *executionContext) marshalNIsOccurrenceEdge2ᚕᚖgithubᚗcomᚋguacse
 
 func (ec *executionContext) marshalNIsOccurrenceEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐIsOccurrenceEdge(ctx context.Context, sel ast.SelectionSet, v *model.IsOccurrenceEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "IsOccurrenceEdge!")
 		return graphql.Null
 	}
 	return ec._IsOccurrenceEdge(ctx, sel, v)
@@ -885,9 +925,7 @@ func (ec *executionContext) unmarshalNIsOccurrenceSpec2ᚖgithubᚗcomᚋguacsec
 
 func (ec *executionContext) marshalNPackageOrSource2githubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐPackageOrSource(ctx context.Context, sel ast.SelectionSet, v model.PackageOrSource) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "PackageOrSource!")
 		return graphql.Null
 	}
 	return ec._PackageOrSource(ctx, sel, v)

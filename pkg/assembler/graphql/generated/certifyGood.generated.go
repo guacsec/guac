@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _CertifyGood_id(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyGood_subject(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGood) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _CertifyGood_subject(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type PackageSourceOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "PackageSourceOrArtifact")
 }
 
 func (ec *executionContext) _CertifyGood_justification(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGood) (ret graphql.Marshaler) {
@@ -97,7 +96,7 @@ func (ec *executionContext) _CertifyGood_justification(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyGood_knownSince(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGood) (ret graphql.Marshaler) {
@@ -122,7 +121,7 @@ func (ec *executionContext) _CertifyGood_knownSince(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_knownSince(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "Time")
 }
 
 func (ec *executionContext) _CertifyGood_origin(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGood) (ret graphql.Marshaler) {
@@ -147,7 +146,7 @@ func (ec *executionContext) _CertifyGood_origin(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyGood_collector(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGood) (ret graphql.Marshaler) {
@@ -172,7 +171,7 @@ func (ec *executionContext) _CertifyGood_collector(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyGood_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGood) (ret graphql.Marshaler) {
@@ -197,7 +196,7 @@ func (ec *executionContext) _CertifyGood_documentRef(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGood_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGood", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyGoodConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGoodConnection) (ret graphql.Marshaler) {
@@ -222,7 +221,7 @@ func (ec *executionContext) _CertifyGoodConnection_totalCount(ctx context.Contex
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGoodConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGoodConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGoodConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _CertifyGoodConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGoodConnection) (ret graphql.Marshaler) {
@@ -315,7 +314,7 @@ func (ec *executionContext) _CertifyGoodEdge_cursor(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_CertifyGoodEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyGoodEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyGoodEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyGoodEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.CertifyGoodEdge) (ret graphql.Marshaler) {
@@ -414,6 +413,18 @@ func (ec *executionContext) unmarshalInputCertifyGoodInputSpec(ctx context.Conte
 	return it, nil
 }
 
+// UnmarshalCertifyGoodInputSpec unmarshals raw into the CertifyGoodInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCertifyGoodInputSpec(ctx context.Context, raw any) (model.CertifyGoodInputSpec, error) {
+	var out model.CertifyGoodInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CertifyGoodInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputCertifyGoodSpec(ctx context.Context, obj any) (model.CertifyGoodSpec, error) {
 	var it model.CertifyGoodSpec
 	if obj == nil {
@@ -486,6 +497,18 @@ func (ec *executionContext) unmarshalInputCertifyGoodSpec(ctx context.Context, o
 	return it, nil
 }
 
+// UnmarshalCertifyGoodSpec unmarshals raw into the CertifyGoodSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCertifyGoodSpec(ctx context.Context, raw any) (model.CertifyGoodSpec, error) {
+	var out model.CertifyGoodSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CertifyGoodSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -500,8 +523,7 @@ func (ec *executionContext) _CertifyGood(ctx context.Context, sel ast.SelectionS
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyGoodImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -550,14 +572,10 @@ func (ec *executionContext) _CertifyGood(ctx context.Context, sel ast.SelectionS
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -568,8 +586,7 @@ func (ec *executionContext) _CertifyGoodConnection(ctx context.Context, sel ast.
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyGoodConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -598,14 +615,10 @@ func (ec *executionContext) _CertifyGoodConnection(ctx context.Context, sel ast.
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -616,8 +629,7 @@ func (ec *executionContext) _CertifyGoodEdge(ctx context.Context, sel ast.Select
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyGoodEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -641,14 +653,10 @@ func (ec *executionContext) _CertifyGoodEdge(ctx context.Context, sel ast.Select
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -675,9 +683,7 @@ func (ec *executionContext) marshalNCertifyGood2ᚕᚖgithubᚗcomᚋguacsecᚋg
 
 func (ec *executionContext) marshalNCertifyGood2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyGood(ctx context.Context, sel ast.SelectionSet, v *model.CertifyGood) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyGood!")
 		return graphql.Null
 	}
 	return ec._CertifyGood(ctx, sel, v)
@@ -701,9 +707,7 @@ func (ec *executionContext) marshalNCertifyGoodEdge2ᚕᚖgithubᚗcomᚋguacsec
 
 func (ec *executionContext) marshalNCertifyGoodEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyGoodEdge(ctx context.Context, sel ast.SelectionSet, v *model.CertifyGoodEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyGoodEdge!")
 		return graphql.Null
 	}
 	return ec._CertifyGoodEdge(ctx, sel, v)

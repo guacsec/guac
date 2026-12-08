@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -46,7 +45,7 @@ func (ec *executionContext) _HashEqual_id(ctx context.Context, field graphql.Col
 	)
 }
 func (ec *executionContext) fieldContext_HashEqual_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqual", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqual", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HashEqual_artifacts(ctx context.Context, field graphql.CollectedField, obj *model.HashEqual) (ret graphql.Marshaler) {
@@ -105,7 +104,7 @@ func (ec *executionContext) _HashEqual_justification(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_HashEqual_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _HashEqual_origin(ctx context.Context, field graphql.CollectedField, obj *model.HashEqual) (ret graphql.Marshaler) {
@@ -130,7 +129,7 @@ func (ec *executionContext) _HashEqual_origin(ctx context.Context, field graphql
 	)
 }
 func (ec *executionContext) fieldContext_HashEqual_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _HashEqual_collector(ctx context.Context, field graphql.CollectedField, obj *model.HashEqual) (ret graphql.Marshaler) {
@@ -155,7 +154,7 @@ func (ec *executionContext) _HashEqual_collector(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_HashEqual_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _HashEqual_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.HashEqual) (ret graphql.Marshaler) {
@@ -180,7 +179,7 @@ func (ec *executionContext) _HashEqual_documentRef(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_HashEqual_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _HashEqualConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.HashEqualConnection) (ret graphql.Marshaler) {
@@ -205,7 +204,7 @@ func (ec *executionContext) _HashEqualConnection_totalCount(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_HashEqualConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqualConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqualConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _HashEqualConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.HashEqualConnection) (ret graphql.Marshaler) {
@@ -298,7 +297,7 @@ func (ec *executionContext) _HashEqualEdge_cursor(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_HashEqualEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HashEqualEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HashEqualEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HashEqualEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.HashEqualEdge) (ret graphql.Marshaler) {
@@ -390,6 +389,18 @@ func (ec *executionContext) unmarshalInputHashEqualInputSpec(ctx context.Context
 	return it, nil
 }
 
+// UnmarshalHashEqualInputSpec unmarshals raw into the HashEqualInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHashEqualInputSpec(ctx context.Context, raw any) (model.HashEqualInputSpec, error) {
+	var out model.HashEqualInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HashEqualInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputHashEqualSpec(ctx context.Context, obj any) (model.HashEqualSpec, error) {
 	var it model.HashEqualSpec
 	if obj == nil {
@@ -455,6 +466,18 @@ func (ec *executionContext) unmarshalInputHashEqualSpec(ctx context.Context, obj
 	return it, nil
 }
 
+// UnmarshalHashEqualSpec unmarshals raw into the HashEqualSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHashEqualSpec(ctx context.Context, raw any) (model.HashEqualSpec, error) {
+	var out model.HashEqualSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HashEqualSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -469,8 +492,7 @@ func (ec *executionContext) _HashEqual(ctx context.Context, sel ast.SelectionSet
 	fields := graphql.CollectFields(ec.OperationContext, sel, hashEqualImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -514,14 +536,10 @@ func (ec *executionContext) _HashEqual(ctx context.Context, sel ast.SelectionSet
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -532,8 +550,7 @@ func (ec *executionContext) _HashEqualConnection(ctx context.Context, sel ast.Se
 	fields := graphql.CollectFields(ec.OperationContext, sel, hashEqualConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -562,14 +579,10 @@ func (ec *executionContext) _HashEqualConnection(ctx context.Context, sel ast.Se
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -580,8 +593,7 @@ func (ec *executionContext) _HashEqualEdge(ctx context.Context, sel ast.Selectio
 	fields := graphql.CollectFields(ec.OperationContext, sel, hashEqualEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -605,14 +617,10 @@ func (ec *executionContext) _HashEqualEdge(ctx context.Context, sel ast.Selectio
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -639,9 +647,7 @@ func (ec *executionContext) marshalNHashEqual2ᚕᚖgithubᚗcomᚋguacsecᚋgua
 
 func (ec *executionContext) marshalNHashEqual2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHashEqual(ctx context.Context, sel ast.SelectionSet, v *model.HashEqual) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HashEqual!")
 		return graphql.Null
 	}
 	return ec._HashEqual(ctx, sel, v)
@@ -665,9 +671,7 @@ func (ec *executionContext) marshalNHashEqualEdge2ᚕᚖgithubᚗcomᚋguacsec�
 
 func (ec *executionContext) marshalNHashEqualEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHashEqualEdge(ctx context.Context, sel ast.SelectionSet, v *model.HashEqualEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HashEqualEdge!")
 		return graphql.Null
 	}
 	return ec._HashEqualEdge(ctx, sel, v)
