@@ -160,14 +160,15 @@ func (p *intotoSBOMParser) GetPredicates(ctx context.Context) *assembler.IngestP
 	}
 
 	topLevel := preds.HasSBOM
+	sbomOccurrences := preds.IsOccurrence
 	for _, art := range p.subjects {
 		for _, hasSBOM := range topLevel {
 			if hasSBOM.Artifact != nil && sameArtifact(hasSBOM.Artifact, art) {
 				continue
 			}
-			if hasSBOM.Pkg != nil {
+			for _, pkg := range topLevelPkgs(hasSBOM, sbomOccurrences) {
 				preds.IsOccurrence = append(preds.IsOccurrence, assembler.IsOccurrenceIngest{
-					Pkg:      hasSBOM.Pkg,
+					Pkg:      pkg,
 					Artifact: art,
 					IsOccurrence: &generated.IsOccurrenceInputSpec{
 						Justification: subjectJustification,
@@ -184,6 +185,25 @@ func (p *intotoSBOMParser) GetPredicates(ctx context.Context) *assembler.IngestP
 		}
 	}
 	return preds
+}
+
+// topLevelPkgs returns the packages the SBOM describes. SBOMs of containers
+// (e.g. CycloneDX with an OCI digest) put the HasSBOM on the artifact, so the
+// package is taken from the SBOM's own IsOccurrence for that artifact.
+func topLevelPkgs(hasSBOM assembler.HasSBOMIngest, occurrences []assembler.IsOccurrenceIngest) []*generated.PkgInputSpec {
+	if hasSBOM.Pkg != nil {
+		return []*generated.PkgInputSpec{hasSBOM.Pkg}
+	}
+	if hasSBOM.Artifact == nil {
+		return nil
+	}
+	var pkgs []*generated.PkgInputSpec
+	for _, o := range occurrences {
+		if o.Pkg != nil && o.Artifact != nil && sameArtifact(o.Artifact, hasSBOM.Artifact) {
+			pkgs = append(pkgs, o.Pkg)
+		}
+	}
+	return pkgs
 }
 
 func sameArtifact(a, b *generated.ArtifactInputSpec) bool {
