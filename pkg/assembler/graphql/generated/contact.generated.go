@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _PointOfContact_id(ctx context.Context, field graphq
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "ID")
 }
 
 func (ec *executionContext) _PointOfContact_subject(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _PointOfContact_subject(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type PackageSourceOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "PackageSourceOrArtifact")
 }
 
 func (ec *executionContext) _PointOfContact_email(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -97,7 +96,7 @@ func (ec *executionContext) _PointOfContact_email(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_email(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "String")
 }
 
 func (ec *executionContext) _PointOfContact_info(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -122,7 +121,7 @@ func (ec *executionContext) _PointOfContact_info(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_info(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "String")
 }
 
 func (ec *executionContext) _PointOfContact_since(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -147,7 +146,7 @@ func (ec *executionContext) _PointOfContact_since(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_since(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "Time")
 }
 
 func (ec *executionContext) _PointOfContact_justification(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -172,7 +171,7 @@ func (ec *executionContext) _PointOfContact_justification(ctx context.Context, f
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "String")
 }
 
 func (ec *executionContext) _PointOfContact_origin(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -197,7 +196,7 @@ func (ec *executionContext) _PointOfContact_origin(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "String")
 }
 
 func (ec *executionContext) _PointOfContact_collector(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -222,7 +221,7 @@ func (ec *executionContext) _PointOfContact_collector(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "String")
 }
 
 func (ec *executionContext) _PointOfContact_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContact) (ret graphql.Marshaler) {
@@ -247,7 +246,7 @@ func (ec *executionContext) _PointOfContact_documentRef(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContact_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContact", field, false, false, "String")
 }
 
 func (ec *executionContext) _PointOfContactConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContactConnection) (ret graphql.Marshaler) {
@@ -272,7 +271,7 @@ func (ec *executionContext) _PointOfContactConnection_totalCount(ctx context.Con
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContactConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContactConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContactConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _PointOfContactConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContactConnection) (ret graphql.Marshaler) {
@@ -365,7 +364,7 @@ func (ec *executionContext) _PointOfContactEdge_cursor(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_PointOfContactEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PointOfContactEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("PointOfContactEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _PointOfContactEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.PointOfContactEdge) (ret graphql.Marshaler) {
@@ -478,6 +477,18 @@ func (ec *executionContext) unmarshalInputPointOfContactInputSpec(ctx context.Co
 	return it, nil
 }
 
+// UnmarshalPointOfContactInputSpec unmarshals raw into the PointOfContactInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPointOfContactInputSpec(ctx context.Context, raw any) (model.PointOfContactInputSpec, error) {
+	var out model.PointOfContactInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PointOfContactInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputPointOfContactSpec(ctx context.Context, obj any) (model.PointOfContactSpec, error) {
 	var it model.PointOfContactSpec
 	if obj == nil {
@@ -564,6 +575,18 @@ func (ec *executionContext) unmarshalInputPointOfContactSpec(ctx context.Context
 	return it, nil
 }
 
+// UnmarshalPointOfContactSpec unmarshals raw into the PointOfContactSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPointOfContactSpec(ctx context.Context, raw any) (model.PointOfContactSpec, error) {
+	var out model.PointOfContactSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PointOfContactSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -578,8 +601,7 @@ func (ec *executionContext) _PointOfContact(ctx context.Context, sel ast.Selecti
 	fields := graphql.CollectFields(ec.OperationContext, sel, pointOfContactImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -638,14 +660,10 @@ func (ec *executionContext) _PointOfContact(ctx context.Context, sel ast.Selecti
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -656,8 +674,7 @@ func (ec *executionContext) _PointOfContactConnection(ctx context.Context, sel a
 	fields := graphql.CollectFields(ec.OperationContext, sel, pointOfContactConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -686,14 +703,10 @@ func (ec *executionContext) _PointOfContactConnection(ctx context.Context, sel a
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -704,8 +717,7 @@ func (ec *executionContext) _PointOfContactEdge(ctx context.Context, sel ast.Sel
 	fields := graphql.CollectFields(ec.OperationContext, sel, pointOfContactEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -729,14 +741,10 @@ func (ec *executionContext) _PointOfContactEdge(ctx context.Context, sel ast.Sel
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -763,9 +771,7 @@ func (ec *executionContext) marshalNPointOfContact2ᚕᚖgithubᚗcomᚋguacsec�
 
 func (ec *executionContext) marshalNPointOfContact2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐPointOfContact(ctx context.Context, sel ast.SelectionSet, v *model.PointOfContact) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "PointOfContact!")
 		return graphql.Null
 	}
 	return ec._PointOfContact(ctx, sel, v)
@@ -789,9 +795,7 @@ func (ec *executionContext) marshalNPointOfContactEdge2ᚕᚖgithubᚗcomᚋguac
 
 func (ec *executionContext) marshalNPointOfContactEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐPointOfContactEdge(ctx context.Context, sel ast.SelectionSet, v *model.PointOfContactEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "PointOfContactEdge!")
 		return graphql.Null
 	}
 	return ec._PointOfContactEdge(ctx, sel, v)

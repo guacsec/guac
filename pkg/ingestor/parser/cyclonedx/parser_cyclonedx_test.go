@@ -731,6 +731,47 @@ func Test_cyclonedxParser_getComponentPackages(t *testing.T) {
 	}
 }
 
+func TestCycloneDXParserSkipsRangeOnlyAffects(t *testing.T) {
+	doc := &processor.Document{
+		Blob: []byte(`{
+			"bomFormat": "CycloneDX",
+			"specVersion": "1.5",
+			"version": 1,
+			"metadata": {
+				"component": {
+					"bom-ref": "root",
+					"type": "application",
+					"name": "example-app",
+					"version": "1.0.0"
+				}
+			},
+			"vulnerabilities": [{
+				"id": "CVE-2021-44906",
+				"analysis": {"state": "exploitable"},
+				"affects": [{
+					"ref": "urn:cdx:example#minimist",
+					"versions": [{"range": "vers:npm/<1.2.6"}]
+				}]
+			}]
+		}`),
+		Format: processor.FormatJSON,
+		Type:   processor.DocumentCycloneDX,
+	}
+
+	parser := NewCycloneDXParser()
+	err := parser.Parse(logging.WithLogger(context.Background()), doc)
+	if err != nil {
+		t.Fatalf("Parse() error = %v, want nil", err)
+	}
+	predicates := parser.GetPredicates(logging.WithLogger(context.Background()))
+	if len(predicates.Vex) != 0 {
+		t.Fatalf("expected range-only affects entries to be skipped, got %d VEX ingests", len(predicates.Vex))
+	}
+	if len(predicates.CertifyVuln) != 0 {
+		t.Fatalf("expected no certifyVuln ingests for skipped ranges, got %d", len(predicates.CertifyVuln))
+	}
+}
+
 func guacPkgHelper(name string, version string) *model.PkgInputSpec {
 	pkgURL := guacCDXPkgPurl(name, version, "", false)
 	pkg, _ := asmhelpers.PurlToPkg(pkgURL)

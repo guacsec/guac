@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -46,7 +45,7 @@ func (ec *executionContext) _License_id(ctx context.Context, field graphql.Colle
 	)
 }
 func (ec *executionContext) fieldContext_License_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("License", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("License", field, false, false, "ID")
 }
 
 func (ec *executionContext) _License_name(ctx context.Context, field graphql.CollectedField, obj *model.License) (ret graphql.Marshaler) {
@@ -71,7 +70,7 @@ func (ec *executionContext) _License_name(ctx context.Context, field graphql.Col
 	)
 }
 func (ec *executionContext) fieldContext_License_name(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("License", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("License", field, false, false, "String")
 }
 
 func (ec *executionContext) _License_inline(ctx context.Context, field graphql.CollectedField, obj *model.License) (ret graphql.Marshaler) {
@@ -96,7 +95,7 @@ func (ec *executionContext) _License_inline(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_License_inline(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("License", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("License", field, false, false, "String")
 }
 
 func (ec *executionContext) _License_listVersion(ctx context.Context, field graphql.CollectedField, obj *model.License) (ret graphql.Marshaler) {
@@ -121,7 +120,7 @@ func (ec *executionContext) _License_listVersion(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_License_listVersion(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("License", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("License", field, false, false, "String")
 }
 
 func (ec *executionContext) _LicenseConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.LicenseConnection) (ret graphql.Marshaler) {
@@ -146,7 +145,7 @@ func (ec *executionContext) _LicenseConnection_totalCount(ctx context.Context, f
 	)
 }
 func (ec *executionContext) fieldContext_LicenseConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("LicenseConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("LicenseConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _LicenseConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.LicenseConnection) (ret graphql.Marshaler) {
@@ -239,7 +238,7 @@ func (ec *executionContext) _LicenseEdge_cursor(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_LicenseEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("LicenseEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("LicenseEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _LicenseEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.LicenseEdge) (ret graphql.Marshaler) {
@@ -317,6 +316,18 @@ func (ec *executionContext) unmarshalInputIDorLicenseInput(ctx context.Context, 
 	return it, nil
 }
 
+// UnmarshalIDorLicenseInput unmarshals raw into the IDorLicenseInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalIDorLicenseInput(ctx context.Context, raw any) (model.IDorLicenseInput, error) {
+	var out model.IDorLicenseInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "IDorLicenseInput", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputLicenseInputSpec(ctx context.Context, obj any) (model.LicenseInputSpec, error) {
 	var it model.LicenseInputSpec
 	if obj == nil {
@@ -359,6 +370,18 @@ func (ec *executionContext) unmarshalInputLicenseInputSpec(ctx context.Context, 
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalLicenseInputSpec unmarshals raw into the LicenseInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalLicenseInputSpec(ctx context.Context, raw any) (model.LicenseInputSpec, error) {
+	var out model.LicenseInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "LicenseInputSpec", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputLicenseSpec(ctx context.Context, obj any) (model.LicenseSpec, error) {
@@ -412,6 +435,18 @@ func (ec *executionContext) unmarshalInputLicenseSpec(ctx context.Context, obj a
 	return it, nil
 }
 
+// UnmarshalLicenseSpec unmarshals raw into the LicenseSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalLicenseSpec(ctx context.Context, raw any) (model.LicenseSpec, error) {
+	var out model.LicenseSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "LicenseSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -426,8 +461,7 @@ func (ec *executionContext) _License(ctx context.Context, sel ast.SelectionSet, 
 	fields := graphql.CollectFields(ec.OperationContext, sel, licenseImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -461,14 +495,10 @@ func (ec *executionContext) _License(ctx context.Context, sel ast.SelectionSet, 
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -479,8 +509,7 @@ func (ec *executionContext) _LicenseConnection(ctx context.Context, sel ast.Sele
 	fields := graphql.CollectFields(ec.OperationContext, sel, licenseConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -509,14 +538,10 @@ func (ec *executionContext) _LicenseConnection(ctx context.Context, sel ast.Sele
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -527,8 +552,7 @@ func (ec *executionContext) _LicenseEdge(ctx context.Context, sel ast.SelectionS
 	fields := graphql.CollectFields(ec.OperationContext, sel, licenseEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -552,14 +576,10 @@ func (ec *executionContext) _LicenseEdge(ctx context.Context, sel ast.SelectionS
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -619,9 +639,7 @@ func (ec *executionContext) marshalNLicense2ᚕᚖgithubᚗcomᚋguacsecᚋguac�
 
 func (ec *executionContext) marshalNLicense2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐLicense(ctx context.Context, sel ast.SelectionSet, v *model.License) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "License!")
 		return graphql.Null
 	}
 	return ec._License(ctx, sel, v)
@@ -645,9 +663,7 @@ func (ec *executionContext) marshalNLicenseEdge2ᚕᚖgithubᚗcomᚋguacsecᚋg
 
 func (ec *executionContext) marshalNLicenseEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐLicenseEdge(ctx context.Context, sel ast.SelectionSet, v *model.LicenseEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "LicenseEdge!")
 		return graphql.Null
 	}
 	return ec._LicenseEdge(ctx, sel, v)

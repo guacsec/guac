@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _HasSourceAt_id(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAt_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasSourceAt_package(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAt) (ret graphql.Marshaler) {
@@ -140,7 +139,7 @@ func (ec *executionContext) _HasSourceAt_knownSince(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAt_knownSince(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, "Time")
 }
 
 func (ec *executionContext) _HasSourceAt_justification(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAt) (ret graphql.Marshaler) {
@@ -165,7 +164,7 @@ func (ec *executionContext) _HasSourceAt_justification(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAt_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSourceAt_origin(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAt) (ret graphql.Marshaler) {
@@ -190,7 +189,7 @@ func (ec *executionContext) _HasSourceAt_origin(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAt_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSourceAt_collector(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAt) (ret graphql.Marshaler) {
@@ -215,7 +214,7 @@ func (ec *executionContext) _HasSourceAt_collector(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAt_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSourceAt_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAt) (ret graphql.Marshaler) {
@@ -240,7 +239,7 @@ func (ec *executionContext) _HasSourceAt_documentRef(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAt_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAt", field, false, false, "String")
 }
 
 func (ec *executionContext) _HasSourceAtConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAtConnection) (ret graphql.Marshaler) {
@@ -265,7 +264,7 @@ func (ec *executionContext) _HasSourceAtConnection_totalCount(ctx context.Contex
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAtConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAtConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAtConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _HasSourceAtConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAtConnection) (ret graphql.Marshaler) {
@@ -358,7 +357,7 @@ func (ec *executionContext) _HasSourceAtEdge_cursor(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_HasSourceAtEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSourceAtEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSourceAtEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasSourceAtEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.HasSourceAtEdge) (ret graphql.Marshaler) {
@@ -457,6 +456,18 @@ func (ec *executionContext) unmarshalInputHasSourceAtInputSpec(ctx context.Conte
 	return it, nil
 }
 
+// UnmarshalHasSourceAtInputSpec unmarshals raw into the HasSourceAtInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasSourceAtInputSpec(ctx context.Context, raw any) (model.HasSourceAtInputSpec, error) {
+	var out model.HasSourceAtInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasSourceAtInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputHasSourceAtSpec(ctx context.Context, obj any) (model.HasSourceAtSpec, error) {
 	var it model.HasSourceAtSpec
 	if obj == nil {
@@ -536,6 +547,18 @@ func (ec *executionContext) unmarshalInputHasSourceAtSpec(ctx context.Context, o
 	return it, nil
 }
 
+// UnmarshalHasSourceAtSpec unmarshals raw into the HasSourceAtSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasSourceAtSpec(ctx context.Context, raw any) (model.HasSourceAtSpec, error) {
+	var out model.HasSourceAtSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasSourceAtSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -550,8 +573,7 @@ func (ec *executionContext) _HasSourceAt(ctx context.Context, sel ast.SelectionS
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSourceAtImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -605,14 +627,10 @@ func (ec *executionContext) _HasSourceAt(ctx context.Context, sel ast.SelectionS
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -623,8 +641,7 @@ func (ec *executionContext) _HasSourceAtConnection(ctx context.Context, sel ast.
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSourceAtConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -653,14 +670,10 @@ func (ec *executionContext) _HasSourceAtConnection(ctx context.Context, sel ast.
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -671,8 +684,7 @@ func (ec *executionContext) _HasSourceAtEdge(ctx context.Context, sel ast.Select
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSourceAtEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -696,14 +708,10 @@ func (ec *executionContext) _HasSourceAtEdge(ctx context.Context, sel ast.Select
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -730,9 +738,7 @@ func (ec *executionContext) marshalNHasSourceAt2ᚕᚖgithubᚗcomᚋguacsecᚋg
 
 func (ec *executionContext) marshalNHasSourceAt2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasSourceAt(ctx context.Context, sel ast.SelectionSet, v *model.HasSourceAt) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasSourceAt!")
 		return graphql.Null
 	}
 	return ec._HasSourceAt(ctx, sel, v)
@@ -756,9 +762,7 @@ func (ec *executionContext) marshalNHasSourceAtEdge2ᚕᚖgithubᚗcomᚋguacsec
 
 func (ec *executionContext) marshalNHasSourceAtEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasSourceAtEdge(ctx context.Context, sel ast.SelectionSet, v *model.HasSourceAtEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasSourceAtEdge!")
 		return graphql.Null
 	}
 	return ec._HasSourceAtEdge(ctx, sel, v)

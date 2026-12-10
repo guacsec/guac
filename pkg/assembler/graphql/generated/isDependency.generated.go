@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -46,7 +45,7 @@ func (ec *executionContext) _IsDependency_id(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_IsDependency_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependency", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependency", field, false, false, "ID")
 }
 
 func (ec *executionContext) _IsDependency_package(ctx context.Context, field graphql.CollectedField, obj *model.IsDependency) (ret graphql.Marshaler) {
@@ -139,7 +138,7 @@ func (ec *executionContext) _IsDependency_dependencyType(ctx context.Context, fi
 	)
 }
 func (ec *executionContext) fieldContext_IsDependency_dependencyType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependency", field, false, false, errors.New("field of type DependencyType does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependency", field, false, false, "DependencyType")
 }
 
 func (ec *executionContext) _IsDependency_justification(ctx context.Context, field graphql.CollectedField, obj *model.IsDependency) (ret graphql.Marshaler) {
@@ -164,7 +163,7 @@ func (ec *executionContext) _IsDependency_justification(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_IsDependency_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependency", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependency", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsDependency_origin(ctx context.Context, field graphql.CollectedField, obj *model.IsDependency) (ret graphql.Marshaler) {
@@ -189,7 +188,7 @@ func (ec *executionContext) _IsDependency_origin(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_IsDependency_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependency", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependency", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsDependency_collector(ctx context.Context, field graphql.CollectedField, obj *model.IsDependency) (ret graphql.Marshaler) {
@@ -214,7 +213,7 @@ func (ec *executionContext) _IsDependency_collector(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_IsDependency_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependency", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependency", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsDependency_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.IsDependency) (ret graphql.Marshaler) {
@@ -239,7 +238,7 @@ func (ec *executionContext) _IsDependency_documentRef(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_IsDependency_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependency", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependency", field, false, false, "String")
 }
 
 func (ec *executionContext) _IsDependencyConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.IsDependencyConnection) (ret graphql.Marshaler) {
@@ -264,7 +263,7 @@ func (ec *executionContext) _IsDependencyConnection_totalCount(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_IsDependencyConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependencyConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependencyConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _IsDependencyConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.IsDependencyConnection) (ret graphql.Marshaler) {
@@ -357,7 +356,7 @@ func (ec *executionContext) _IsDependencyEdge_cursor(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_IsDependencyEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("IsDependencyEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("IsDependencyEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _IsDependencyEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.IsDependencyEdge) (ret graphql.Marshaler) {
@@ -456,6 +455,18 @@ func (ec *executionContext) unmarshalInputIsDependencyInputSpec(ctx context.Cont
 	return it, nil
 }
 
+// UnmarshalIsDependencyInputSpec unmarshals raw into the IsDependencyInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalIsDependencyInputSpec(ctx context.Context, raw any) (model.IsDependencyInputSpec, error) {
+	var out model.IsDependencyInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "IsDependencyInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputIsDependencySpec(ctx context.Context, obj any) (model.IsDependencySpec, error) {
 	var it model.IsDependencySpec
 	if obj == nil {
@@ -535,6 +546,18 @@ func (ec *executionContext) unmarshalInputIsDependencySpec(ctx context.Context, 
 	return it, nil
 }
 
+// UnmarshalIsDependencySpec unmarshals raw into the IsDependencySpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalIsDependencySpec(ctx context.Context, raw any) (model.IsDependencySpec, error) {
+	var out model.IsDependencySpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "IsDependencySpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -549,8 +572,7 @@ func (ec *executionContext) _IsDependency(ctx context.Context, sel ast.Selection
 	fields := graphql.CollectFields(ec.OperationContext, sel, isDependencyImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -604,14 +626,10 @@ func (ec *executionContext) _IsDependency(ctx context.Context, sel ast.Selection
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -622,8 +640,7 @@ func (ec *executionContext) _IsDependencyConnection(ctx context.Context, sel ast
 	fields := graphql.CollectFields(ec.OperationContext, sel, isDependencyConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -652,14 +669,10 @@ func (ec *executionContext) _IsDependencyConnection(ctx context.Context, sel ast
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -670,8 +683,7 @@ func (ec *executionContext) _IsDependencyEdge(ctx context.Context, sel ast.Selec
 	fields := graphql.CollectFields(ec.OperationContext, sel, isDependencyEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -695,14 +707,10 @@ func (ec *executionContext) _IsDependencyEdge(ctx context.Context, sel ast.Selec
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -739,9 +747,7 @@ func (ec *executionContext) marshalNIsDependency2ᚕᚖgithubᚗcomᚋguacsecᚋ
 
 func (ec *executionContext) marshalNIsDependency2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐIsDependency(ctx context.Context, sel ast.SelectionSet, v *model.IsDependency) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "IsDependency!")
 		return graphql.Null
 	}
 	return ec._IsDependency(ctx, sel, v)
@@ -765,9 +771,7 @@ func (ec *executionContext) marshalNIsDependencyEdge2ᚕᚖgithubᚗcomᚋguacse
 
 func (ec *executionContext) marshalNIsDependencyEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐIsDependencyEdge(ctx context.Context, sel ast.SelectionSet, v *model.IsDependencyEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "IsDependencyEdge!")
 		return graphql.Null
 	}
 	return ec._IsDependencyEdge(ctx, sel, v)

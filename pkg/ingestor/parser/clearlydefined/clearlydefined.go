@@ -122,6 +122,7 @@ func (c *parser) parseClearlyDefined(_ context.Context, s *attestation_license.C
 			CertifyLegal: &generated.CertifyLegalInputSpec{
 				DeclaredLicense:   s.Predicate.Definition.Licensed.Declared,
 				DiscoveredLicense: discoveredLicenseStr,
+				Attribution:       strings.Join(s.Predicate.Definition.Licensed.Facets.Core.Attribution.Parties, ","),
 				Justification:     justification,
 				TimeScanned:       s.Predicate.Metadata.ScannedOn.UTC(),
 			},

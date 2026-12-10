@@ -453,10 +453,6 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	preds.Vex = c.vulnData.vex
 	preds.VulnMetadata = c.vulnData.vulnMetadata
 	preds.CertifyVuln = c.vulnData.certifyVuln
-	if c.cdxBom.Dependencies == nil {
-		return preds
-	}
-
 	// license information
 	for id, cls := range c.packageLegals {
 		for _, cl := range cls {
@@ -472,6 +468,10 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 				preds.CertifyLegal = append(preds.CertifyLegal, cli)
 			}
 		}
+	}
+
+	if c.cdxBom.Dependencies == nil {
+		return preds
 	}
 
 	hasRoot := len(topLevelPkgs) > 0
@@ -651,7 +651,7 @@ func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
 		if vulnerability.Affects != nil {
 			for _, affect := range *vulnerability.Affects {
 				vi, err := c.getAffectedPackages(ctx, vuln, vd, affect)
-				if vi == nil || err != nil {
+				if err != nil {
 					return fmt.Errorf("failed to get affected packages for vulnerability %s - %v", vulnerability.ID, err)
 				}
 				foundVexIngest = append(foundVexIngest, vi...)

@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -46,7 +45,7 @@ func (ec *executionContext) _PkgEqual_id(ctx context.Context, field graphql.Coll
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqual_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, "ID")
 }
 
 func (ec *executionContext) _PkgEqual_packages(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqual) (ret graphql.Marshaler) {
@@ -105,7 +104,7 @@ func (ec *executionContext) _PkgEqual_justification(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqual_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _PkgEqual_origin(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqual) (ret graphql.Marshaler) {
@@ -130,7 +129,7 @@ func (ec *executionContext) _PkgEqual_origin(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqual_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _PkgEqual_collector(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqual) (ret graphql.Marshaler) {
@@ -155,7 +154,7 @@ func (ec *executionContext) _PkgEqual_collector(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqual_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _PkgEqual_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqual) (ret graphql.Marshaler) {
@@ -180,7 +179,7 @@ func (ec *executionContext) _PkgEqual_documentRef(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqual_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _PkgEqualConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqualConnection) (ret graphql.Marshaler) {
@@ -205,7 +204,7 @@ func (ec *executionContext) _PkgEqualConnection_totalCount(ctx context.Context, 
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqualConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqualConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqualConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _PkgEqualConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqualConnection) (ret graphql.Marshaler) {
@@ -298,7 +297,7 @@ func (ec *executionContext) _PkgEqualEdge_cursor(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_PkgEqualEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("PkgEqualEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("PkgEqualEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _PkgEqualEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.PkgEqualEdge) (ret graphql.Marshaler) {
@@ -390,6 +389,18 @@ func (ec *executionContext) unmarshalInputPkgEqualInputSpec(ctx context.Context,
 	return it, nil
 }
 
+// UnmarshalPkgEqualInputSpec unmarshals raw into the PkgEqualInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPkgEqualInputSpec(ctx context.Context, raw any) (model.PkgEqualInputSpec, error) {
+	var out model.PkgEqualInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PkgEqualInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputPkgEqualSpec(ctx context.Context, obj any) (model.PkgEqualSpec, error) {
 	var it model.PkgEqualSpec
 	if obj == nil {
@@ -455,6 +466,18 @@ func (ec *executionContext) unmarshalInputPkgEqualSpec(ctx context.Context, obj 
 	return it, nil
 }
 
+// UnmarshalPkgEqualSpec unmarshals raw into the PkgEqualSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPkgEqualSpec(ctx context.Context, raw any) (model.PkgEqualSpec, error) {
+	var out model.PkgEqualSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PkgEqualSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -469,8 +492,7 @@ func (ec *executionContext) _PkgEqual(ctx context.Context, sel ast.SelectionSet,
 	fields := graphql.CollectFields(ec.OperationContext, sel, pkgEqualImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -514,14 +536,10 @@ func (ec *executionContext) _PkgEqual(ctx context.Context, sel ast.SelectionSet,
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -532,8 +550,7 @@ func (ec *executionContext) _PkgEqualConnection(ctx context.Context, sel ast.Sel
 	fields := graphql.CollectFields(ec.OperationContext, sel, pkgEqualConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -562,14 +579,10 @@ func (ec *executionContext) _PkgEqualConnection(ctx context.Context, sel ast.Sel
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -580,8 +593,7 @@ func (ec *executionContext) _PkgEqualEdge(ctx context.Context, sel ast.Selection
 	fields := graphql.CollectFields(ec.OperationContext, sel, pkgEqualEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -605,14 +617,10 @@ func (ec *executionContext) _PkgEqualEdge(ctx context.Context, sel ast.Selection
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -639,9 +647,7 @@ func (ec *executionContext) marshalNPkgEqual2ᚕᚖgithubᚗcomᚋguacsecᚋguac
 
 func (ec *executionContext) marshalNPkgEqual2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐPkgEqual(ctx context.Context, sel ast.SelectionSet, v *model.PkgEqual) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "PkgEqual!")
 		return graphql.Null
 	}
 	return ec._PkgEqual(ctx, sel, v)
@@ -665,9 +671,7 @@ func (ec *executionContext) marshalNPkgEqualEdge2ᚕᚖgithubᚗcomᚋguacsecᚋ
 
 func (ec *executionContext) marshalNPkgEqualEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐPkgEqualEdge(ctx context.Context, sel ast.SelectionSet, v *model.PkgEqualEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "PkgEqualEdge!")
 		return graphql.Null
 	}
 	return ec._PkgEqualEdge(ctx, sel, v)
