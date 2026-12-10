@@ -166,24 +166,24 @@ guacone reconcile-safety-assertions --gql-addr http://localhost:8080/query \
 
 The command uses the existing `--header-file` authentication option and supports
 cancellation. Each pass paginates through all assertions, including earlier
-matches, to re-evaluate expiry and new digest evidence. A failed assertion
-does not interrupt the rest of the pass. One-shot runs return the collected
-errors. Polling runs log them and retry on the next tick. The same backend
-evaluation can be invoked for one assertion with `reconcileSafetyAssertion(id: ...)`.
+matches, to re-evaluate expiry and new digest evidence. A failed assertion does
+not interrupt the rest of the pass. One-shot runs return the collected errors.
+Polling runs log them and retry on the next tick. The same backend evaluation
+can be invoked for one assertion with `reconcileSafetyAssertion(id: ...)`.
 
-| State       | Meaning                                                                                                            |
-| ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| `PENDING`   | A declared version or required digest observation is missing.                                                      |
+| State       | Meaning                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `PENDING`   | A declared version or required digest observation is missing.                                                                        |
 | `MATCHED`   | Both versioned identities resolve uniquely and any declared digest matches at least one artifact occurrence with the same algorithm. |
-| `AMBIGUOUS` | An exact identity has multiple candidate package versions.                                                         |
-| `INVALID`   | An identity is unsupported or a component digest conflicts.                                                        |
-| `STALE`     | The assertion has expired.                                                                                         |
+| `AMBIGUOUS` | An exact identity has multiple candidate package versions.                                                                           |
+| `INVALID`   | An identity is unsupported or a component digest conflicts.                                                                          |
+| `STALE`     | The assertion has expired.                                                                                                           |
 
 Only `MATCHED` exposes an active binding. A missing digest observation remains
 pending. Observed digests invalidate the binding only when none with the
 declared algorithm match. Repeated runs preserve `resolvedAt` for an unchanged
-binding. Correlation never changes
-`decisionStatus`, reviewer, relevance, or the authored rationale.
+binding. Correlation never changes `decisionStatus`, reviewer, relevance, or the
+authored rationale.
 
 ## Validation
 

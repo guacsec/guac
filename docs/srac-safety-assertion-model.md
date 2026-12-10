@@ -46,7 +46,8 @@ Related work:
 - Use case: [#3256](https://github.com/guacsec/guac/issues/3256)
 - Standalone parser prototype:
   [#3271](https://github.com/guacsec/guac/pull/3271)
-- Safety assertion reconciliation: [`pkg/reconciler/safetyassertion`](../pkg/reconciler/safetyassertion)
+- Safety assertion reconciliation:
+  [`pkg/reconciler/safetyassertion`](../pkg/reconciler/safetyassertion)
 
 ## Goal
 
@@ -73,7 +74,8 @@ requirements for the next iteration:
 1. define the ontology and the client queries before adding generated code;
 2. introduce first-class safety-assertion nouns and relationships rather than
    keeping the permanent model in `HasMetadata`;
-3. use a reconciliation job to resolve assertions when documents arrive out of order; and
+3. use a reconciliation job to resolve assertions when documents arrive out of
+   order; and
 4. implement through GUAC's GraphQL and backend abstractions, with PostgreSQL as
    the first persistence target rather than parser-owned SQL.
 
@@ -187,7 +189,7 @@ Retains the declared product and component identities before graph resolution.
 | `componentDigest`   | Optional algorithm and digest used for correlation       |
 | `correlationStatus` | `PENDING`, `MATCHED`, `AMBIGUOUS`, `INVALID`, or `STALE` |
 | `correlationReason` | Machine-readable and human-readable resolution detail    |
-| `lastEvaluatedAt`   | Last reconciliation time                           |
+| `lastEvaluatedAt`   | Last reconciliation time                                 |
 
 ### SafetyAssertionBinding
 
@@ -201,8 +203,8 @@ Represents the typed, resolved graph relationship.
 | `matchedBy`                 | Identity evidence used for the deterministic match |
 | `resolvedAt`                | Resolution timestamp                               |
 
-The assertion/product/component tuple should be unique so reconciliation reruns are
-idempotent.
+The assertion/product/component tuple should be unique so reconciliation reruns
+are idempotent.
 
 ### SafetyEvidenceReference
 
@@ -245,8 +247,8 @@ The safety assertion reconciler should:
    data, never name-only matching;
 3. create or refresh `SafetyAssertionBinding` records for unique matches;
 4. mark multiple candidates `AMBIGUOUS` without choosing one;
-5. mark malformed identities `INVALID` and mark a digest `INVALID` when
-   observed digests for its algorithm exist but none match;
+5. mark malformed identities `INVALID` and mark a digest `INVALID` when observed
+   digests for its algorithm exist but none match;
 6. keep missing endpoints `PENDING`; and
 7. be safe to run periodically, on demand, or after relevant package ingestion.
 
@@ -445,7 +447,8 @@ avoids coupling parser approval to generated database and GraphQL code.
 - Name-only matching is rejected.
 - A unique deterministic match produces one binding.
 - Multiple valid candidates produce `AMBIGUOUS`, with no arbitrary binding.
-- A digest is marked `INVALID` when the algorithm is observed and none of its recorded artifacts match.
+- A digest is marked `INVALID` when the algorithm is observed and none of its
+  recorded artifacts match.
 - A later package ingestion allows a `PENDING` assertion to become `MATCHED`.
 - Repeated reconciliation runs do not duplicate bindings.
 - Reviewed, approved, or rejected assertions require a reviewer.
