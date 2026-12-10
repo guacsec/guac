@@ -318,6 +318,53 @@ func TestDependencyClassificationIgnoresCycloneDXEntryOrder(t *testing.T) {
 	}
 }
 
+func TestCycloneDXDependenciesWithoutMetadata(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	components := []cdx.Component{
+		{BOMRef: "a", Type: cdx.ComponentTypeLibrary, Name: "a", PackageURL: "pkg:npm/a@1.0.0"},
+		{BOMRef: "b", Type: cdx.ComponentTypeLibrary, Name: "b", PackageURL: "pkg:npm/b@1.0.0"},
+	}
+	for _, tt := range []struct {
+		name         string
+		dependencies []cdx.Dependency
+		wantEdges    int
+	}{
+		{name: "empty dependency list", dependencies: []cdx.Dependency{}},
+		{
+			name:         "declared relationship",
+			dependencies: []cdx.Dependency{{Ref: "a", Dependencies: &[]string{"b"}}},
+			wantEdges:    1,
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			bom := cdx.NewBOM()
+			bom.Components = &components
+			bom.Dependencies = &tt.dependencies
+			blob, err := json.Marshal(bom)
+			if err != nil {
+				t.Fatal(err)
+			}
+			parser := NewCycloneDXParser()
+			if err := parser.Parse(ctx, &processor.Document{
+				Blob: blob, Format: processor.FormatJSON, Type: processor.DocumentCycloneDX,
+			}); err != nil {
+				t.Fatal(err)
+			}
+			preds := parser.GetPredicates(ctx)
+			if len(preds.HasSBOM) != 0 || len(preds.IsDependency) != tt.wantEdges {
+				t.Fatalf("got %d HasSBOM predicates and %d dependency edges, want 0 and %d",
+					len(preds.HasSBOM), len(preds.IsDependency), tt.wantEdges)
+			}
+			for _, dep := range preds.IsDependency {
+				if dep.Pkg.Name != "a" || dep.DepPkg.Name != "b" || dep.IsDependency.DependencyType != model.DependencyTypeDirect {
+					t.Errorf("got %s → %s (%s), want a → b (DIRECT)",
+						dep.Pkg.Name, dep.DepPkg.Name, dep.IsDependency.DependencyType)
+				}
+			}
+		})
+	}
+}
+
 func Test_cyclonedxParser_addRootPackage(t *testing.T) {
 	tests := []struct {
 		name     string

@@ -393,10 +393,12 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	preds := &assembler.IngestPredicates{}
 	var topLevelArts []*model.ArtifactInputSpec
 	var topLevelPkgs []*model.PkgInputSpec
+	var rootRef string
 
 	if c.cdxBom.Metadata != nil && c.cdxBom.Metadata.Component != nil {
+		rootRef = c.cdxBom.Metadata.Component.BOMRef
 		if c.cdxBom.Metadata.Component.Type == cdx.ComponentTypeContainer {
-			if pkgs, exists := c.packagePackages[c.cdxBom.Metadata.Component.BOMRef]; exists {
+			if pkgs, exists := c.packagePackages[rootRef]; exists {
 				topLevelPkgs = append(topLevelPkgs, pkgs...)
 			}
 
@@ -407,13 +409,13 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 				} else {
 					topLevelArts = append(topLevelArts, artInput)
 					// append to packageArtifacts so that isOccurrence is created
-					c.packageArtifacts[c.cdxBom.Metadata.Component.BOMRef] = append(c.packageArtifacts[c.cdxBom.Metadata.Component.BOMRef], artInput)
+					c.packageArtifacts[rootRef] = append(c.packageArtifacts[rootRef], artInput)
 					logger.Infof("getArtInput %v", artInput)
 				}
 			}
 		} else {
-			topLevelArts = c.packageArtifacts[c.cdxBom.Metadata.Component.BOMRef]
-			topLevelPkgs = c.packagePackages[c.cdxBom.Metadata.Component.BOMRef]
+			topLevelArts = c.packageArtifacts[rootRef]
+			topLevelPkgs = c.packagePackages[rootRef]
 		}
 	}
 
@@ -472,8 +474,11 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 		}
 	}
 
-	rootRef := c.cdxBom.Metadata.Component.BOMRef
-	reachable := c.reachablePackageRefs(rootRef)
+	hasRoot := len(topLevelPkgs) > 0
+	var reachable map[string]bool
+	if hasRoot {
+		reachable = c.reachablePackageRefs(rootRef)
+	}
 	accountForPackages := map[string]bool{}
 
 	// Note: some sboms do not account for all packages via c.cdxBom.Dependencies.
@@ -488,11 +493,12 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 			continue
 		}
 		accountForPackages[deps.Ref] = true
-		if deps.Ref == rootRef {
+		switch {
+		case hasRoot && deps.Ref == rootRef:
 			dependencyType = model.DependencyTypeDirect
-		} else if reachable[deps.Ref] {
+		case reachable[deps.Ref]:
 			dependencyType = model.DependencyTypeIndirect
-		} else {
+		case hasRoot:
 			p, err := common.GetIsDep(topLevelPkgs[0], currPkg, []*model.PkgInputSpec{}, "top-level package GUAC heuristic connecting to each file/package", model.DependencyTypeUnknown)
 			if err != nil {
 				logger.Errorf("error generating CycloneDX edge %v", err)
@@ -516,7 +522,7 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 							preds.IsDependency = append(preds.IsDependency, *p)
 						}
 
-						if deps.Ref != rootRef {
+						if hasRoot && deps.Ref != rootRef {
 							justificationStr := "CDX BOM Dependency"
 							if dependencyType == model.DependencyTypeUnknown {
 								justificationStr = "top-level package GUAC heuristic connecting to each file/package"
@@ -534,6 +540,10 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 				}
 			}
 		}
+	}
+
+	if !hasRoot {
+		return preds
 	}
 
 	// remove all accounted for packages from packagePackages map to determine if there are any that still need to be accounted for
