@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"math"
 	"strconv"
@@ -48,7 +47,7 @@ func (ec *executionContext) _CertifyVEXStatement_id(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "ID")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_subject(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -73,7 +72,7 @@ func (ec *executionContext) _CertifyVEXStatement_subject(ctx context.Context, fi
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_subject(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type PackageOrArtifact does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "PackageOrArtifact")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_vulnerability(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -132,7 +131,7 @@ func (ec *executionContext) _CertifyVEXStatement_status(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_status(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type VexStatus does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "VexStatus")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_vexJustification(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -157,7 +156,7 @@ func (ec *executionContext) _CertifyVEXStatement_vexJustification(ctx context.Co
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_vexJustification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type VexJustification does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "VexJustification")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_statement(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -182,7 +181,7 @@ func (ec *executionContext) _CertifyVEXStatement_statement(ctx context.Context, 
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_statement(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_statusNotes(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -207,7 +206,7 @@ func (ec *executionContext) _CertifyVEXStatement_statusNotes(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_statusNotes(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_knownSince(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -232,7 +231,7 @@ func (ec *executionContext) _CertifyVEXStatement_knownSince(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_knownSince(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "Time")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_origin(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -257,7 +256,7 @@ func (ec *executionContext) _CertifyVEXStatement_origin(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_collector(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -282,7 +281,7 @@ func (ec *executionContext) _CertifyVEXStatement_collector(ctx context.Context, 
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "String")
 }
 
 func (ec *executionContext) _CertifyVEXStatement_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.CertifyVEXStatement) (ret graphql.Marshaler) {
@@ -307,7 +306,7 @@ func (ec *executionContext) _CertifyVEXStatement_documentRef(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_CertifyVEXStatement_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("CertifyVEXStatement", field, false, false, "String")
 }
 
 func (ec *executionContext) _VEXConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.VEXConnection) (ret graphql.Marshaler) {
@@ -332,7 +331,7 @@ func (ec *executionContext) _VEXConnection_totalCount(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_VEXConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VEXConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("VEXConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _VEXConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.VEXConnection) (ret graphql.Marshaler) {
@@ -425,7 +424,7 @@ func (ec *executionContext) _VEXEdge_cursor(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_VEXEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VEXEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("VEXEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _VEXEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.VEXEdge) (ret graphql.Marshaler) {
@@ -566,6 +565,18 @@ func (ec *executionContext) unmarshalInputCertifyVEXStatementSpec(ctx context.Co
 	return it, nil
 }
 
+// UnmarshalCertifyVEXStatementSpec unmarshals raw into the CertifyVEXStatementSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalCertifyVEXStatementSpec(ctx context.Context, raw any) (model.CertifyVEXStatementSpec, error) {
+	var out model.CertifyVEXStatementSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "CertifyVEXStatementSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputPackageOrArtifactInput(ctx context.Context, obj any) (model.PackageOrArtifactInput, error) {
 	var it model.PackageOrArtifactInput
 	if obj == nil {
@@ -601,6 +612,18 @@ func (ec *executionContext) unmarshalInputPackageOrArtifactInput(ctx context.Con
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalPackageOrArtifactInput unmarshals raw into the PackageOrArtifactInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPackageOrArtifactInput(ctx context.Context, raw any) (model.PackageOrArtifactInput, error) {
+	var out model.PackageOrArtifactInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PackageOrArtifactInput", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputPackageOrArtifactInputs(ctx context.Context, obj any) (model.PackageOrArtifactInputs, error) {
@@ -640,6 +663,18 @@ func (ec *executionContext) unmarshalInputPackageOrArtifactInputs(ctx context.Co
 	return it, nil
 }
 
+// UnmarshalPackageOrArtifactInputs unmarshals raw into the PackageOrArtifactInputs input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPackageOrArtifactInputs(ctx context.Context, raw any) (model.PackageOrArtifactInputs, error) {
+	var out model.PackageOrArtifactInputs
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PackageOrArtifactInputs", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputPackageOrArtifactSpec(ctx context.Context, obj any) (model.PackageOrArtifactSpec, error) {
 	var it model.PackageOrArtifactSpec
 	if obj == nil {
@@ -675,6 +710,18 @@ func (ec *executionContext) unmarshalInputPackageOrArtifactSpec(ctx context.Cont
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalPackageOrArtifactSpec unmarshals raw into the PackageOrArtifactSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalPackageOrArtifactSpec(ctx context.Context, raw any) (model.PackageOrArtifactSpec, error) {
+	var out model.PackageOrArtifactSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "PackageOrArtifactSpec", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputVexStatementInputSpec(ctx context.Context, obj any) (model.VexStatementInputSpec, error) {
@@ -756,6 +803,18 @@ func (ec *executionContext) unmarshalInputVexStatementInputSpec(ctx context.Cont
 	return it, nil
 }
 
+// UnmarshalVexStatementInputSpec unmarshals raw into the VexStatementInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalVexStatementInputSpec(ctx context.Context, raw any) (model.VexStatementInputSpec, error) {
+	var out model.VexStatementInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "VexStatementInputSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -797,8 +856,7 @@ func (ec *executionContext) _CertifyVEXStatement(ctx context.Context, sel ast.Se
 	fields := graphql.CollectFields(ec.OperationContext, sel, certifyVEXStatementImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -867,14 +925,10 @@ func (ec *executionContext) _CertifyVEXStatement(ctx context.Context, sel ast.Se
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -885,8 +939,7 @@ func (ec *executionContext) _VEXConnection(ctx context.Context, sel ast.Selectio
 	fields := graphql.CollectFields(ec.OperationContext, sel, vEXConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -915,14 +968,10 @@ func (ec *executionContext) _VEXConnection(ctx context.Context, sel ast.Selectio
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -933,8 +982,7 @@ func (ec *executionContext) _VEXEdge(ctx context.Context, sel ast.SelectionSet, 
 	fields := graphql.CollectFields(ec.OperationContext, sel, vEXEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -958,14 +1006,10 @@ func (ec *executionContext) _VEXEdge(ctx context.Context, sel ast.SelectionSet, 
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -992,9 +1036,7 @@ func (ec *executionContext) marshalNCertifyVEXStatement2ᚕᚖgithubᚗcomᚋgua
 
 func (ec *executionContext) marshalNCertifyVEXStatement2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐCertifyVEXStatement(ctx context.Context, sel ast.SelectionSet, v *model.CertifyVEXStatement) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "CertifyVEXStatement!")
 		return graphql.Null
 	}
 	return ec._CertifyVEXStatement(ctx, sel, v)
@@ -1007,9 +1049,7 @@ func (ec *executionContext) unmarshalNCertifyVEXStatementSpec2githubᚗcomᚋgua
 
 func (ec *executionContext) marshalNPackageOrArtifact2githubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐPackageOrArtifact(ctx context.Context, sel ast.SelectionSet, v model.PackageOrArtifact) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "PackageOrArtifact!")
 		return graphql.Null
 	}
 	return ec._PackageOrArtifact(ctx, sel, v)
@@ -1064,9 +1104,7 @@ func (ec *executionContext) marshalNVEXEdge2ᚕᚖgithubᚗcomᚋguacsecᚋguac�
 
 func (ec *executionContext) marshalNVEXEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐVEXEdge(ctx context.Context, sel ast.SelectionSet, v *model.VEXEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "VEXEdge!")
 		return graphql.Null
 	}
 	return ec._VEXEdge(ctx, sel, v)

@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _SafetyAssertion_id(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "ID")
 }
 
 func (ec *executionContext) _SafetyAssertion_assertionId(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -72,7 +71,7 @@ func (ec *executionContext) _SafetyAssertion_assertionId(ctx context.Context, fi
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_assertionId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_safetyRelevance(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -97,7 +96,7 @@ func (ec *executionContext) _SafetyAssertion_safetyRelevance(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_safetyRelevance(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type SafetyRelevance does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "SafetyRelevance")
 }
 
 func (ec *executionContext) _SafetyAssertion_classificationScheme(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -122,7 +121,7 @@ func (ec *executionContext) _SafetyAssertion_classificationScheme(ctx context.Co
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_classificationScheme(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_classificationValue(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -147,7 +146,7 @@ func (ec *executionContext) _SafetyAssertion_classificationValue(ctx context.Con
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_classificationValue(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_rationale(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -172,7 +171,7 @@ func (ec *executionContext) _SafetyAssertion_rationale(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_rationale(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_decisionStatus(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -197,7 +196,7 @@ func (ec *executionContext) _SafetyAssertion_decisionStatus(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_decisionStatus(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type SafetyDecisionStatus does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "SafetyDecisionStatus")
 }
 
 func (ec *executionContext) _SafetyAssertion_reviewer(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -222,7 +221,7 @@ func (ec *executionContext) _SafetyAssertion_reviewer(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_reviewer(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_assertedAt(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -247,7 +246,7 @@ func (ec *executionContext) _SafetyAssertion_assertedAt(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_assertedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "Time")
 }
 
 func (ec *executionContext) _SafetyAssertion_validUntil(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -272,7 +271,7 @@ func (ec *executionContext) _SafetyAssertion_validUntil(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_validUntil(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "Time")
 }
 
 func (ec *executionContext) _SafetyAssertion_target(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -399,7 +398,7 @@ func (ec *executionContext) _SafetyAssertion_sourceAuthority(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_sourceAuthority(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_origin(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -424,7 +423,7 @@ func (ec *executionContext) _SafetyAssertion_origin(ctx context.Context, field g
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_collector(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -449,7 +448,7 @@ func (ec *executionContext) _SafetyAssertion_collector(ctx context.Context, fiel
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -474,7 +473,7 @@ func (ec *executionContext) _SafetyAssertion_documentRef(ctx context.Context, fi
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_documentDigestAlgorithm(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -499,7 +498,7 @@ func (ec *executionContext) _SafetyAssertion_documentDigestAlgorithm(ctx context
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_documentDigestAlgorithm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertion_documentDigest(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertion) (ret graphql.Marshaler) {
@@ -524,7 +523,7 @@ func (ec *executionContext) _SafetyAssertion_documentDigest(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertion_documentDigest(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertion", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionBinding_product(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionBinding) (ret graphql.Marshaler) {
@@ -617,7 +616,7 @@ func (ec *executionContext) _SafetyAssertionBinding_matchedBy(ctx context.Contex
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionBinding_matchedBy(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionBinding", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionBinding", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionBinding_resolvedAt(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionBinding) (ret graphql.Marshaler) {
@@ -642,7 +641,7 @@ func (ec *executionContext) _SafetyAssertionBinding_resolvedAt(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionBinding_resolvedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionBinding", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionBinding", field, false, false, "Time")
 }
 
 func (ec *executionContext) _SafetyAssertionConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionConnection) (ret graphql.Marshaler) {
@@ -667,7 +666,7 @@ func (ec *executionContext) _SafetyAssertionConnection_totalCount(ctx context.Co
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _SafetyAssertionConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionConnection) (ret graphql.Marshaler) {
@@ -760,7 +759,7 @@ func (ec *executionContext) _SafetyAssertionEdge_cursor(ctx context.Context, fie
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _SafetyAssertionEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionEdge) (ret graphql.Marshaler) {
@@ -819,7 +818,7 @@ func (ec *executionContext) _SafetyAssertionTarget_productPurl(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_productPurl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_componentPurl(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -844,7 +843,7 @@ func (ec *executionContext) _SafetyAssertionTarget_componentPurl(ctx context.Con
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_componentPurl(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_componentBomRef(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -869,7 +868,7 @@ func (ec *executionContext) _SafetyAssertionTarget_componentBomRef(ctx context.C
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_componentBomRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_componentDigestAlgorithm(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -894,7 +893,7 @@ func (ec *executionContext) _SafetyAssertionTarget_componentDigestAlgorithm(ctx 
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_componentDigestAlgorithm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_componentDigest(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -919,7 +918,7 @@ func (ec *executionContext) _SafetyAssertionTarget_componentDigest(ctx context.C
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_componentDigest(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_correlationStatus(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -944,7 +943,7 @@ func (ec *executionContext) _SafetyAssertionTarget_correlationStatus(ctx context
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_correlationStatus(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type SafetyCorrelationStatus does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "SafetyCorrelationStatus")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_correlationReason(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -969,7 +968,7 @@ func (ec *executionContext) _SafetyAssertionTarget_correlationReason(ctx context
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_correlationReason(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyAssertionTarget_lastEvaluatedAt(ctx context.Context, field graphql.CollectedField, obj *model.SafetyAssertionTarget) (ret graphql.Marshaler) {
@@ -994,7 +993,7 @@ func (ec *executionContext) _SafetyAssertionTarget_lastEvaluatedAt(ctx context.C
 	)
 }
 func (ec *executionContext) fieldContext_SafetyAssertionTarget_lastEvaluatedAt(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyAssertionTarget", field, false, false, "Time")
 }
 
 func (ec *executionContext) _SafetyEvidenceReference_evidenceId(ctx context.Context, field graphql.CollectedField, obj *model.SafetyEvidenceReference) (ret graphql.Marshaler) {
@@ -1019,7 +1018,7 @@ func (ec *executionContext) _SafetyEvidenceReference_evidenceId(ctx context.Cont
 	)
 }
 func (ec *executionContext) fieldContext_SafetyEvidenceReference_evidenceId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyEvidenceReference_uri(ctx context.Context, field graphql.CollectedField, obj *model.SafetyEvidenceReference) (ret graphql.Marshaler) {
@@ -1044,7 +1043,7 @@ func (ec *executionContext) _SafetyEvidenceReference_uri(ctx context.Context, fi
 	)
 }
 func (ec *executionContext) fieldContext_SafetyEvidenceReference_uri(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyEvidenceReference_digestAlgorithm(ctx context.Context, field graphql.CollectedField, obj *model.SafetyEvidenceReference) (ret graphql.Marshaler) {
@@ -1069,7 +1068,7 @@ func (ec *executionContext) _SafetyEvidenceReference_digestAlgorithm(ctx context
 	)
 }
 func (ec *executionContext) fieldContext_SafetyEvidenceReference_digestAlgorithm(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, "String")
 }
 
 func (ec *executionContext) _SafetyEvidenceReference_digest(ctx context.Context, field graphql.CollectedField, obj *model.SafetyEvidenceReference) (ret graphql.Marshaler) {
@@ -1094,7 +1093,7 @@ func (ec *executionContext) _SafetyEvidenceReference_digest(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_SafetyEvidenceReference_digest(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SafetyEvidenceReference", field, false, false, "String")
 }
 
 // endregion **************************** field.gotpl *****************************
@@ -1271,6 +1270,18 @@ func (ec *executionContext) unmarshalInputSafetyAssertionInputSpec(ctx context.C
 	return it, nil
 }
 
+// UnmarshalSafetyAssertionInputSpec unmarshals raw into the SafetyAssertionInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSafetyAssertionInputSpec(ctx context.Context, raw any) (model.SafetyAssertionInputSpec, error) {
+	var out model.SafetyAssertionInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SafetyAssertionInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputSafetyAssertionSpec(ctx context.Context, obj any) (model.SafetyAssertionSpec, error) {
 	var it model.SafetyAssertionSpec
 	if obj == nil {
@@ -1385,6 +1396,18 @@ func (ec *executionContext) unmarshalInputSafetyAssertionSpec(ctx context.Contex
 	return it, nil
 }
 
+// UnmarshalSafetyAssertionSpec unmarshals raw into the SafetyAssertionSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSafetyAssertionSpec(ctx context.Context, raw any) (model.SafetyAssertionSpec, error) {
+	var out model.SafetyAssertionSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SafetyAssertionSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputSafetyEvidenceReferenceInput(ctx context.Context, obj any) (model.SafetyEvidenceReferenceInput, error) {
 	var it model.SafetyEvidenceReferenceInput
 	if obj == nil {
@@ -1436,6 +1459,18 @@ func (ec *executionContext) unmarshalInputSafetyEvidenceReferenceInput(ctx conte
 	return it, nil
 }
 
+// UnmarshalSafetyEvidenceReferenceInput unmarshals raw into the SafetyEvidenceReferenceInput input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSafetyEvidenceReferenceInput(ctx context.Context, raw any) (model.SafetyEvidenceReferenceInput, error) {
+	var out model.SafetyEvidenceReferenceInput
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SafetyEvidenceReferenceInput", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -1450,8 +1485,7 @@ func (ec *executionContext) _SafetyAssertion(ctx context.Context, sel ast.Select
 	fields := graphql.CollectFields(ec.OperationContext, sel, safetyAssertionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1560,14 +1594,10 @@ func (ec *executionContext) _SafetyAssertion(ctx context.Context, sel ast.Select
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1578,8 +1608,7 @@ func (ec *executionContext) _SafetyAssertionBinding(ctx context.Context, sel ast
 	fields := graphql.CollectFields(ec.OperationContext, sel, safetyAssertionBindingImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1613,14 +1642,10 @@ func (ec *executionContext) _SafetyAssertionBinding(ctx context.Context, sel ast
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1631,8 +1656,7 @@ func (ec *executionContext) _SafetyAssertionConnection(ctx context.Context, sel 
 	fields := graphql.CollectFields(ec.OperationContext, sel, safetyAssertionConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1661,14 +1685,10 @@ func (ec *executionContext) _SafetyAssertionConnection(ctx context.Context, sel 
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1679,8 +1699,7 @@ func (ec *executionContext) _SafetyAssertionEdge(ctx context.Context, sel ast.Se
 	fields := graphql.CollectFields(ec.OperationContext, sel, safetyAssertionEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1704,14 +1723,10 @@ func (ec *executionContext) _SafetyAssertionEdge(ctx context.Context, sel ast.Se
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1722,8 +1737,7 @@ func (ec *executionContext) _SafetyAssertionTarget(ctx context.Context, sel ast.
 	fields := graphql.CollectFields(ec.OperationContext, sel, safetyAssertionTargetImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1777,14 +1791,10 @@ func (ec *executionContext) _SafetyAssertionTarget(ctx context.Context, sel ast.
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1795,8 +1805,7 @@ func (ec *executionContext) _SafetyEvidenceReference(ctx context.Context, sel as
 	fields := graphql.CollectFields(ec.OperationContext, sel, safetyEvidenceReferenceImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1830,14 +1839,10 @@ func (ec *executionContext) _SafetyEvidenceReference(ctx context.Context, sel as
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1864,9 +1869,7 @@ func (ec *executionContext) marshalNSafetyAssertion2ᚕᚖgithubᚗcomᚋguacsec
 
 func (ec *executionContext) marshalNSafetyAssertion2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertion(ctx context.Context, sel ast.SelectionSet, v *model.SafetyAssertion) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SafetyAssertion!")
 		return graphql.Null
 	}
 	return ec._SafetyAssertion(ctx, sel, v)
@@ -1890,9 +1893,7 @@ func (ec *executionContext) marshalNSafetyAssertionEdge2ᚕᚖgithubᚗcomᚋgua
 
 func (ec *executionContext) marshalNSafetyAssertionEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertionEdge(ctx context.Context, sel ast.SelectionSet, v *model.SafetyAssertionEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SafetyAssertionEdge!")
 		return graphql.Null
 	}
 	return ec._SafetyAssertionEdge(ctx, sel, v)
@@ -1910,9 +1911,7 @@ func (ec *executionContext) unmarshalNSafetyAssertionSpec2githubᚗcomᚋguacsec
 
 func (ec *executionContext) marshalNSafetyAssertionTarget2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertionTarget(ctx context.Context, sel ast.SelectionSet, v *model.SafetyAssertionTarget) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SafetyAssertionTarget!")
 		return graphql.Null
 	}
 	return ec._SafetyAssertionTarget(ctx, sel, v)
@@ -1956,9 +1955,7 @@ func (ec *executionContext) marshalNSafetyEvidenceReference2ᚕᚖgithubᚗcom�
 
 func (ec *executionContext) marshalNSafetyEvidenceReference2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyEvidenceReference(ctx context.Context, sel ast.SelectionSet, v *model.SafetyEvidenceReference) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SafetyEvidenceReference!")
 		return graphql.Null
 	}
 	return ec._SafetyEvidenceReference(ctx, sel, v)

@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _HasSLSA_id(ctx context.Context, field graphql.Colle
 	)
 }
 func (ec *executionContext) fieldContext_HasSLSA_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSLSA", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSLSA", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasSLSA_subject(ctx context.Context, field graphql.CollectedField, obj *model.HasSlsa) (ret graphql.Marshaler) {
@@ -140,7 +139,7 @@ func (ec *executionContext) _HasSLSAConnection_totalCount(ctx context.Context, f
 	)
 }
 func (ec *executionContext) fieldContext_HasSLSAConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSLSAConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSLSAConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _HasSLSAConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.HasSLSAConnection) (ret graphql.Marshaler) {
@@ -233,7 +232,7 @@ func (ec *executionContext) _HasSLSAEdge_cursor(ctx context.Context, field graph
 	)
 }
 func (ec *executionContext) fieldContext_HasSLSAEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("HasSLSAEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("HasSLSAEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _HasSLSAEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.HasSLSAEdge) (ret graphql.Marshaler) {
@@ -360,7 +359,7 @@ func (ec *executionContext) _SLSA_buildType(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_buildType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "String")
 }
 
 func (ec *executionContext) _SLSA_slsaPredicate(ctx context.Context, field graphql.CollectedField, obj *model.Slsa) (ret graphql.Marshaler) {
@@ -419,7 +418,7 @@ func (ec *executionContext) _SLSA_slsaVersion(ctx context.Context, field graphql
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_slsaVersion(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "String")
 }
 
 func (ec *executionContext) _SLSA_startedOn(ctx context.Context, field graphql.CollectedField, obj *model.Slsa) (ret graphql.Marshaler) {
@@ -444,7 +443,7 @@ func (ec *executionContext) _SLSA_startedOn(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_startedOn(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "Time")
 }
 
 func (ec *executionContext) _SLSA_finishedOn(ctx context.Context, field graphql.CollectedField, obj *model.Slsa) (ret graphql.Marshaler) {
@@ -469,7 +468,7 @@ func (ec *executionContext) _SLSA_finishedOn(ctx context.Context, field graphql.
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_finishedOn(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "Time")
 }
 
 func (ec *executionContext) _SLSA_origin(ctx context.Context, field graphql.CollectedField, obj *model.Slsa) (ret graphql.Marshaler) {
@@ -494,7 +493,7 @@ func (ec *executionContext) _SLSA_origin(ctx context.Context, field graphql.Coll
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "String")
 }
 
 func (ec *executionContext) _SLSA_collector(ctx context.Context, field graphql.CollectedField, obj *model.Slsa) (ret graphql.Marshaler) {
@@ -519,7 +518,7 @@ func (ec *executionContext) _SLSA_collector(ctx context.Context, field graphql.C
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "String")
 }
 
 func (ec *executionContext) _SLSA_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.Slsa) (ret graphql.Marshaler) {
@@ -544,7 +543,7 @@ func (ec *executionContext) _SLSA_documentRef(ctx context.Context, field graphql
 	)
 }
 func (ec *executionContext) fieldContext_SLSA_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSA", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSA", field, false, false, "String")
 }
 
 func (ec *executionContext) _SLSAPredicate_key(ctx context.Context, field graphql.CollectedField, obj *model.SLSAPredicate) (ret graphql.Marshaler) {
@@ -569,7 +568,7 @@ func (ec *executionContext) _SLSAPredicate_key(ctx context.Context, field graphq
 	)
 }
 func (ec *executionContext) fieldContext_SLSAPredicate_key(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSAPredicate", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSAPredicate", field, false, false, "String")
 }
 
 func (ec *executionContext) _SLSAPredicate_value(ctx context.Context, field graphql.CollectedField, obj *model.SLSAPredicate) (ret graphql.Marshaler) {
@@ -594,7 +593,7 @@ func (ec *executionContext) _SLSAPredicate_value(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_SLSAPredicate_value(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("SLSAPredicate", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("SLSAPredicate", field, false, false, "String")
 }
 
 // endregion **************************** field.gotpl *****************************
@@ -712,6 +711,18 @@ func (ec *executionContext) unmarshalInputHasSLSASpec(ctx context.Context, obj a
 	return it, nil
 }
 
+// UnmarshalHasSLSASpec unmarshals raw into the HasSLSASpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalHasSLSASpec(ctx context.Context, raw any) (model.HasSLSASpec, error) {
+	var out model.HasSLSASpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "HasSLSASpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputSLSAInputSpec(ctx context.Context, obj any) (model.SLSAInputSpec, error) {
 	var it model.SLSAInputSpec
 	if obj == nil {
@@ -791,6 +802,18 @@ func (ec *executionContext) unmarshalInputSLSAInputSpec(ctx context.Context, obj
 	return it, nil
 }
 
+// UnmarshalSLSAInputSpec unmarshals raw into the SLSAInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSLSAInputSpec(ctx context.Context, raw any) (model.SLSAInputSpec, error) {
+	var out model.SLSAInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SLSAInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputSLSAPredicateInputSpec(ctx context.Context, obj any) (model.SLSAPredicateInputSpec, error) {
 	var it model.SLSAPredicateInputSpec
 	if obj == nil {
@@ -826,6 +849,18 @@ func (ec *executionContext) unmarshalInputSLSAPredicateInputSpec(ctx context.Con
 		}
 	}
 	return it, nil
+}
+
+// UnmarshalSLSAPredicateInputSpec unmarshals raw into the SLSAPredicateInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSLSAPredicateInputSpec(ctx context.Context, raw any) (model.SLSAPredicateInputSpec, error) {
+	var out model.SLSAPredicateInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SLSAPredicateInputSpec", raw, &out)
+	return out, err
 }
 
 func (ec *executionContext) unmarshalInputSLSAPredicateSpec(ctx context.Context, obj any) (model.SLSAPredicateSpec, error) {
@@ -865,6 +900,18 @@ func (ec *executionContext) unmarshalInputSLSAPredicateSpec(ctx context.Context,
 	return it, nil
 }
 
+// UnmarshalSLSAPredicateSpec unmarshals raw into the SLSAPredicateSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalSLSAPredicateSpec(ctx context.Context, raw any) (model.SLSAPredicateSpec, error) {
+	var out model.SLSAPredicateSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "SLSAPredicateSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -879,8 +926,7 @@ func (ec *executionContext) _HasSLSA(ctx context.Context, sel ast.SelectionSet, 
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSLSAImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -909,14 +955,10 @@ func (ec *executionContext) _HasSLSA(ctx context.Context, sel ast.SelectionSet, 
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -927,8 +969,7 @@ func (ec *executionContext) _HasSLSAConnection(ctx context.Context, sel ast.Sele
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSLSAConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -957,14 +998,10 @@ func (ec *executionContext) _HasSLSAConnection(ctx context.Context, sel ast.Sele
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -975,8 +1012,7 @@ func (ec *executionContext) _HasSLSAEdge(ctx context.Context, sel ast.SelectionS
 	fields := graphql.CollectFields(ec.OperationContext, sel, hasSLSAEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1000,14 +1036,10 @@ func (ec *executionContext) _HasSLSAEdge(ctx context.Context, sel ast.SelectionS
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1018,8 +1050,7 @@ func (ec *executionContext) _SLSA(ctx context.Context, sel ast.SelectionSet, obj
 	fields := graphql.CollectFields(ec.OperationContext, sel, sLSAImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1083,14 +1114,10 @@ func (ec *executionContext) _SLSA(ctx context.Context, sel ast.SelectionSet, obj
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1101,8 +1128,7 @@ func (ec *executionContext) _SLSAPredicate(ctx context.Context, sel ast.Selectio
 	fields := graphql.CollectFields(ec.OperationContext, sel, sLSAPredicateImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -1126,14 +1152,10 @@ func (ec *executionContext) _SLSAPredicate(ctx context.Context, sel ast.Selectio
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -1160,9 +1182,7 @@ func (ec *executionContext) marshalNHasSLSA2ᚕᚖgithubᚗcomᚋguacsecᚋguac�
 
 func (ec *executionContext) marshalNHasSLSA2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasSlsa(ctx context.Context, sel ast.SelectionSet, v *model.HasSlsa) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasSLSA!")
 		return graphql.Null
 	}
 	return ec._HasSLSA(ctx, sel, v)
@@ -1186,9 +1206,7 @@ func (ec *executionContext) marshalNHasSLSAEdge2ᚕᚖgithubᚗcomᚋguacsecᚋg
 
 func (ec *executionContext) marshalNHasSLSAEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐHasSLSAEdge(ctx context.Context, sel ast.SelectionSet, v *model.HasSLSAEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "HasSLSAEdge!")
 		return graphql.Null
 	}
 	return ec._HasSLSAEdge(ctx, sel, v)
@@ -1201,9 +1219,7 @@ func (ec *executionContext) unmarshalNHasSLSASpec2githubᚗcomᚋguacsecᚋguac�
 
 func (ec *executionContext) marshalNSLSA2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSlsa(ctx context.Context, sel ast.SelectionSet, v *model.Slsa) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SLSA!")
 		return graphql.Null
 	}
 	return ec._SLSA(ctx, sel, v)
@@ -1251,9 +1267,7 @@ func (ec *executionContext) marshalNSLSAPredicate2ᚕᚖgithubᚗcomᚋguacsec�
 
 func (ec *executionContext) marshalNSLSAPredicate2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSLSAPredicate(ctx context.Context, sel ast.SelectionSet, v *model.SLSAPredicate) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "SLSAPredicate!")
 		return graphql.Null
 	}
 	return ec._SLSAPredicate(ctx, sel, v)

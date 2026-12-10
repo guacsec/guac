@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -46,7 +45,7 @@ func (ec *executionContext) _VulnEqual_id(ctx context.Context, field graphql.Col
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqual_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, "ID")
 }
 
 func (ec *executionContext) _VulnEqual_vulnerabilities(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqual) (ret graphql.Marshaler) {
@@ -105,7 +104,7 @@ func (ec *executionContext) _VulnEqual_justification(ctx context.Context, field 
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqual_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnEqual_origin(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqual) (ret graphql.Marshaler) {
@@ -130,7 +129,7 @@ func (ec *executionContext) _VulnEqual_origin(ctx context.Context, field graphql
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqual_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnEqual_collector(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqual) (ret graphql.Marshaler) {
@@ -155,7 +154,7 @@ func (ec *executionContext) _VulnEqual_collector(ctx context.Context, field grap
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqual_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnEqual_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqual) (ret graphql.Marshaler) {
@@ -180,7 +179,7 @@ func (ec *executionContext) _VulnEqual_documentRef(ctx context.Context, field gr
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqual_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqual", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnEqualConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqualConnection) (ret graphql.Marshaler) {
@@ -205,7 +204,7 @@ func (ec *executionContext) _VulnEqualConnection_totalCount(ctx context.Context,
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqualConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqualConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqualConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _VulnEqualConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqualConnection) (ret graphql.Marshaler) {
@@ -298,7 +297,7 @@ func (ec *executionContext) _VulnEqualEdge_cursor(ctx context.Context, field gra
 	)
 }
 func (ec *executionContext) fieldContext_VulnEqualEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnEqualEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnEqualEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _VulnEqualEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.VulnEqualEdge) (ret graphql.Marshaler) {
@@ -390,6 +389,18 @@ func (ec *executionContext) unmarshalInputVulnEqualInputSpec(ctx context.Context
 	return it, nil
 }
 
+// UnmarshalVulnEqualInputSpec unmarshals raw into the VulnEqualInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalVulnEqualInputSpec(ctx context.Context, raw any) (model.VulnEqualInputSpec, error) {
+	var out model.VulnEqualInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "VulnEqualInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputVulnEqualSpec(ctx context.Context, obj any) (model.VulnEqualSpec, error) {
 	var it model.VulnEqualSpec
 	if obj == nil {
@@ -455,6 +466,18 @@ func (ec *executionContext) unmarshalInputVulnEqualSpec(ctx context.Context, obj
 	return it, nil
 }
 
+// UnmarshalVulnEqualSpec unmarshals raw into the VulnEqualSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalVulnEqualSpec(ctx context.Context, raw any) (model.VulnEqualSpec, error) {
+	var out model.VulnEqualSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "VulnEqualSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -469,8 +492,7 @@ func (ec *executionContext) _VulnEqual(ctx context.Context, sel ast.SelectionSet
 	fields := graphql.CollectFields(ec.OperationContext, sel, vulnEqualImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -514,14 +536,10 @@ func (ec *executionContext) _VulnEqual(ctx context.Context, sel ast.SelectionSet
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -532,8 +550,7 @@ func (ec *executionContext) _VulnEqualConnection(ctx context.Context, sel ast.Se
 	fields := graphql.CollectFields(ec.OperationContext, sel, vulnEqualConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -562,14 +579,10 @@ func (ec *executionContext) _VulnEqualConnection(ctx context.Context, sel ast.Se
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -580,8 +593,7 @@ func (ec *executionContext) _VulnEqualEdge(ctx context.Context, sel ast.Selectio
 	fields := graphql.CollectFields(ec.OperationContext, sel, vulnEqualEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -605,14 +617,10 @@ func (ec *executionContext) _VulnEqualEdge(ctx context.Context, sel ast.Selectio
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -639,9 +647,7 @@ func (ec *executionContext) marshalNVulnEqual2ᚕᚖgithubᚗcomᚋguacsecᚋgua
 
 func (ec *executionContext) marshalNVulnEqual2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐVulnEqual(ctx context.Context, sel ast.SelectionSet, v *model.VulnEqual) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "VulnEqual!")
 		return graphql.Null
 	}
 	return ec._VulnEqual(ctx, sel, v)
@@ -665,9 +671,7 @@ func (ec *executionContext) marshalNVulnEqualEdge2ᚕᚖgithubᚗcomᚋguacsec�
 
 func (ec *executionContext) marshalNVulnEqualEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐVulnEqualEdge(ctx context.Context, sel ast.SelectionSet, v *model.VulnEqualEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "VulnEqualEdge!")
 		return graphql.Null
 	}
 	return ec._VulnEqualEdge(ctx, sel, v)

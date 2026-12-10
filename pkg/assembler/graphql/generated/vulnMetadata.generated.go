@@ -4,7 +4,6 @@ package generated
 
 import (
 	"context"
-	"errors"
 	"math"
 	"strconv"
 	"sync/atomic"
@@ -47,7 +46,7 @@ func (ec *executionContext) _VulnerabilityMetadata_id(ctx context.Context, field
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "ID")
 }
 
 func (ec *executionContext) _VulnerabilityMetadata_vulnerability(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadata) (ret graphql.Marshaler) {
@@ -106,7 +105,7 @@ func (ec *executionContext) _VulnerabilityMetadata_scoreType(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_scoreType(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type VulnerabilityScoreType does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "VulnerabilityScoreType")
 }
 
 func (ec *executionContext) _VulnerabilityMetadata_scoreValue(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadata) (ret graphql.Marshaler) {
@@ -131,7 +130,7 @@ func (ec *executionContext) _VulnerabilityMetadata_scoreValue(ctx context.Contex
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_scoreValue(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type Float does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "Float")
 }
 
 func (ec *executionContext) _VulnerabilityMetadata_timestamp(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadata) (ret graphql.Marshaler) {
@@ -156,7 +155,7 @@ func (ec *executionContext) _VulnerabilityMetadata_timestamp(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_timestamp(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type Time does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "Time")
 }
 
 func (ec *executionContext) _VulnerabilityMetadata_origin(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadata) (ret graphql.Marshaler) {
@@ -181,7 +180,7 @@ func (ec *executionContext) _VulnerabilityMetadata_origin(ctx context.Context, f
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_origin(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnerabilityMetadata_collector(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadata) (ret graphql.Marshaler) {
@@ -206,7 +205,7 @@ func (ec *executionContext) _VulnerabilityMetadata_collector(ctx context.Context
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_collector(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnerabilityMetadata_documentRef(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadata) (ret graphql.Marshaler) {
@@ -231,7 +230,7 @@ func (ec *executionContext) _VulnerabilityMetadata_documentRef(ctx context.Conte
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadata_documentRef(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, errors.New("field of type String does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadata", field, false, false, "String")
 }
 
 func (ec *executionContext) _VulnerabilityMetadataConnection_totalCount(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadataConnection) (ret graphql.Marshaler) {
@@ -256,7 +255,7 @@ func (ec *executionContext) _VulnerabilityMetadataConnection_totalCount(ctx cont
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadataConnection_totalCount(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadataConnection", field, false, false, errors.New("field of type Int does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadataConnection", field, false, false, "Int")
 }
 
 func (ec *executionContext) _VulnerabilityMetadataConnection_pageInfo(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadataConnection) (ret graphql.Marshaler) {
@@ -349,7 +348,7 @@ func (ec *executionContext) _VulnerabilityMetadataEdge_cursor(ctx context.Contex
 	)
 }
 func (ec *executionContext) fieldContext_VulnerabilityMetadataEdge_cursor(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("VulnerabilityMetadataEdge", field, false, false, errors.New("field of type ID does not have child fields"))
+	return graphql.NewScalarFieldContext("VulnerabilityMetadataEdge", field, false, false, "ID")
 }
 
 func (ec *executionContext) _VulnerabilityMetadataEdge_node(ctx context.Context, field graphql.CollectedField, obj *model.VulnerabilityMetadataEdge) (ret graphql.Marshaler) {
@@ -455,6 +454,18 @@ func (ec *executionContext) unmarshalInputVulnerabilityMetadataInputSpec(ctx con
 	return it, nil
 }
 
+// UnmarshalVulnerabilityMetadataInputSpec unmarshals raw into the VulnerabilityMetadataInputSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalVulnerabilityMetadataInputSpec(ctx context.Context, raw any) (model.VulnerabilityMetadataInputSpec, error) {
+	var out model.VulnerabilityMetadataInputSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "VulnerabilityMetadataInputSpec", raw, &out)
+	return out, err
+}
+
 func (ec *executionContext) unmarshalInputVulnerabilityMetadataSpec(ctx context.Context, obj any) (model.VulnerabilityMetadataSpec, error) {
 	var it model.VulnerabilityMetadataSpec
 	if obj == nil {
@@ -541,6 +552,18 @@ func (ec *executionContext) unmarshalInputVulnerabilityMetadataSpec(ctx context.
 	return it, nil
 }
 
+// UnmarshalVulnerabilityMetadataSpec unmarshals raw into the VulnerabilityMetadataSpec input type, using the
+// unmarshaler bound to ctx's request. Call it from a resolver to decode an input
+// object that was not passed as a field argument.
+//
+// ctx must come from a gqlgen request; outside one there is no unmarshaler to use
+// and the returned error says so.
+func UnmarshalVulnerabilityMetadataSpec(ctx context.Context, raw any) (model.VulnerabilityMetadataSpec, error) {
+	var out model.VulnerabilityMetadataSpec
+	err := graphql.UnmarshalNamedInputFromContext(ctx, "VulnerabilityMetadataSpec", raw, &out)
+	return out, err
+}
+
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
@@ -555,8 +578,7 @@ func (ec *executionContext) _VulnerabilityMetadata(ctx context.Context, sel ast.
 	fields := graphql.CollectFields(ec.OperationContext, sel, vulnerabilityMetadataImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -610,14 +632,10 @@ func (ec *executionContext) _VulnerabilityMetadata(ctx context.Context, sel ast.
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -628,8 +646,7 @@ func (ec *executionContext) _VulnerabilityMetadataConnection(ctx context.Context
 	fields := graphql.CollectFields(ec.OperationContext, sel, vulnerabilityMetadataConnectionImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -658,14 +675,10 @@ func (ec *executionContext) _VulnerabilityMetadataConnection(ctx context.Context
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -676,8 +689,7 @@ func (ec *executionContext) _VulnerabilityMetadataEdge(ctx context.Context, sel 
 	fields := graphql.CollectFields(ec.OperationContext, sel, vulnerabilityMetadataEdgeImplementors)
 
 	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		switch field.Name {
 		case "__typename":
@@ -701,14 +713,10 @@ func (ec *executionContext) _VulnerabilityMetadataEdge(ctx context.Context, sel 
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
+	}
 
 	return out
 }
@@ -735,9 +743,7 @@ func (ec *executionContext) marshalNVulnerabilityMetadata2ᚕᚖgithubᚗcomᚋg
 
 func (ec *executionContext) marshalNVulnerabilityMetadata2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐVulnerabilityMetadata(ctx context.Context, sel ast.SelectionSet, v *model.VulnerabilityMetadata) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "VulnerabilityMetadata!")
 		return graphql.Null
 	}
 	return ec._VulnerabilityMetadata(ctx, sel, v)
@@ -761,9 +767,7 @@ func (ec *executionContext) marshalNVulnerabilityMetadataEdge2ᚕᚖgithubᚗcom
 
 func (ec *executionContext) marshalNVulnerabilityMetadataEdge2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐVulnerabilityMetadataEdge(ctx context.Context, sel ast.SelectionSet, v *model.VulnerabilityMetadataEdge) graphql.Marshaler {
 	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
+		graphql.AddInvalidNullError(ctx, "VulnerabilityMetadataEdge!")
 		return graphql.Null
 	}
 	return ec._VulnerabilityMetadataEdge(ctx, sel, v)
