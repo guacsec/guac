@@ -1061,6 +1061,21 @@ func (mr *MockBackendMockRecorder) IngestSafetyAssertion(ctx, assertion any) *go
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IngestSafetyAssertion", reflect.TypeOf((*MockBackend)(nil).IngestSafetyAssertion), ctx, assertion)
 }
 
+// IngestSafetyAssertions mocks base method.
+func (m *MockBackend) IngestSafetyAssertions(ctx context.Context, assertions []*model.SafetyAssertionInputSpec) ([]string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "IngestSafetyAssertions", ctx, assertions)
+	ret0, _ := ret[0].([]string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// IngestSafetyAssertions indicates an expected call of IngestSafetyAssertions.
+func (mr *MockBackendMockRecorder) IngestSafetyAssertions(ctx, assertions any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IngestSafetyAssertions", reflect.TypeOf((*MockBackend)(nil).IngestSafetyAssertions), ctx, assertions)
+}
+
 // IngestScorecard mocks base method.
 func (m *MockBackend) IngestScorecard(ctx context.Context, source model.IDorSourceInput, scorecard model.ScorecardInputSpec) (string, error) {
 	m.ctrl.T.Helper()

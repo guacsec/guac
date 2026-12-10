@@ -145,6 +145,7 @@ type SafetyAssertionConnection {
 
 extend type Mutation {
   ingestSafetyAssertion(assertion: SafetyAssertionInputSpec!): ID!
+  ingestSafetyAssertions(assertions: [SafetyAssertionInputSpec!]!): [ID!]!
   "Resolve from authoritative graph data; callers cannot supply arbitrary binding IDs."
   reconcileSafetyAssertion(id: ID!): SafetyAssertion!
 }

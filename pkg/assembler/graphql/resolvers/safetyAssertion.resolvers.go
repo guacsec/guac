@@ -16,6 +16,11 @@ func (r *mutationResolver) IngestSafetyAssertion(ctx context.Context, assertion 
 	return r.Backend.IngestSafetyAssertion(ctx, assertion)
 }
 
+// IngestSafetyAssertions is the resolver for the ingestSafetyAssertions field.
+func (r *mutationResolver) IngestSafetyAssertions(ctx context.Context, assertions []*model.SafetyAssertionInputSpec) ([]string, error) {
+	return r.Backend.IngestSafetyAssertions(ctx, assertions)
+}
+
 // ReconcileSafetyAssertion is the resolver for the reconcileSafetyAssertion field.
 func (r *mutationResolver) ReconcileSafetyAssertion(ctx context.Context, id string) (*model.SafetyAssertion, error) {
 	return r.Backend.ReconcileSafetyAssertion(ctx, id)

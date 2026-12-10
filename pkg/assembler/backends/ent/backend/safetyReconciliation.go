@@ -25,6 +25,7 @@ import (
 	"github.com/guacsec/guac/pkg/assembler/backends/ent"
 	"github.com/guacsec/guac/pkg/assembler/backends/ent/occurrence"
 	sa "github.com/guacsec/guac/pkg/assembler/backends/ent/safetyassertion"
+	"github.com/guacsec/guac/pkg/assembler/backends/helper"
 	"github.com/guacsec/guac/pkg/assembler/graphql/model"
 	"github.com/guacsec/guac/pkg/assembler/helpers"
 	packageurl "github.com/package-url/packageurl-go"
@@ -35,7 +36,7 @@ var errInvalidSafetyIdentity = errors.New("invalid or unsupported safety target 
 
 // ReconcileSafetyAssertion derives bindings exclusively from stored declarations
 // and graph identities. Optimistic concurrency prevents a slower evaluation from
-// replacing the result of another certifier run. The external decision is immutable.
+// replacing the result of another reconciliation run. The external decision is immutable.
 func (b *EntBackend) ReconcileSafetyAssertion(ctx context.Context, value string) (*model.SafetyAssertion, error) {
 	id, err := safetyAssertionID(value)
 	if err != nil {
@@ -131,6 +132,7 @@ func resolveSafetyTarget(ctx context.Context, tx *ent.Tx, row *ent.SafetyAsserti
 			return "", "", nil, nil, err
 		}
 		observed := false
+		matched := false
 		for _, occurrence := range occurrences {
 			artifact := occurrence.Edges.Artifact
 			if artifact == nil {
@@ -151,13 +153,17 @@ func resolveSafetyTarget(ctx context.Context, tx *ent.Tx, row *ent.SafetyAsserti
 				continue
 			}
 			observed = true
-			if !strings.EqualFold(artifact.Digest, *row.ComponentDigest) {
-				return sa.CorrelationStatusINVALID, "COMPONENT_DIGEST_MISMATCH", nil, nil, nil
+			if strings.EqualFold(artifact.Digest, *row.ComponentDigest) {
+				matched = true
+				break
 			}
 		}
 		// Absence of a digest is not evidence of a mismatch, or of a match.
 		if !observed {
 			return sa.CorrelationStatusPENDING, "COMPONENT_DIGEST_NOT_OBSERVED", nil, nil, nil
+		}
+		if !matched {
+			return sa.CorrelationStatusINVALID, "COMPONENT_DIGEST_MISMATCH", nil, nil, nil
 		}
 	}
 	return sa.CorrelationStatusMATCHED, "EXACT_PACKAGE_VERSIONS_RESOLVED", products[0], components[0], nil
@@ -173,11 +179,16 @@ func safetyPackageCandidates(ctx context.Context, tx *ent.Tx, value string) ([]*
 	if err != nil {
 		return nil, fmt.Errorf("%w: %v", errInvalidSafetyIdentity, err)
 	}
-	input := model.PkgInputSpec{Type: converted.Type, Namespace: converted.Namespace, Name: converted.Name, Version: converted.Version, Subpath: converted.Subpath}
+	input := model.PkgInputSpec{
+		Type: converted.Type, Namespace: converted.Namespace, Name: converted.Name,
+		Version: converted.Version, Subpath: converted.Subpath,
+	}
 	for _, q := range converted.Qualifiers {
 		input.Qualifiers = append(input.Qualifiers, &model.PackageQualifierInputSpec{Key: q.Key, Value: q.Value})
 	}
-	// Use the semantic fields, not hashes or package names alone. Limit to two:
-	// a second candidate is sufficient to fail closed as ambiguous.
-	return tx.PackageVersion.Query().Where(packageVersionInputQuery(input)).WithName().Limit(2).All(ctx)
+	filter := helper.ConvertPkgInputSpecToPkgSpec(&input)
+	matchOnlyEmptyQualifiers := len(converted.Qualifiers) == 0
+	filter.MatchOnlyEmptyQualifiers = &matchOnlyEmptyQualifiers
+	// A second exact candidate is sufficient to detect ambiguity.
+	return tx.PackageVersion.Query().Where(packageVersionQuery(filter)).WithName().Limit(2).All(ctx)
 }

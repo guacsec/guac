@@ -22,7 +22,7 @@ The SRAC parser hashes the received document bytes. Direct GraphQL ingestion
 checks supplied digest syntax. Reconciliation compares a declared component
 digest with graph artifact-occurrence data; it does not fetch remote evidence.
 
-The `guacone certifier safety-assertions` command supports one-shot and polling
+The `guacone reconcile-safety-assertions` command supports one-shot and polling
 runs. It preserves missing endpoints or missing digest observations as
 `PENDING`, binds unique exact versions as `MATCHED`, and exposes `AMBIGUOUS`,
 `INVALID`, and `STALE` results without an active binding. It never changes the
@@ -33,7 +33,7 @@ package IDs.
 
 Native SPDX/CycloneDX safety-field mapping and generic neighbor traversal remain
 outside this PR. Existing SPDX/CycloneDX package ingestion supplies the graph
-nodes that the SRAC certifier resolves. Other persistence backends return
+nodes that the SRAC reconciler resolves. Other persistence backends return
 explicit unsupported-feature errors. The broader design below includes possible
 later extensions in addition to the implemented SRAC ingestion and
 reconciliation path.
@@ -46,7 +46,7 @@ Related work:
 - Use case: [#3256](https://github.com/guacsec/guac/issues/3256)
 - Standalone parser prototype:
   [#3271](https://github.com/guacsec/guac/pull/3271)
-- GUAC certifier framework: [`pkg/certifier`](../pkg/certifier)
+- Safety assertion reconciliation: [`pkg/reconciler/safetyassertion`](../pkg/reconciler/safetyassertion)
 
 ## Goal
 
@@ -73,7 +73,7 @@ requirements for the next iteration:
 1. define the ontology and the client queries before adding generated code;
 2. introduce first-class safety-assertion nouns and relationships rather than
    keeping the permanent model in `HasMetadata`;
-3. use a certifier to resolve assertions when documents arrive out of order; and
+3. use a reconciliation job to resolve assertions when documents arrive out of order; and
 4. implement through GUAC's GraphQL and backend abstractions, with PostgreSQL as
    the first persistence target rather than parser-owned SQL.
 
@@ -114,7 +114,7 @@ SafetyAssertion ---- supportedBy ----> SafetyEvidenceReference
 SafetyAssertionTarget
   product identity + component identity + optional BOM reference/digest
         |
-        | resolved by certifier when both endpoints exist
+        | resolved by reconciliation when both endpoints exist
         v
 SafetyAssertionBinding
   Product PackageVersion ---- assertion ----> Component PackageVersion
@@ -187,7 +187,7 @@ Retains the declared product and component identities before graph resolution.
 | `componentDigest`   | Optional algorithm and digest used for correlation       |
 | `correlationStatus` | `PENDING`, `MATCHED`, `AMBIGUOUS`, `INVALID`, or `STALE` |
 | `correlationReason` | Machine-readable and human-readable resolution detail    |
-| `lastEvaluatedAt`   | Last certifier evaluation time                           |
+| `lastEvaluatedAt`   | Last reconciliation time                           |
 
 ### SafetyAssertionBinding
 
@@ -201,7 +201,7 @@ Represents the typed, resolved graph relationship.
 | `matchedBy`                 | Identity evidence used for the deterministic match |
 | `resolvedAt`                | Resolution timestamp                               |
 
-The assertion/product/component tuple should be unique so certifier reruns are
+The assertion/product/component tuple should be unique so reconciliation reruns are
 idempotent.
 
 ### SafetyEvidenceReference
@@ -232,20 +232,21 @@ For example, an `APPROVED` assertion can remain `PENDING` because its product
 version has not been ingested. Conversely, a `MATCHED` binding says nothing
 about whether the safety decision is approved.
 
-## Certifier reconciliation
+## Reconciliation
 
 The parser stores the document, assertion, target identities, evidence, and
 provenance. It does not require both package nodes to exist and does not write
 database tables directly.
 
-A safety-assertion certifier should:
+The safety assertion reconciler should:
 
 1. query targets in `PENDING` or `STALE` state;
 2. resolve product and component package versions using deterministic identity
    data, never name-only matching;
 3. create or refresh `SafetyAssertionBinding` records for unique matches;
 4. mark multiple candidates `AMBIGUOUS` without choosing one;
-5. mark malformed identities or digest mismatches `INVALID`;
+5. mark malformed identities `INVALID` and mark a digest `INVALID` when
+   observed digests for its algorithm exist but none match;
 6. keep missing endpoints `PENDING`; and
 7. be safe to run periodically, on demand, or after relevant package ingestion.
 
@@ -427,13 +428,13 @@ show the same component in two products, with `SAFETY_RELATED` in one and
 4. Add ingestion and resolver tests, including idempotent document ingestion.
 5. Change #3271 to emit the first-class assertion input instead of
    `HasMetadata`.
-6. Add the safety-assertion certifier and idempotent binding tests.
+6. Add the safety assertion reconciler and idempotent binding tests.
 7. Add the two-product end-to-end fixture and maintainer-facing query.
 8. Map SPDX and CycloneDX safety data into the same model when supported input
    fields are available.
 9. Add REST only if a concrete endpoint and response contract are agreed.
 
-Keeping the ontology/persistence, parser, and certifier in reviewable slices
+Keeping the ontology/persistence, parser, and reconciler in reviewable slices
 avoids coupling parser approval to generated database and GraphQL code.
 
 ## Validation and acceptance cases
@@ -444,9 +445,9 @@ avoids coupling parser approval to generated database and GraphQL code.
 - Name-only matching is rejected.
 - A unique deterministic match produces one binding.
 - Multiple valid candidates produce `AMBIGUOUS`, with no arbitrary binding.
-- A digest mismatch produces `INVALID`, not a fallback match.
+- A digest is marked `INVALID` when the algorithm is observed and none of its recorded artifacts match.
 - A later package ingestion allows a `PENDING` assertion to become `MATCHED`.
-- Repeated certifier runs do not duplicate bindings.
+- Repeated reconciliation runs do not duplicate bindings.
 - Reviewed, approved, or rejected assertions require a reviewer.
 - Evidence references require stable IDs and URIs; supplied digests are
   validated.

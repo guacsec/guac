@@ -20,8 +20,10 @@ import (
 	"encoding/json"
 	"errors"
 	"testing"
+	"time"
 
 	"github.com/Khan/genqlient/graphql"
+	"github.com/guacsec/guac/pkg/logging"
 )
 
 type testClient func(context.Context, *graphql.Request, *graphql.Response) error
@@ -38,15 +40,15 @@ func TestReconcilerPaginationAndFailures(t *testing.T) {
 			if req.OpName == "SafetyAssertionCandidates" {
 				queries++
 				if queries == 1 {
-					return json.Unmarshal([]byte(`{"SafetyAssertionList":{"pageInfo":{"hasNextPage":true,"endCursor":"cursor-1"},"edges":[{"node":{"id":"a"}}]}}`), res.Data)
+					return json.Unmarshal([]byte(`{"SafetyAssertionList":{"pageInfo":{"hasNextPage":true,"endCursor":"cursor-1"},"edges":[{"node":{"id":"a"}},{"node":{"id":"b"}}]}}`), res.Data)
 				}
-				return json.Unmarshal([]byte(`{"SafetyAssertionList":{"pageInfo":{"hasNextPage":false,"endCursor":"cursor-2"},"edges":[{"node":{"id":"b"}}]}}`), res.Data)
+				return json.Unmarshal([]byte(`{"SafetyAssertionList":{"pageInfo":{"hasNextPage":false,"endCursor":"cursor-2"},"edges":[{"node":{"id":"c"}}]}}`), res.Data)
 			}
 			if req.OpName != "ReconcileSafetyAssertion" {
 				t.Fatalf("unexpected operation %s", req.OpName)
 			}
 			mutations++
-			if failure {
+			if failure && mutations == 1 {
 				return wantErr
 			}
 			return json.Unmarshal([]byte(`{"reconcileSafetyAssertion":{"id":"a","target":{"correlationStatus":"PENDING"}}}`), res.Data)
@@ -57,10 +59,10 @@ func TestReconcilerPaginationAndFailures(t *testing.T) {
 		}
 		err = r.RunOnce(context.Background())
 		if failure {
-			if !errors.Is(err, wantErr) || mutations != 1 || queries != 1 {
+			if !errors.Is(err, wantErr) || mutations != 3 || queries != 2 {
 				t.Fatalf("mutation error was not propagated: %v", err)
 			}
-		} else if err != nil || queries != 2 || mutations != 2 {
+		} else if err != nil || queries != 2 || mutations != 3 {
 			t.Fatalf("pagination failed: %d queries %d mutations: %v", queries, mutations, err)
 		}
 	}
@@ -84,16 +86,34 @@ func TestReconcilerPaginationAndFailures(t *testing.T) {
 	if err := r.Run(context.Background(), true, 0); err == nil {
 		t.Fatal("zero polling interval accepted")
 	}
-	if err := r.CertifyComponent(context.Background(), "bad", nil); err == nil {
-		t.Fatal("invalid component type accepted")
-	}
-	if err := r.GetComponents(context.Background(), nil); err == nil {
-		t.Fatal("nil channel accepted")
-	}
 	if _, err := New(nil, 1); err == nil {
 		t.Fatal("nil client accepted")
 	}
 	if _, err := New(r.client, 0); err == nil {
 		t.Fatal("nonpositive page size accepted")
+	}
+}
+
+func TestReconcilerPollRetries(t *testing.T) {
+	ctx, cancel := context.WithTimeout(logging.WithLogger(context.Background()), time.Second)
+	defer cancel()
+	queries := 0
+	client := testClient(func(_ context.Context, req *graphql.Request, res *graphql.Response) error {
+		if req.OpName != "SafetyAssertionCandidates" {
+			t.Fatalf("unexpected operation %s", req.OpName)
+		}
+		queries++
+		if queries == 1 {
+			return errors.New("temporary GraphQL failure")
+		}
+		cancel()
+		return json.Unmarshal([]byte(`{"SafetyAssertionList":{"pageInfo":{"hasNextPage":false},"edges":[]}}`), res.Data)
+	})
+	r, err := New(client, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.Run(ctx, true, time.Millisecond); !errors.Is(err, context.Canceled) || queries != 2 {
+		t.Fatalf("polling did not retry: queried %d times: %v", queries, err)
 	}
 }

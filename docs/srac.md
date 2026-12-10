@@ -11,7 +11,7 @@ review state. They do not create package placeholders or `HasMetadata`
 projections.
 
 The Ent/PostgreSQL implementation and GraphQL API support out-of-order
-resolution with `guacone certifier safety-assertions`, once or with
+resolution with `guacone reconcile-safety-assertions`, once or with
 `--poll --interval 5m`. See
 [usage, supported draft fields, and tests](srac-safety-assertion-usage.md).
 
@@ -39,11 +39,11 @@ safety contexts.
 The resolution flow is:
 
 ```text
-SRAC document -> declared assertion target -> certifier resolution -> typed
+SRAC document -> declared assertion target -> reconciliation -> typed
 product/assertion/component graph binding
 ```
 
-The certifier resolves complete package identities, including qualifiers and
+The reconciler resolves complete package identities, including qualifiers and
 subpaths. Missing endpoints or digest observations remain `PENDING`; unique
 matches produce a typed `MATCHED` binding. Ambiguous identities, conflicting
 digests, and expired assertions remain visible without an active binding.

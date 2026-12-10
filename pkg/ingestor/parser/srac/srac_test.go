@@ -43,12 +43,12 @@ func TestSRACParser(t *testing.T) {
 	if len(predicates.SafetyAssertions) != 2 || len(predicates.GetPackages(context.Background())) != 0 || len(predicates.HasMetadata) != 0 {
 		t.Fatal("expected dedicated assertions without package placeholders or metadata projections")
 	}
-	a := predicates.SafetyAssertions[0]
+	a := predicates.SafetyAssertions[0].SafetyAssertion
 	sum := sha256.Sum256(blob)
 	if a.DocumentDigest != hex.EncodeToString(sum[:]) || a.DecisionStatus != generated.SafetyDecisionStatusReviewed || a.Collector != "test" || a.Origin != "file:assertions.json" || *a.ClassificationScheme != "unspecified" {
 		t.Fatalf("lost assertion/provenance: %+v", a)
 	}
-	if predicates.SafetyAssertions[1].SafetyRelevance != generated.SafetyRelevanceNotSafetyRelated {
+	if predicates.SafetyAssertions[1].SafetyAssertion.SafetyRelevance != generated.SafetyRelevanceNotSafetyRelated {
 		t.Fatal("product-specific relevance was changed")
 	}
 	for _, tc := range []struct {

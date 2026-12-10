@@ -17,6 +17,10 @@ mutation IngestSafetyAssertion($assertion: SafetyAssertionInputSpec!) {
   ingestSafetyAssertion(assertion: $assertion)
 }
 
+mutation IngestSafetyAssertions($assertions: [SafetyAssertionInputSpec!]!) {
+  ingestSafetyAssertions(assertions: $assertions)
+}
+
 query SafetyAssertions($spec: SafetyAssertionSpec!, $after: ID, $first: Int) {
   SafetyAssertionList(
     safetyAssertionSpec: $spec

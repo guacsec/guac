@@ -25,6 +25,10 @@ import (
 func (c *demoClient) IngestSafetyAssertion(ctx context.Context, assertion model.SafetyAssertionInputSpec) (string, error) {
 	return "", fmt.Errorf("safety assertions require the Ent/PostgreSQL backend")
 }
+func (c *demoClient) IngestSafetyAssertions(ctx context.Context, assertions []*model.SafetyAssertionInputSpec) ([]string, error) {
+	return nil, fmt.Errorf("safety assertions require the Ent/PostgreSQL backend")
+}
+
 func (c *demoClient) SafetyAssertions(ctx context.Context, spec *model.SafetyAssertionSpec) ([]*model.SafetyAssertion, error) {
 	return nil, fmt.Errorf("safety assertions require the Ent/PostgreSQL backend")
 }

@@ -101,7 +101,7 @@ func (p *Parser) Parse(ctx context.Context, doc *processor.Document) error {
 			}
 			a.Evidence = append(a.Evidence, evidence)
 		}
-		result.SafetyAssertions = append(result.SafetyAssertions, a)
+		result.SafetyAssertions = append(result.SafetyAssertions, assembler.SafetyAssertionIngest{SafetyAssertion: a})
 	}
 	p.predicates = result
 	return nil

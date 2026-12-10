@@ -16,11 +16,13 @@
 package backend
 
 import (
+	"cmp"
 	"context"
 	stdsql "database/sql"
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 
 	"entgo.io/ent/dialect/sql"
@@ -42,57 +44,165 @@ func safetyAssertionID(value string) (uuid.UUID, error) {
 	return uuid.Parse(id.id)
 }
 
+type safetyDocumentKey struct {
+	algorithm string
+	digest    string
+}
+
+type preparedSafetyAssertion struct {
+	model.SafetyAssertionInputSpec
+	hash  string
+	index int
+}
+
+func (a preparedSafetyAssertion) documentKey() safetyDocumentKey {
+	return safetyDocumentKey{a.DocumentDigestAlgorithm, a.DocumentDigest}
+}
+
 func (b *EntBackend) IngestSafetyAssertion(ctx context.Context, input model.SafetyAssertionInputSpec) (string, error) {
-	a, hash, err := helper.NormalizeSafetyAssertion(input)
+	ids, err := b.IngestSafetyAssertions(ctx, []*model.SafetyAssertionInputSpec{&input})
 	if err != nil {
 		return "", err
 	}
-	id, err := WithinTX(ctx, b.client, func(ctx context.Context) (*string, error) {
-		tx := ent.TxFromContext(ctx)
-		err := tx.SafetyAssertionDocument.Create().
-			SetDigestAlgorithm(a.DocumentDigestAlgorithm).SetDigest(a.DocumentDigest).
-			SetDocumentRef(a.DocumentRef).SetOrigin(a.Origin).SetCollector(a.Collector).
-			SetNillableSourceAuthority(a.SourceAuthority).
-			OnConflict(sql.ConflictColumns(sd.FieldDigestAlgorithm, sd.FieldDigest)).DoNothing().Exec(ctx)
-		if err != nil && !errors.Is(err, stdsql.ErrNoRows) {
-			return nil, fmt.Errorf("ingest safety assertion document: %w", err)
+	return ids[0], nil
+}
+
+func (b *EntBackend) IngestSafetyAssertions(ctx context.Context, inputs []*model.SafetyAssertionInputSpec) ([]string, error) {
+	ids := make([]string, len(inputs))
+	if len(inputs) == 0 {
+		return ids, nil
+	}
+	prepared := make([]preparedSafetyAssertion, 0, len(inputs))
+	for i, input := range inputs {
+		if input == nil {
+			return nil, fmt.Errorf("safety assertion at index %d is missing", i)
 		}
-		document, err := tx.SafetyAssertionDocument.Query().Where(sd.DigestAlgorithm(a.DocumentDigestAlgorithm), sd.Digest(a.DocumentDigest)).Only(ctx)
+		a, hash, err := helper.NormalizeSafetyAssertion(*input)
 		if err != nil {
-			return nil, err
+			return nil, fmt.Errorf("safety assertion at index %d: %w", i, err)
 		}
-		// A document identity is immutable. A retry must not silently replace its
-		// provenance, including when another assertion from the document is ingested.
+		prepared = append(prepared, preparedSafetyAssertion{SafetyAssertionInputSpec: a, hash: hash, index: i})
+	}
+	// Lock shared document and assertion keys in a consistent order across batches.
+	slices.SortStableFunc(prepared, func(a, b preparedSafetyAssertion) int {
+		return cmp.Or(cmp.Compare(a.DocumentDigestAlgorithm, b.DocumentDigestAlgorithm),
+			cmp.Compare(a.DocumentDigest, b.DocumentDigest), cmp.Compare(a.AssertionID, b.AssertionID))
+	})
+	_, err := WithinTX(ctx, b.client, func(ctx context.Context) (*[]string, error) {
+		tx := ent.TxFromContext(ctx)
+		// Keep the widest INSERT below PostgreSQL's bind-parameter limit.
+		for _, batch := range chunk(prepared, 1000) {
+			if err := ingestSafetyAssertionBatch(ctx, tx, batch, ids); err != nil {
+				return nil, err
+			}
+		}
+		return &ids, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return ids, nil
+}
+
+func ingestSafetyDocuments(ctx context.Context, tx *ent.Tx, batch []preparedSafetyAssertion) (map[safetyDocumentKey]*ent.SafetyAssertionDocument, error) {
+	builders := make([]*ent.SafetyAssertionDocumentCreate, 0, len(batch))
+	keys := make([]predicate.SafetyAssertionDocument, 0, len(batch))
+	for i, a := range batch {
+		key := a.documentKey()
+		if i > 0 && key == batch[i-1].documentKey() {
+			continue
+		}
+		id := generateUUIDKey([]byte(key.algorithm + ":" + key.digest))
+		builders = append(builders, tx.SafetyAssertionDocument.Create().SetID(id).
+			SetDigestAlgorithm(key.algorithm).SetDigest(key.digest).
+			SetDocumentRef(a.DocumentRef).SetOrigin(a.Origin).SetCollector(a.Collector).
+			SetNillableSourceAuthority(a.SourceAuthority))
+		keys = append(keys, sd.And(sd.DigestAlgorithm(key.algorithm), sd.Digest(key.digest)))
+	}
+	err := tx.SafetyAssertionDocument.CreateBulk(builders...).
+		OnConflict(sql.ConflictColumns(sd.FieldDigestAlgorithm, sd.FieldDigest)).DoNothing().Exec(ctx)
+	if err != nil && !errors.Is(err, stdsql.ErrNoRows) {
+		return nil, fmt.Errorf("ingest safety assertion documents: %w", err)
+	}
+	rows, err := tx.SafetyAssertionDocument.Query().Where(sd.Or(keys...)).All(ctx)
+	if err != nil {
+		return nil, err
+	}
+	documents := make(map[safetyDocumentKey]*ent.SafetyAssertionDocument, len(rows))
+	for _, row := range rows {
+		documents[safetyDocumentKey{row.DigestAlgorithm, row.Digest}] = row
+	}
+	return documents, nil
+}
+
+func ingestSafetyAssertionBatch(ctx context.Context, tx *ent.Tx, batch []preparedSafetyAssertion, ids []string) error {
+	documents, err := ingestSafetyDocuments(ctx, tx, batch)
+	if err != nil {
+		return err
+	}
+
+	type assertionKey struct {
+		documentID  uuid.UUID
+		assertionID string
+	}
+	builders := make([]*ent.SafetyAssertionCreate, 0, len(batch))
+	keys := make([]predicate.SafetyAssertion, 0, len(batch))
+	hashes := make(map[assertionKey]string, len(batch))
+	for _, a := range batch {
+		document := documents[a.documentKey()]
+		if document == nil {
+			return fmt.Errorf("document missing for safety assertion %q", a.AssertionID)
+		}
 		if document.DocumentRef != a.DocumentRef || document.Origin != a.Origin || document.Collector != a.Collector || !reflect.DeepEqual(document.SourceAuthority, a.SourceAuthority) {
-			return nil, fmt.Errorf("conflicting provenance for safety assertion document")
+			return fmt.Errorf("conflicting provenance for safety assertion document")
 		}
-		err = tx.SafetyAssertion.Create().SetDocumentID(document.ID).
-			SetAssertionID(a.AssertionID).SetContentHash(hash).
+		key := assertionKey{document.ID, a.AssertionID}
+		if hash, seen := hashes[key]; seen {
+			if hash != a.hash {
+				return fmt.Errorf("conflicting content for assertion %q in the same document", a.AssertionID)
+			}
+			continue
+		}
+		hashes[key] = a.hash
+		id := generateUUIDKey([]byte(document.ID.String() + ":" + a.AssertionID))
+		builders = append(builders, tx.SafetyAssertion.Create().SetID(id).SetDocumentID(document.ID).
+			SetAssertionID(a.AssertionID).SetContentHash(a.hash).
 			SetSafetyRelevance(sa.SafetyRelevance(a.SafetyRelevance)).
 			SetNillableClassificationScheme(a.ClassificationScheme).SetNillableClassificationValue(a.ClassificationValue).
 			SetRationale(a.Rationale).SetDecisionStatus(sa.DecisionStatus(a.DecisionStatus)).SetNillableReviewer(a.Reviewer).
 			SetAssertedAt(a.AssertedAt).SetNillableValidUntil(a.ValidUntil).
 			SetProductPurl(a.ProductPurl).SetComponentPurl(a.ComponentPurl).SetNillableComponentBomRef(a.ComponentBomRef).
 			SetNillableComponentDigestAlgorithm(a.ComponentDigestAlgorithm).SetNillableComponentDigest(a.ComponentDigest).
-			SetEvidence(a.Evidence).
-			OnConflict(sql.ConflictColumns(sa.FieldDocumentID, sa.FieldAssertionID)).DoNothing().Exec(ctx)
-		if err != nil && !errors.Is(err, stdsql.ErrNoRows) {
-			return nil, fmt.Errorf("ingest safety assertion: %w", err)
-		}
-		assertion, err := tx.SafetyAssertion.Query().Where(sa.DocumentID(document.ID), sa.AssertionID(a.AssertionID)).Only(ctx)
-		if err != nil {
-			return nil, err
-		}
-		if assertion.ContentHash != hash {
-			return nil, fmt.Errorf("conflicting content for assertion %q in the same document", a.AssertionID)
-		}
-		result := toGlobalID(sa.Table, assertion.ID.String())
-		return &result, nil
-	})
-	if err != nil {
-		return "", err
+			SetEvidence(a.Evidence))
+		keys = append(keys, sa.And(sa.DocumentID(document.ID), sa.AssertionID(a.AssertionID)))
 	}
-	return *id, nil
+	err = tx.SafetyAssertion.CreateBulk(builders...).
+		OnConflict(sql.ConflictColumns(sa.FieldDocumentID, sa.FieldAssertionID)).DoNothing().Exec(ctx)
+	if err != nil && !errors.Is(err, stdsql.ErrNoRows) {
+		return fmt.Errorf("ingest safety assertions: %w", err)
+	}
+
+	// Read by natural key to verify authored content and preserve existing IDs.
+	rows, err := tx.SafetyAssertion.Query().Where(sa.Or(keys...)).
+		Select(sa.FieldID, sa.FieldDocumentID, sa.FieldAssertionID, sa.FieldContentHash).All(ctx)
+	if err != nil {
+		return err
+	}
+	persisted := make(map[assertionKey]string, len(rows))
+	for _, row := range rows {
+		key := assertionKey{row.DocumentID, row.AssertionID}
+		if row.ContentHash != hashes[key] {
+			return fmt.Errorf("conflicting content for assertion %q in the same document", row.AssertionID)
+		}
+		persisted[key] = toGlobalID(sa.Table, row.ID.String())
+	}
+	if len(persisted) != len(hashes) {
+		return fmt.Errorf("some ingested safety assertions could not be read back")
+	}
+	for _, a := range batch {
+		ids[a.index] = persisted[assertionKey{documents[a.documentKey()].ID, a.AssertionID}]
+	}
+	return nil
 }
 
 func safetyAssertionPredicates(spec *model.SafetyAssertionSpec) ([]predicate.SafetyAssertion, error) {

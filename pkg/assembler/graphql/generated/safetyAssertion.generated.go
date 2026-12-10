@@ -1904,6 +1904,25 @@ func (ec *executionContext) unmarshalNSafetyAssertionInputSpec2githubᚗcomᚋgu
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
+func (ec *executionContext) unmarshalNSafetyAssertionInputSpec2ᚕᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertionInputSpecᚄ(ctx context.Context, v any) ([]*model.SafetyAssertionInputSpec, error) {
+	vSlice := graphql.CoerceList(v)
+	var err error
+	res := make([]*model.SafetyAssertionInputSpec, len(vSlice))
+	for i := range vSlice {
+		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
+		res[i], err = ec.unmarshalNSafetyAssertionInputSpec2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertionInputSpec(ctx, vSlice[i])
+		if err != nil {
+			return nil, err
+		}
+	}
+	return res, nil
+}
+
+func (ec *executionContext) unmarshalNSafetyAssertionInputSpec2ᚖgithubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertionInputSpec(ctx context.Context, v any) (*model.SafetyAssertionInputSpec, error) {
+	res, err := ec.unmarshalInputSafetyAssertionInputSpec(ctx, v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
 func (ec *executionContext) unmarshalNSafetyAssertionSpec2githubᚗcomᚋguacsecᚋguacᚋpkgᚋassemblerᚋgraphqlᚋmodelᚐSafetyAssertionSpec(ctx context.Context, v any) (model.SafetyAssertionSpec, error) {
 	res, err := ec.unmarshalInputSafetyAssertionSpec(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)

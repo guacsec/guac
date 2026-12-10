@@ -63,7 +63,11 @@ func AddMetadata(predicates *assembler.IngestPredicates, foundIdentities []Trust
 	// TODO: when trust information fields need to be added to GQL nodes
 	// and added here.
 	_ = foundIdentities
-	for _, assertion := range predicates.SafetyAssertions {
+	for _, ingest := range predicates.SafetyAssertions {
+		assertion := ingest.SafetyAssertion
+		if assertion == nil {
+			continue
+		}
 		if srcInfo.Collector != "" {
 			assertion.Collector = srcInfo.Collector
 		}

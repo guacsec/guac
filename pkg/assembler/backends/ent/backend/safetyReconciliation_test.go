@@ -36,10 +36,10 @@ import (
 	"github.com/guacsec/guac/pkg/assembler/graphql/model"
 	"github.com/guacsec/guac/pkg/assembler/graphql/resolvers"
 	"github.com/guacsec/guac/pkg/assembler/helpers"
-	"github.com/guacsec/guac/pkg/certifier/safetyassertion"
 	"github.com/guacsec/guac/pkg/handler/processor"
 	"github.com/guacsec/guac/pkg/ingestor"
 	sracparser "github.com/guacsec/guac/pkg/ingestor/parser/srac"
+	"github.com/guacsec/guac/pkg/reconciler/safetyassertion"
 	sracsource "github.com/guacsec/guac/pkg/srac"
 	"go.uber.org/zap"
 )
@@ -231,6 +231,8 @@ func TestSafetyReconciliationPostgres(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	addDigest(strings.Repeat("cd", 32))
+	check(model.SafetyCorrelationStatusInvalid, "COMPONENT_DIGEST_MISMATCH")
 	addDigest(expected)
 	row := check(model.SafetyCorrelationStatusMatched, "EXACT_PACKAGE_VERSIONS_RESOLVED")
 	if row.Binding == nil || !strings.Contains(row.Binding.MatchedBy, "DIGEST") {
@@ -251,8 +253,6 @@ func TestSafetyReconciliationPostgres(t *testing.T) {
 	if !again.Binding.ResolvedAt.Equal(row.Binding.ResolvedAt) {
 		t.Fatal("repeated reconciliation replaced the binding")
 	}
-	addDigest(strings.Repeat("cd", 32))
-	check(model.SafetyCorrelationStatusInvalid, "COMPONENT_DIGEST_MISMATCH")
 	if n, err := b.client.SafetyAssertion.Query().Count(ctx); err != nil || n != 1 {
 		t.Fatal("reconciliation duplicated an assertion")
 	}
@@ -310,6 +310,28 @@ func TestSafetyReconciliationPostgres(t *testing.T) {
 	if resolved.Binding == nil {
 		t.Fatal("exact qualifier set did not match")
 	}
+	unqualified := q
+	unqualified.AssertionID = "unqualified"
+	unqualified.ComponentPurl = "pkg:generic/only-qualified@1.0"
+	safetyIngestPackage(t, b, unqualified.ComponentPurl+"?arch=arm64")
+	unqualifiedID, err := b.IngestSafetyAssertion(ctx, unqualified)
+	if err != nil {
+		t.Fatal(err)
+	}
+	unresolved, err = b.ReconcileSafetyAssertion(ctx, unqualifiedID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if unresolved.Binding != nil || unresolved.Target.CorrelationStatus != model.SafetyCorrelationStatusPending ||
+		unresolved.Target.CorrelationReason == nil || *unresolved.Target.CorrelationReason != "COMPONENT_NOT_FOUND" {
+		t.Fatalf("unqualified assertion matched a qualified package: %+v", unresolved.Target)
+	}
+	safetyIngestPackage(t, b, unqualified.ComponentPurl)
+	resolved, err = b.ReconcileSafetyAssertion(ctx, unqualifiedID)
+	if err != nil || resolved == nil || resolved.Binding == nil {
+		t.Fatalf("unqualified package did not match: %v", err)
+	}
+
 	oci := safetyAssertionFixture()
 	oci.AssertionID = "oci"
 	oci.ComponentPurl = "pkg:oci/library@1.0?repository_url=registry.example/team/library"

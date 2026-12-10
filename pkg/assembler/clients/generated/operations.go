@@ -12928,6 +12928,16 @@ func (v *IngestSafetyAssertionResponse) GetIngestSafetyAssertion() string {
 	return v.IngestSafetyAssertion
 }
 
+// IngestSafetyAssertionsResponse is returned by IngestSafetyAssertions on success.
+type IngestSafetyAssertionsResponse struct {
+	IngestSafetyAssertions []string `json:"ingestSafetyAssertions"`
+}
+
+// GetIngestSafetyAssertions returns IngestSafetyAssertionsResponse.IngestSafetyAssertions, and is useful for accessing the field via an interface.
+func (v *IngestSafetyAssertionsResponse) GetIngestSafetyAssertions() []string {
+	return v.IngestSafetyAssertions
+}
+
 // IngestSourceIngestSourceSourceIDs includes the requested fields of the GraphQL type SourceIDs.
 // The GraphQL type's documentation follows.
 //
@@ -32216,6 +32226,16 @@ type __IngestSafetyAssertionInput struct {
 // GetAssertion returns __IngestSafetyAssertionInput.Assertion, and is useful for accessing the field via an interface.
 func (v *__IngestSafetyAssertionInput) GetAssertion() SafetyAssertionInputSpec { return v.Assertion }
 
+// __IngestSafetyAssertionsInput is used internally by genqlient
+type __IngestSafetyAssertionsInput struct {
+	Assertions []SafetyAssertionInputSpec `json:"assertions"`
+}
+
+// GetAssertions returns __IngestSafetyAssertionsInput.Assertions, and is useful for accessing the field via an interface.
+func (v *__IngestSafetyAssertionsInput) GetAssertions() []SafetyAssertionInputSpec {
+	return v.Assertions
+}
+
 // __IngestSourceInput is used internally by genqlient
 type __IngestSourceInput struct {
 	Source IDorSourceInput `json:"source"`
@@ -37179,6 +37199,38 @@ func IngestSafetyAssertion(
 	}
 
 	data_ = &IngestSafetyAssertionResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by IngestSafetyAssertions.
+const IngestSafetyAssertions_Operation = `
+mutation IngestSafetyAssertions ($assertions: [SafetyAssertionInputSpec!]!) {
+	ingestSafetyAssertions(assertions: $assertions)
+}
+`
+
+func IngestSafetyAssertions(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	assertions []SafetyAssertionInputSpec,
+) (data_ *IngestSafetyAssertionsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "IngestSafetyAssertions",
+		Query:  IngestSafetyAssertions_Operation,
+		Variables: &__IngestSafetyAssertionsInput{
+			Assertions: assertions,
+		},
+	}
+
+	data_ = &IngestSafetyAssertionsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(

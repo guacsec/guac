@@ -396,6 +396,7 @@ type ComplexityRoot struct {
 		IngestPointOfContacts           func(childComplexity int, subjects model.PackageSourceOrArtifactInputs, pkgMatchType model.MatchFlags, pointOfContacts []*model.PointOfContactInputSpec) int
 		IngestSLSAs                     func(childComplexity int, subjects []*model.IDorArtifactInput, builtFromList [][]*model.IDorArtifactInput, builtByList []*model.IDorBuilderInput, slsaList []*model.SLSAInputSpec) int
 		IngestSafetyAssertion           func(childComplexity int, assertion model.SafetyAssertionInputSpec) int
+		IngestSafetyAssertions          func(childComplexity int, assertions []*model.SafetyAssertionInputSpec) int
 		IngestScorecard                 func(childComplexity int, source model.IDorSourceInput, scorecard model.ScorecardInputSpec) int
 		IngestScorecards                func(childComplexity int, sources []*model.IDorSourceInput, scorecards []*model.ScorecardInputSpec) int
 		IngestSlsa                      func(childComplexity int, subject model.IDorArtifactInput, builtFrom []*model.IDorArtifactInput, builtBy model.IDorBuilderInput, slsa model.SLSAInputSpec) int
@@ -2376,6 +2377,17 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.IngestSafetyAssertion(childComplexity, args["assertion"].(model.SafetyAssertionInputSpec)), true
+	case "Mutation.ingestSafetyAssertions":
+		if e.ComplexityRoot.Mutation.IngestSafetyAssertions == nil {
+			break
+		}
+
+		args, err := ec.field_Mutation_ingestSafetyAssertions_args(ctx, rawArgs)
+		if err != nil {
+			return 0, false
+		}
+
+		return e.ComplexityRoot.Mutation.IngestSafetyAssertions(childComplexity, args["assertions"].([]*model.SafetyAssertionInputSpec)), true
 	case "Mutation.ingestScorecard":
 		if e.ComplexityRoot.Mutation.IngestScorecard == nil {
 			break
@@ -7736,6 +7748,7 @@ type SafetyAssertionConnection {
 
 extend type Mutation {
   ingestSafetyAssertion(assertion: SafetyAssertionInputSpec!): ID!
+  ingestSafetyAssertions(assertions: [SafetyAssertionInputSpec!]!): [ID!]!
   "Resolve from authoritative graph data; callers cannot supply arbitrary binding IDs."
   reconcileSafetyAssertion(id: ID!): SafetyAssertion!
 }

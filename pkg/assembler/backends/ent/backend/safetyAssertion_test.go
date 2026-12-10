@@ -22,6 +22,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -253,4 +254,51 @@ func TestSafetyAssertionPostgres(t *testing.T) {
 			t.Fatal("GraphQL round-trip failed")
 		}
 	})
+}
+
+func TestSafetyAssertionBulkPostgres(t *testing.T) {
+	b := safetyAssertionTestBackend(t)
+	_, gql := safetyTestServer(t, b)
+	ctx := context.Background()
+	existing := safetyAssertionFixture()
+	existingID, err := b.IngestSafetyAssertion(ctx, existing)
+	if err != nil {
+		t.Fatal(err)
+	}
+	second := existing
+	second.AssertionID = "product-b"
+	second.ProductPurl = "pkg:generic/product-b@1.0"
+	second.DocumentDigest = strings.Repeat("cd", 32)
+	batch := []*model.SafetyAssertionInputSpec{&second, &existing, &second}
+	var result struct {
+		IDs []string `json:"ingestSafetyAssertions"`
+	}
+	req := &graphql.Request{
+		Query:     `mutation($a: [SafetyAssertionInputSpec!]!){ingestSafetyAssertions(assertions:$a)}`,
+		Variables: map[string]any{"a": batch},
+	}
+	if err := gql.MakeRequest(ctx, req, &graphql.Response{Data: &result}); err != nil {
+		t.Fatal(err)
+	}
+	if len(result.IDs) != 3 || result.IDs[0] == existingID || result.IDs[1] != existingID || result.IDs[2] != result.IDs[0] {
+		t.Fatalf("bulk IDs did not preserve input order and duplicates: %v", result.IDs)
+	}
+	ids, err := b.IngestSafetyAssertions(ctx, batch)
+	if err != nil || !slices.Equal(ids, result.IDs) {
+		t.Fatalf("bulk retry changed IDs: %v, %v", ids, err)
+	}
+
+	fresh := existing
+	fresh.DocumentDigest = strings.Repeat("ef", 32)
+	conflicting := existing
+	conflicting.Rationale = "conflicting authored content"
+	if _, err := b.IngestSafetyAssertions(ctx, []*model.SafetyAssertionInputSpec{&fresh, &conflicting}); err == nil {
+		t.Fatal("bulk ingest accepted conflicting content")
+	}
+	if n, err := b.client.SafetyAssertion.Query().Count(ctx); err != nil || n != 2 {
+		t.Fatalf("failed batch left partial assertions: %d, %v", n, err)
+	}
+	if n, err := b.client.SafetyAssertionDocument.Query().Count(ctx); err != nil || n != 2 {
+		t.Fatalf("failed batch left partial documents: %d, %v", n, err)
+	}
 }

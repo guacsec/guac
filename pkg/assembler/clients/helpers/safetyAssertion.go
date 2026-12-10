@@ -20,17 +20,36 @@ import (
 	"fmt"
 
 	"github.com/Khan/genqlient/graphql"
+	"github.com/guacsec/guac/pkg/assembler"
 	"github.com/guacsec/guac/pkg/assembler/clients/generated"
 )
 
-func ingestSafetyAssertions(ctx context.Context, client graphql.Client, assertions []*generated.SafetyAssertionInputSpec) error {
-	for _, assertion := range assertions {
+func ingestSafetyAssertions(ctx context.Context, client graphql.Client, assertions []assembler.SafetyAssertionIngest) error {
+	for _, ingest := range assertions {
+		assertion := ingest.SafetyAssertion
 		if assertion == nil {
 			return fmt.Errorf("nil safety assertion")
 		}
 		if _, err := generated.IngestSafetyAssertion(ctx, client, *assertion); err != nil {
 			return fmt.Errorf("ingest safety assertion %q: %w", assertion.AssertionId, err)
 		}
+	}
+	return nil
+}
+
+func bulkIngestSafetyAssertions(ctx context.Context, client graphql.Client, assertions []assembler.SafetyAssertionIngest) error {
+	if len(assertions) == 0 {
+		return nil
+	}
+	inputs := make([]generated.SafetyAssertionInputSpec, 0, len(assertions))
+	for _, ingest := range assertions {
+		if ingest.SafetyAssertion == nil {
+			return fmt.Errorf("nil safety assertion")
+		}
+		inputs = append(inputs, *ingest.SafetyAssertion)
+	}
+	if _, err := generated.IngestSafetyAssertions(ctx, client, inputs); err != nil {
+		return fmt.Errorf("bulk ingest safety assertions: %w", err)
 	}
 	return nil
 }

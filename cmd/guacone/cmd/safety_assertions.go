@@ -24,37 +24,74 @@ import (
 	"time"
 
 	"github.com/Khan/genqlient/graphql"
-	"github.com/guacsec/guac/pkg/certifier/safetyassertion"
 	"github.com/guacsec/guac/pkg/cli"
 	"github.com/guacsec/guac/pkg/logging"
+	"github.com/guacsec/guac/pkg/reconciler/safetyassertion"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )
 
+type safetyAssertionOptions struct {
+	endpoint   string
+	headerFile string
+	pageSize   int
+	poll       bool
+	interval   time.Duration
+}
+
 var safetyAssertionsCmd = &cobra.Command{
-	Use: "safety-assertions", Short: "Resolve safety assertion targets against existing package versions",
-	RunE: func(cmd *cobra.Command, args []string) error {
-		pageSize, err := cmd.Flags().GetInt("page-size")
+	Use:   "reconcile-safety-assertions",
+	Short: "Resolve safety assertion targets against existing package versions",
+	Args:  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, _ []string) error {
+		opts, err := validateSafetyAssertionFlags(
+			viper.GetString("gql-addr"), viper.GetString("header-file"),
+			viper.GetInt("page-size"), viper.GetBool("poll"), viper.GetString("interval"),
+		)
 		if err != nil {
 			return err
 		}
-		endpoint := viper.GetString("gql-addr")
-		if endpoint == "" {
-			return fmt.Errorf("gql-addr is required")
-		}
+
 		ctx, cancel := signal.NotifyContext(logging.WithLogger(cmd.Context()), os.Interrupt, syscall.SIGTERM)
 		defer cancel()
-		transport := cli.HTTPHeaderTransport(ctx, viper.GetString("header-file"), http.DefaultTransport)
-		client := graphql.NewClient(endpoint, &http.Client{Transport: transport, Timeout: time.Minute})
-		reconciler, err := safetyassertion.New(client, pageSize)
+		transport := cli.HTTPHeaderTransport(ctx, opts.headerFile, http.DefaultTransport)
+		client := graphql.NewClient(opts.endpoint, &http.Client{Transport: transport, Timeout: time.Minute})
+		reconciler, err := safetyassertion.New(client, opts.pageSize)
 		if err != nil {
 			return err
 		}
-		return reconciler.Run(ctx, viper.GetBool("poll"), viper.GetDuration("interval"))
+		return reconciler.Run(ctx, opts.poll, opts.interval)
 	},
 }
 
+func validateSafetyAssertionFlags(endpoint, headerFile string, pageSize int, poll bool, interval string) (safetyAssertionOptions, error) {
+	opts := safetyAssertionOptions{endpoint: endpoint, headerFile: headerFile, pageSize: pageSize, poll: poll}
+	if endpoint == "" {
+		return opts, fmt.Errorf("gql-addr is required")
+	}
+	if pageSize <= 0 {
+		return opts, fmt.Errorf("page-size must be positive")
+	}
+	if poll {
+		duration, err := time.ParseDuration(interval)
+		if err != nil || duration <= 0 {
+			return opts, fmt.Errorf("interval must be a positive duration in polling mode")
+		}
+		opts.interval = duration
+	}
+	return opts, nil
+}
+
 func init() {
-	safetyAssertionsCmd.Flags().Int("page-size", 100, "Number of safety assertions to fetch per page")
-	certifierCmd.AddCommand(safetyAssertionsCmd)
+	set, err := cli.BuildFlags([]string{"poll", "interval", "page-size"})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "failed to setup flag: %v\n", err)
+		os.Exit(1)
+	}
+	safetyAssertionsCmd.Flags().AddFlagSet(set)
+	if err := viper.BindPFlags(safetyAssertionsCmd.Flags()); err != nil {
+		fmt.Fprintf(os.Stderr, "failed to bind flags: %v\n", err)
+		os.Exit(1)
+	}
+	rootCmd.AddCommand(safetyAssertionsCmd)
 }

@@ -25,6 +25,10 @@ import (
 func (c *neo4jClient) IngestSafetyAssertion(ctx context.Context, assertion model.SafetyAssertionInputSpec) (string, error) {
 	return "", fmt.Errorf("safety assertions require the Ent/PostgreSQL backend")
 }
+func (c *neo4jClient) IngestSafetyAssertions(ctx context.Context, assertions []*model.SafetyAssertionInputSpec) ([]string, error) {
+	return nil, fmt.Errorf("safety assertions require the Ent/PostgreSQL backend")
+}
+
 func (c *neo4jClient) SafetyAssertions(ctx context.Context, spec *model.SafetyAssertionSpec) ([]*model.SafetyAssertion, error) {
 	return nil, fmt.Errorf("safety assertions require the Ent/PostgreSQL backend")
 }
