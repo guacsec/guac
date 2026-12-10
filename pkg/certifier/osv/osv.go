@@ -191,6 +191,7 @@ func filterVulnsAffectingPurl(raw string, vulns []osv_models.Vulnerability) []os
 			ecosystem = "Alpine:v" + version
 		}
 	}
+	osvName := osvPackageName(pkg)
 	var kept []osv_models.Vulnerability
 	for _, vuln := range vulns {
 		if len(vuln.Affected) == 0 {
@@ -206,7 +207,7 @@ func filterVulnsAffectingPurl(raw string, vulns []osv_models.Vulnerability) []os
 				if identity.Type != pkg.Type || identity.Namespace != pkg.Namespace || identity.Name != pkg.Name {
 					continue
 				}
-			} else if ap.Name != pkg.Name && (pkg.Type != "maven" || ap.Name != pkg.Namespace+":"+pkg.Name) {
+			} else if ap.Name != osvName {
 				continue
 			}
 			if len(affected.Versions) == 0 || slices.Contains(affected.Versions, pkg.Version) {
@@ -216,6 +217,24 @@ func filterVulnsAffectingPurl(raw string, vulns []osv_models.Vulnerability) []os
 		}
 	}
 	return kept
+}
+
+// osvPackageName returns the full ecosystem-specific name OSV uses in
+// affected.package.name for pkg, such as "@scope/name" for npm,
+// "example.com/a/b" for Go and "group:artifact" for Maven.
+func osvPackageName(pkg packageurl.PackageURL) string {
+	switch {
+	case pkg.Namespace == "":
+		return pkg.Name
+	case pkg.Type == "maven":
+		return pkg.Namespace + ":" + pkg.Name
+	case pkg.Type == "apk" || pkg.Type == "deb" || pkg.Type == "rpm" || pkg.Type == "alpm":
+		// The namespace names the distribution, which OSV keeps in the
+		// ecosystem rather than the package name.
+		return pkg.Name
+	default:
+		return pkg.Namespace + "/" + pkg.Name
+	}
 }
 
 // generateDocument generated the processor document for ingestion

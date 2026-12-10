@@ -444,3 +444,37 @@ func TestFilterVulnsAffectingPurl(t *testing.T) {
 	other := osv_models.Vulnerability{ID: "other-release", Affected: []osv_models.Affected{affected}}
 	assert.Equal(t, []osv_models.Vulnerability{current}, filterVulnsAffectingPurl(purl, []osv_models.Vulnerability{fixed, current, other}))
 }
+
+func TestFilterVulnsAffectingPurlNameFallback(t *testing.T) {
+	tests := []struct {
+		name   string
+		purl   string
+		osvPkg string
+		want   bool
+	}{
+		{name: "scoped npm", purl: "pkg:npm/%40review/example@1.2.3", osvPkg: "@review/example", want: true},
+		{name: "scoped npm other scope", purl: "pkg:npm/%40review/example@1.2.3", osvPkg: "@other/example", want: false},
+		{name: "scoped npm basename only", purl: "pkg:npm/%40review/example@1.2.3", osvPkg: "example", want: false},
+		{name: "unscoped npm", purl: "pkg:npm/lodash@1.2.3", osvPkg: "lodash", want: true},
+		{name: "go module", purl: "pkg:golang/example.com/review/module@1.2.3", osvPkg: "example.com/review/module", want: true},
+		{name: "go module other path", purl: "pkg:golang/example.com/review/module@1.2.3", osvPkg: "example.com/other/module", want: false},
+		{name: "go module basename only", purl: "pkg:golang/example.com/review/module@1.2.3", osvPkg: "module", want: false},
+		{name: "maven", purl: "pkg:maven/org.example/lib@1.2.3", osvPkg: "org.example:lib", want: true},
+		{name: "maven other group", purl: "pkg:maven/org.example/lib@1.2.3", osvPkg: "org.other:lib", want: false},
+		{name: "debian", purl: "pkg:deb/debian/curl@1.2.3", osvPkg: "curl", want: true},
+		{name: "alpine", purl: "pkg:apk/alpine/busybox@1.2.3", osvPkg: "busybox", want: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			affected := osv_models.Affected{Versions: []string{"1.2.3"}}
+			affected.Package.Name = tt.osvPkg
+			vuln := osv_models.Vulnerability{ID: "GHSA-test", Affected: []osv_models.Affected{affected}}
+			got := filterVulnsAffectingPurl(tt.purl, []osv_models.Vulnerability{vuln})
+			if tt.want {
+				assert.Equal(t, []osv_models.Vulnerability{vuln}, got)
+			} else {
+				assert.Empty(t, got)
+			}
+		})
+	}
+}
