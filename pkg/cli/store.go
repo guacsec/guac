@@ -88,7 +88,8 @@ func init() {
 
 	// certifier
 	set.Bool("service-poll", true, "sets the collector or certifier to polling mode")
-	set.BoolP("poll", "p", false, "sets the collector or certifier to polling mode")
+	set.BoolP("poll", "p", false, "enable periodic polling")
+	set.Int("page-size", 100, "number of safety assertions to fetch per page")
 
 	// set the batch size for the package pagination query
 	set.Int("certifier-batch-size", 60000, "sets the batch size for pagination query for the certifier")

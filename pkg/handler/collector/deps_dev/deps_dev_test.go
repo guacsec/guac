@@ -195,7 +195,7 @@ func Test_depsCollector_RetrieveArtifacts(t *testing.T) {
 			poll:       true,
 			interval:   time.Second,
 			wantErr:    true,
-			errMessage: context.DeadlineExceeded,
+			errMessage: context.Canceled,
 		},
 		{
 			name:     "disable getting deps -- only metadata is retrieved",
@@ -222,7 +222,7 @@ func Test_depsCollector_RetrieveArtifacts(t *testing.T) {
 			var ctx context.Context
 			var cancel context.CancelFunc
 			if tt.poll {
-				ctx, cancel = context.WithTimeout(context.Background(), tt.interval)
+				ctx, cancel = context.WithTimeout(t.Context(), 30*time.Second)
 				defer cancel()
 			} else {
 				ctx = context.Background()
@@ -241,6 +241,10 @@ func Test_depsCollector_RetrieveArtifacts(t *testing.T) {
 			var collectedDocs []*processor.Document
 			em := func(d *processor.Document) error {
 				collectedDocs = append(collectedDocs, d)
+				if tt.poll && len(collectedDocs) == len(tt.want) {
+					// Let the live request finish before stopping the polling collector.
+					cancel()
+				}
 				return nil
 			}
 			eh := func(err error) bool {
@@ -261,7 +265,7 @@ func Test_depsCollector_RetrieveArtifacts(t *testing.T) {
 				t.Errorf("g.Type() = %s, want %s", c.Type(), DepsCollector)
 			}
 			if len(collectedDocs) != len(tt.want) {
-				t.Errorf("Wanted %v elements, but got %v", len(tt.want), len(collectedDocs))
+				t.Fatalf("Wanted %v elements, but got %v", len(tt.want), len(collectedDocs))
 			}
 			for i := range collectedDocs {
 				tt.want[i].SourceInformation.DocumentRef = actualDocRef(collectedDocs[i].Blob)
