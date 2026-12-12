@@ -59,6 +59,16 @@ func TestProjectKeyHandlesGitScheme(t *testing.T) {
 			url:    "git+https://github.com/isaacs/minimatch.git",
 			wantID: "github.com/isaacs/minimatch",
 		},
+		{
+			name:   "plain http scheme from deps.dev",
+			url:    "http://github.com/celery/py-amqp",
+			wantID: "github.com/celery/py-amqp",
+		},
+		{
+			name:   "scp-like ssh syntax from deps.dev",
+			url:    "git@github.com:goinstant/buffer-equal-constant-time.git",
+			wantID: "github.com/goinstant/buffer-equal-constant-time",
+		},
 	}
 
 	for _, tt := range tests {
@@ -137,5 +147,38 @@ func TestCollectAdditionalMetadataHandlesGitScheme(t *testing.T) {
 	}
 	if pkgComponent.Scorecard.AggregateScore != float64(float32(2.6)) {
 		t.Errorf("AggregateScore = %v, want ~2.6", pkgComponent.Scorecard.AggregateScore)
+	}
+}
+
+func TestNormalizeSourceRepoURL(t *testing.T) {
+	tests := []struct {
+		in, want string
+	}{
+		{"git://github.com/debug-js/debug.git", "git+git://github.com/debug-js/debug.git"},
+		{"http://github.com/celery/py-amqp", "https://github.com/celery/py-amqp"},
+		{"git@github.com:goinstant/buffer-equal-constant-time.git", "git+ssh://git@github.com/goinstant/buffer-equal-constant-time.git"},
+		{"git@gitlab.com:/group/project.git", "git+ssh://git@gitlab.com/group/project.git"},
+		// already accepted by helpers.VcsToSrc: left alone
+		{"https://github.com/vercel/ms", "https://github.com/vercel/ms"},
+		{"git+https://github.com/isaacs/minimatch.git", "git+https://github.com/isaacs/minimatch.git"},
+		{"git+ssh://git@github.com/DABH/colors.js.git", "git+ssh://git@github.com/DABH/colors.js.git"},
+		// not scp-like: no user, no path, or a slash before the @
+		{"github.com:owner/repo", "github.com:owner/repo"},
+		{"git@github.com", "git@github.com"},
+		{"git@github.com:", "git@github.com:"},
+		{"owner/repo@github.com:x", "owner/repo@github.com:x"},
+	}
+	for _, tt := range tests {
+		if got := normalizeSourceRepoURL(tt.in); got != tt.want {
+			t.Errorf("normalizeSourceRepoURL(%q) = %q, want %q", tt.in, got, tt.want)
+		}
+	}
+}
+
+func TestProjectKeyRejectsHTTPOnUnknownHost(t *testing.T) {
+	d := &DepsClient{}
+	ver := &pb.Version{Links: []*pb.Link{{Label: sourceRepo, Url: "http://example.com/owner/repo"}}}
+	if got := d.projectKey(ver); got != nil {
+		t.Errorf("projectKey(http://example.com/owner/repo) = %q, want nil", got.Id)
 	}
 }

@@ -687,14 +687,36 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 	return nil
 }
 
-// normalizeSourceRepoURL converts bare git:// URLs returned by deps.dev
-// (case-insensitively) into SPDX VCS syntax (git+git://) expected by helpers.VcsToSrc.
+// normalizeSourceRepoURL rewrites SOURCE_REPO URL forms returned by deps.dev
+// that helpers.VcsToSrc rejects into forms it accepts:
+//
+//	git://host/path      -> git+git://host/path (scheme matched case-insensitively)
+//	http://host/path     -> https://host/path (VcsToSrc still checks the host)
+//	user@host:owner/repo -> git+ssh://user@host/owner/repo
 func normalizeSourceRepoURL(rawURL string) string {
-	const prefix = "git://"
-	if len(rawURL) >= len(prefix) && strings.EqualFold(rawURL[:len(prefix)], prefix) {
-		return "git+git://" + rawURL[len(prefix):]
+	const gitPrefix = "git://"
+	switch {
+	case len(rawURL) >= len(gitPrefix) && strings.EqualFold(rawURL[:len(gitPrefix)], gitPrefix):
+		return "git+git://" + rawURL[len(gitPrefix):]
+	case strings.HasPrefix(rawURL, "http://"):
+		return "https://" + strings.TrimPrefix(rawURL, "http://")
+	case isSCPLikeURL(rawURL):
+		user, rest, _ := strings.Cut(rawURL, "@")
+		host, path, _ := strings.Cut(rest, ":")
+		return "git+ssh://" + user + "@" + host + "/" + strings.TrimPrefix(path, "/")
 	}
 	return rawURL
+}
+
+// isSCPLikeURL reports whether s uses git's scp-like syntax (user@host:path),
+// which has no scheme and cannot be parsed by net/url.
+func isSCPLikeURL(s string) bool {
+	if strings.Contains(s, "://") {
+		return false
+	}
+	at := strings.Index(s, "@")
+	colon := strings.Index(s, ":")
+	return at > 0 && colon > at+1 && colon < len(s)-1 && !strings.Contains(s[:at], "/")
 }
 
 // registerMetrics registers the Metrics for the collector.
