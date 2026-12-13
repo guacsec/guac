@@ -388,8 +388,8 @@ func (s *spdxParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 			cl.DeclaredLicense = modifiedDecLicense
 			cl.DiscoveredLicense = modifiedDisLicense
 
-			dec := common.ParseLicenses(modifiedDecLicense, &lv, s.licenseInLine)
-			dis := common.ParseLicenses(modifiedDisLicense, &lv, s.licenseInLine)
+			dec := common.ParseLicenses(modifiedDecLicense, &lv, s.licenseInLine, false)
+			dis := common.ParseLicenses(modifiedDisLicense, &lv, s.licenseInLine, false)
 			for _, pkg := range s.packagePackages[id] {
 				cli := assembler.CertifyLegalIngest{
 					Pkg:          pkg,
