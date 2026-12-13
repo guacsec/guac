@@ -40,6 +40,16 @@ func TestProjectKeyHandlesGitScheme(t *testing.T) {
 			wantID: "github.com/debug-js/debug",
 		},
 		{
+			name:   "uppercase bare GIT scheme",
+			url:    "GIT://github.com/debug-js/debug.git",
+			wantID: "github.com/debug-js/debug",
+		},
+		{
+			name:   "mixed-case bare Git scheme",
+			url:    "Git://github.com/debug-js/debug.git",
+			wantID: "github.com/debug-js/debug",
+		},
+		{
 			name:   "https scheme unchanged",
 			url:    "https://github.com/vercel/ms",
 			wantID: "github.com/vercel/ms",

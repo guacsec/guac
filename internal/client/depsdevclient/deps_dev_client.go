@@ -688,10 +688,11 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 }
 
 // normalizeSourceRepoURL converts bare git:// URLs returned by deps.dev
-// into SPDX VCS syntax (git+git://) expected by helpers.VcsToSrc.
+// (case-insensitively) into SPDX VCS syntax (git+git://) expected by helpers.VcsToSrc.
 func normalizeSourceRepoURL(rawURL string) string {
-	if strings.HasPrefix(rawURL, "git://") {
-		return "git+" + rawURL
+	const prefix = "git://"
+	if len(rawURL) >= len(prefix) && strings.EqualFold(rawURL[:len(prefix)], prefix) {
+		return "git+git://" + rawURL[len(prefix):]
 	}
 	return rawURL
 }
