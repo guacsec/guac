@@ -71,7 +71,11 @@ type osvOptions struct {
 var osvCmd = &cobra.Command{
 	Use:   "osv [flags]",
 	Short: "runs the osv certifier",
-	Run: func(cmd *cobra.Command, args []string) {
+	// Certifier and ingestion failures are returned from RunE so guacone exits
+	// non-zero. Execute prints the error, so cobra should not print it or the usage.
+	SilenceUsage:  true,
+	SilenceErrors: true,
+	RunE: func(cmd *cobra.Command, args []string) error {
 		opts, err := validateOSVFlags(
 			viper.GetString("gql-addr"),
 			viper.GetString("header-file"),
@@ -267,6 +271,7 @@ var osvCmd = &cobra.Command{
 			defer wg.Done()
 			if err := certify.Certify(ctx, packageQuery, emit, errHandler, opts.poll, opts.interval); err != nil {
 				logger.Errorf("Unhandled error in the certifier: %s", err)
+				atomic.StoreInt32(&gotErr, 1)
 			}
 			done <- true
 		}()
@@ -285,9 +290,10 @@ var osvCmd = &cobra.Command{
 
 		if atomic.LoadInt32(&gotErr) == 1 {
 			logger.Errorf("completed ingestion with errors")
-		} else {
-			logger.Infof("completed ingesting %v documents", totalNum)
+			return fmt.Errorf("osv certifier completed with errors")
 		}
+		logger.Infof("completed ingesting %v documents", totalNum)
+		return nil
 	},
 }
 
