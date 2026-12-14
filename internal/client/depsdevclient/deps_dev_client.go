@@ -690,22 +690,28 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 // normalizeSourceRepoURL rewrites SOURCE_REPO URL forms returned by deps.dev
 // that helpers.VcsToSrc rejects into forms it accepts:
 //
-//	git://host/path      -> git+git://host/path (scheme matched case-insensitively)
+//	git://host/path      -> git+git://host/path
 //	http://host/path     -> https://host/path (VcsToSrc still checks the host)
 //	user@host:owner/repo -> git+ssh://user@host/owner/repo
+//
+// Schemes are matched case-insensitively.
 func normalizeSourceRepoURL(rawURL string) string {
-	const gitPrefix = "git://"
 	switch {
-	case len(rawURL) >= len(gitPrefix) && strings.EqualFold(rawURL[:len(gitPrefix)], gitPrefix):
-		return "git+git://" + rawURL[len(gitPrefix):]
-	case strings.HasPrefix(rawURL, "http://"):
-		return "https://" + strings.TrimPrefix(rawURL, "http://")
+	case hasPrefixFold(rawURL, "git://"):
+		return "git+git://" + rawURL[len("git://"):]
+	case hasPrefixFold(rawURL, "http://"):
+		return "https://" + rawURL[len("http://"):]
 	case isSCPLikeURL(rawURL):
 		user, rest, _ := strings.Cut(rawURL, "@")
 		host, path, _ := strings.Cut(rest, ":")
 		return "git+ssh://" + user + "@" + host + "/" + strings.TrimPrefix(path, "/")
 	}
 	return rawURL
+}
+
+// hasPrefixFold reports whether s begins with prefix, ignoring ASCII case.
+func hasPrefixFold(s, prefix string) bool {
+	return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
 }
 
 // isSCPLikeURL reports whether s uses git's scp-like syntax (user@host:path),

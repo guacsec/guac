@@ -65,6 +65,11 @@ func TestProjectKeyHandlesGitScheme(t *testing.T) {
 			wantID: "github.com/celery/py-amqp",
 		},
 		{
+			name:   "uppercase HTTP scheme",
+			url:    "HTTP://github.com/celery/py-amqp",
+			wantID: "github.com/celery/py-amqp",
+		},
+		{
 			name:   "scp-like ssh syntax from deps.dev",
 			url:    "git@github.com:goinstant/buffer-equal-constant-time.git",
 			wantID: "github.com/goinstant/buffer-equal-constant-time",
@@ -155,13 +160,20 @@ func TestNormalizeSourceRepoURL(t *testing.T) {
 		in, want string
 	}{
 		{"git://github.com/debug-js/debug.git", "git+git://github.com/debug-js/debug.git"},
+		{"GIT://github.com/debug-js/debug.git", "git+git://github.com/debug-js/debug.git"},
 		{"http://github.com/celery/py-amqp", "https://github.com/celery/py-amqp"},
+		{"HTTP://github.com/celery/py-amqp", "https://github.com/celery/py-amqp"},
+		{"Http://github.com/celery/py-amqp", "https://github.com/celery/py-amqp"},
 		{"git@github.com:goinstant/buffer-equal-constant-time.git", "git+ssh://git@github.com/goinstant/buffer-equal-constant-time.git"},
 		{"git@gitlab.com:/group/project.git", "git+ssh://git@gitlab.com/group/project.git"},
 		// already accepted by helpers.VcsToSrc: left alone
 		{"https://github.com/vercel/ms", "https://github.com/vercel/ms"},
 		{"git+https://github.com/isaacs/minimatch.git", "git+https://github.com/isaacs/minimatch.git"},
 		{"git+ssh://git@github.com/DABH/colors.js.git", "git+ssh://git@github.com/DABH/colors.js.git"},
+		// too short or opaque to carry a scheme: left alone
+		{"git:", "git:"},
+		{"git:/", "git:/"},
+		{"http:/", "http:/"},
 		// not scp-like: no user, no path, or a slash before the @
 		{"github.com:owner/repo", "github.com:owner/repo"},
 		{"git@github.com", "git@github.com"},
