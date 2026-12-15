@@ -453,7 +453,7 @@ func (o *ociCollector) fetchReferrerArtifacts(ctx context.Context, repo string, 
 					referrerDigest := fmt.Sprintf("%v@%v", repo, referrerDescDigest)
 					e := fetchOCIArtifactBlobs(ctx, rc, referrerDigest, referrerDesc.ArtifactType, docChannel)
 					if e != nil {
-						errorChan <- fmt.Errorf("failed retrieving artifact blobs from registry: %w", err)
+						errorChan <- fmt.Errorf("failed retrieving artifact blobs from registry: %w", e)
 						cancel()
 						return
 					}
@@ -501,6 +501,11 @@ func fetchOCIArtifactBlobs(
 
 	m, err := rc.ManifestGet(ctx, r)
 	if err != nil {
+		// A digest reference comes from the registry's own referrers list or image
+		// index, so the manifest exists and failing to get it must not be ignored.
+		if r.Digest != "" {
+			return fmt.Errorf("failed retrieving manifest for %v: %w", artifact, err)
+		}
 		// this is a normal behavior, not an error when the digest does not have an attestation
 		// explicitly logging it as info to avoid call-stack when logging
 		logger.Infof("unable to get manifest for %v: %v", artifact, err)
