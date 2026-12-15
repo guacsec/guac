@@ -112,6 +112,15 @@ func TestSPDXProcessor_ValidateSchema(t *testing.T) {
 		},
 		expectErr: true,
 	}, {
+		name: "valid tag-value SPDX document",
+		doc: processor.Document{
+			Blob:              testdata.SpdxZephyrTagValue,
+			Format:            processor.FormatUnknown,
+			Type:              processor.DocumentSPDX,
+			SourceInformation: processor.SourceInformation{},
+		},
+		expectErr: false,
+	}, {
 		name: "invalid SPDX DocumentIdentifier",
 		doc: processor.Document{
 			Blob:              testdata.SpdxInvalidSPDXIdentifierExample,

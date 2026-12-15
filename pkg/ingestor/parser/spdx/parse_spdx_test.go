@@ -536,6 +536,94 @@ func Test_spdxParser(t *testing.T) {
 			wantErr: false,
 		},
 		{
+			name: "tag-value SPDX with files nested under a package",
+			additionalOpts: []cmp.Option{
+				cmpopts.IgnoreFields(assembler.HasSBOMIngest{},
+					"HasSBOM"),
+				cmpopts.IgnoreFields(assembler.IngestPredicates{},
+					"CertifyLegal"),
+			},
+			doc: &processor.Document{
+				Blob:   testdata.SpdxZephyrTagValue,
+				Format: processor.FormatUnknown,
+				Type:   processor.DocumentSPDX,
+				SourceInformation: processor.SourceInformation{
+					Collector: "TestCollector",
+					Source:    "TestSource",
+				},
+			},
+			wantPredicates: &assembler.IngestPredicates{
+				IsDependency: []assembler.IsDependencyIngest{
+					{
+						Pkg:    pUrlToPkgDiscardError("pkg:guac/pkg/app-sources"),
+						DepPkg: pUrlToPkgDiscardError("pkg:guac/files/sha1:a8e19244e7e36faafb545c6cc201b082e4ed531c?filename=./src/main.c"),
+						IsDependency: &generated.IsDependencyInputSpec{
+							DependencyType: generated.DependencyTypeUnknown,
+							Justification:  "Derived from SPDX CONTAINS relationship",
+						},
+					},
+				},
+				IsOccurrence: []assembler.IsOccurrenceIngest{
+					{
+						Pkg: pUrlToPkgDiscardError("pkg:guac/files/sha1:a8e19244e7e36faafb545c6cc201b082e4ed531c?filename=./src/main.c"),
+						Artifact: &generated.ArtifactInputSpec{
+							Algorithm: "sha1",
+							Digest:    "a8e19244e7e36faafb545c6cc201b082e4ed531c",
+						},
+						IsOccurrence: &generated.IsOccurrenceInputSpec{Justification: "spdx file with checksum"},
+					},
+				},
+				HasSBOM: []assembler.HasSBOMIngest{
+					{Pkg: pUrlToPkgDiscardError("pkg:guac/pkg/app-sources")},
+				},
+			},
+			wantErr: false,
+		},
+		{
+			name: "tag-value SPDX that also states the package CONTAINS its file",
+			additionalOpts: []cmp.Option{
+				cmpopts.IgnoreFields(assembler.HasSBOMIngest{},
+					"HasSBOM"),
+				cmpopts.IgnoreFields(assembler.IngestPredicates{},
+					"CertifyLegal"),
+			},
+			doc: &processor.Document{
+				Blob:   []byte(string(testdata.SpdxZephyrTagValue) + "\nRelationship: SPDXRef-app-sources CONTAINS SPDXRef-File-main.c\n"),
+				Format: processor.FormatUnknown,
+				Type:   processor.DocumentSPDX,
+				SourceInformation: processor.SourceInformation{
+					Collector: "TestCollector",
+					Source:    "TestSource",
+				},
+			},
+			wantPredicates: &assembler.IngestPredicates{
+				IsDependency: []assembler.IsDependencyIngest{
+					{
+						Pkg:    pUrlToPkgDiscardError("pkg:guac/pkg/app-sources"),
+						DepPkg: pUrlToPkgDiscardError("pkg:guac/files/sha1:a8e19244e7e36faafb545c6cc201b082e4ed531c?filename=./src/main.c"),
+						IsDependency: &generated.IsDependencyInputSpec{
+							DependencyType: generated.DependencyTypeUnknown,
+							Justification:  "Derived from SPDX CONTAINS relationship",
+						},
+					},
+				},
+				IsOccurrence: []assembler.IsOccurrenceIngest{
+					{
+						Pkg: pUrlToPkgDiscardError("pkg:guac/files/sha1:a8e19244e7e36faafb545c6cc201b082e4ed531c?filename=./src/main.c"),
+						Artifact: &generated.ArtifactInputSpec{
+							Algorithm: "sha1",
+							Digest:    "a8e19244e7e36faafb545c6cc201b082e4ed531c",
+						},
+						IsOccurrence: &generated.IsOccurrenceInputSpec{Justification: "spdx file with checksum"},
+					},
+				},
+				HasSBOM: []assembler.HasSBOMIngest{
+					{Pkg: pUrlToPkgDiscardError("pkg:guac/pkg/app-sources")},
+				},
+			},
+			wantErr: false,
+		},
+		{
 			name: "SPDX with files that have empty file hash representation",
 			additionalOpts: []cmp.Option{
 				cmpopts.IgnoreFields(assembler.HasSBOMIngest{},
