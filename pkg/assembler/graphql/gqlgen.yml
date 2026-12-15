@@ -45,6 +45,8 @@ autobind:
 #
 # We add mapping for `Int` to support multiple integral types
 models:
+  Time:
+    model: github.com/guacsec/guac/pkg/assembler/graphql/scalar.Time
   Int:
     model:
       - github.com/99designs/gqlgen/graphql.Int
