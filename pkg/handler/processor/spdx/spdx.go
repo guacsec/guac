@@ -21,10 +21,11 @@ import (
 
 	"github.com/guacsec/guac/pkg/handler/processor"
 	"github.com/spdx/tools-golang/json"
+	"github.com/spdx/tools-golang/tagvalue"
 )
 
 // SPDXProcessor processes SPDX documents.
-// Currently only supports JSON SPDX documents
+// Supports JSON and tag-value SPDX documents
 type SPDXProcessor struct {
 }
 
@@ -45,7 +46,15 @@ func (p *SPDXProcessor) ValidateSchema(d *processor.Document) error {
 		return nil
 	}
 
-	return fmt.Errorf("unable to support parsing of SPDX document format: %v", d.Format)
+	// tag-value documents are guessed as unknown, or as XML when they contain <text> blocks
+	doc, err := tagvalue.Read(bytes.NewReader(d.Blob))
+	if err != nil {
+		return fmt.Errorf("unable to support parsing of SPDX document format: %v", d.Format)
+	}
+	if doc.SPDXIdentifier != "DOCUMENT" {
+		return fmt.Errorf("document SPDXIdentifier should be DOCUMENT")
+	}
+	return nil
 }
 
 // Unpack takes in the document and tries to unpack it
