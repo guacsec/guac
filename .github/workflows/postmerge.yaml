@@ -40,7 +40,7 @@ jobs:
       - name: Setup the project
         run: go mod download
       - name: Install atlas
-        uses: ariga/setup-atlas@c2de7bd12ab9f9a143ae5a6280b5b416c7c43021 # v0.6
+        uses: ariga/setup-atlas@faac62728ba43fdb33f8a304971906342cc5b724 # v0.7
       - name: Run integration merge test
         env:
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
