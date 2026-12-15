@@ -17,6 +17,7 @@ package simpledb
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"time"
 
@@ -68,7 +69,11 @@ func (s *simpleDb) GetCollectEntries(ctx context.Context, filters []*pb.CollectE
 	defer s.lock.RUnlock()
 	var filterMatchers []glob.Glob
 	for _, f := range filters {
-		filterMatchers = append(filterMatchers, glob.MustCompile(f.Glob))
+		matcher, err := glob.Compile(f.Glob)
+		if err != nil {
+			return nil, fmt.Errorf("invalid glob %q in filter: %w", f.Glob, err)
+		}
+		filterMatchers = append(filterMatchers, matcher)
 	}
 
 	var retList []*pb.CollectEntry
