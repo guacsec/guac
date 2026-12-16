@@ -903,3 +903,122 @@ func Test_cyclonedxParser_getLicenseInformation(t *testing.T) {
 		})
 	}
 }
+
+func TestCycloneDXDisconnectedBranchToReachablePackages(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	components := []cdx.Component{
+		{BOMRef: "app", Type: cdx.ComponentTypeApplication, Name: "app", PackageURL: "pkg:npm/app@1.0.0"},
+		{BOMRef: "a", Type: cdx.ComponentTypeLibrary, Name: "a", PackageURL: "pkg:npm/a@1.0.0"},
+		{BOMRef: "b", Type: cdx.ComponentTypeLibrary, Name: "b", PackageURL: "pkg:npm/b@1.0.0"},
+		{BOMRef: "x", Type: cdx.ComponentTypeLibrary, Name: "x", PackageURL: "pkg:npm/x@1.0.0"},
+		{BOMRef: "y", Type: cdx.ComponentTypeLibrary, Name: "y", PackageURL: "pkg:npm/y@1.0.0"},
+	}
+	dependencies := []cdx.Dependency{
+		{Ref: "app", Dependencies: &[]string{"a"}},
+		{Ref: "a", Dependencies: &[]string{"b"}},
+		{Ref: "x", Dependencies: &[]string{"a", "b", "y"}},
+	}
+	reversed := slices.Clone(dependencies)
+	slices.Reverse(reversed)
+	type edge struct {
+		from, to string
+		kind     model.DependencyType
+	}
+	want := map[edge]int{
+		{"app", "a", model.DependencyTypeDirect}:   1,
+		{"a", "b", model.DependencyTypeDirect}:     1,
+		{"app", "b", model.DependencyTypeIndirect}: 1,
+		{"app", "x", model.DependencyTypeUnknown}:  1,
+		{"app", "y", model.DependencyTypeUnknown}:  1,
+		{"x", "a", model.DependencyTypeDirect}:     1,
+		{"x", "b", model.DependencyTypeDirect}:     1,
+		{"x", "y", model.DependencyTypeDirect}:     1,
+	}
+	for _, tt := range []struct {
+		name         string
+		dependencies []cdx.Dependency
+	}{
+		{name: "root first", dependencies: dependencies},
+		{name: "root last", dependencies: reversed},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			bom := cdx.NewBOM()
+			bom.Metadata = &cdx.Metadata{Component: &components[0]}
+			libraries := components[1:]
+			bom.Components = &libraries
+			bom.Dependencies = &tt.dependencies
+			blob, err := json.Marshal(bom)
+			if err != nil {
+				t.Fatal(err)
+			}
+			parser := NewCycloneDXParser()
+			if err := parser.Parse(ctx, &processor.Document{Blob: blob, Format: processor.FormatJSON, Type: processor.DocumentCycloneDX}); err != nil {
+				t.Fatal(err)
+			}
+			got := map[edge]int{}
+			for _, dep := range parser.GetPredicates(ctx).IsDependency {
+				got[edge{dep.Pkg.Name, dep.DepPkg.Name, dep.IsDependency.DependencyType}]++
+			}
+			if diff := cmp.Diff(want, got); diff != "" {
+				t.Errorf("dependency edges (-want +got):\n%s", diff)
+			}
+		})
+	}
+}
+
+// Test the partial-graph case using the larger Quarkus fixture, with an
+// intentionally disconnected component added to it.
+func TestCycloneDXDisconnectedBranchAgainstQuarkusFixture(t *testing.T) {
+	var bom cdx.BOM
+	if err := json.Unmarshal(testdata.CycloneDXExampleQuarkusDeps, &bom); err != nil {
+		t.Fatal(err)
+	}
+	const direct = "pkg:maven/io.quarkus/quarkus-resteasy-reactive@2.13.4.Final?type=jar"
+	const indirect = "pkg:maven/io.quarkus/quarkus-resteasy-reactive-common@2.13.4.Final?type=jar"
+	const orphan = "pkg:maven/example/disconnected@1.0.0"
+	*bom.Components = append(*bom.Components, cdx.Component{
+		BOMRef: orphan, Type: cdx.ComponentTypeLibrary, Name: "disconnected", PackageURL: orphan,
+	})
+	*bom.Dependencies = append(*bom.Dependencies, cdx.Dependency{
+		Ref: orphan, Dependencies: &[]string{direct, indirect},
+	})
+	blob, err := json.Marshal(bom)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := logging.WithLogger(context.Background())
+	parser := NewCycloneDXParser()
+	if err := parser.Parse(ctx, &processor.Document{Blob: blob, Format: processor.FormatJSON, Type: processor.DocumentCycloneDX}); err != nil {
+		t.Fatal(err)
+	}
+	root, err := asmhelpers.PurlToPkg(bom.Metadata.Component.PackageURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	predicates := parser.GetPredicates(ctx)
+	for _, tt := range []struct {
+		purl string
+		want model.DependencyType
+	}{
+		{direct, model.DependencyTypeDirect},
+		{indirect, model.DependencyTypeIndirect},
+		{orphan, model.DependencyTypeUnknown},
+	} {
+		target, err := asmhelpers.PurlToPkg(tt.purl)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var types []model.DependencyType
+		for _, dep := range predicates.IsDependency {
+			if cmp.Equal(dep.Pkg, root) && cmp.Equal(dep.DepPkg, target) {
+				types = append(types, dep.IsDependency.DependencyType)
+			}
+		}
+		if !slices.Contains(types, tt.want) {
+			t.Errorf("root -> %s: got %v, want %s", tt.purl, types, tt.want)
+		}
+		if tt.want != model.DependencyTypeUnknown && slices.Contains(types, model.DependencyTypeUnknown) {
+			t.Errorf("root -> %s: reachable package also has UNKNOWN edge", tt.purl)
+		}
+	}
+}
