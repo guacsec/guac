@@ -129,7 +129,7 @@ jobs:
       - name: Increase inotify max user watches
         shell: bash
         run: |
-          sudo sysctl fs.inotify.max_user_watches=524288 && sudo sysctl -p
+          sudo sysctl fs.inotify.max_user_watches=524288
       - name: Install tools
         shell: bash
         run: |
