@@ -827,6 +827,102 @@ func TestCycloneDXParserKeepsPublishedWithoutAnalysis(t *testing.T) {
 	}
 }
 
+func cdxVulnDocument(vulnerability string) *processor.Document {
+	return &processor.Document{
+		Blob: []byte(`{
+			"bomFormat": "CycloneDX",
+			"specVersion": "1.5",
+			"version": 1,
+			"metadata": {
+				"timestamp": "2024-01-01T00:00:00Z",
+				"component": {
+					"bom-ref": "app",
+					"type": "application",
+					"name": "app",
+					"version": "1.0",
+					"purl": "pkg:npm/app@1.0"
+				}
+			},
+			"vulnerabilities": [` + vulnerability + `]
+		}`),
+		Format: processor.FormatJSON,
+		Type:   processor.DocumentCycloneDX,
+	}
+}
+
+func TestCycloneDXParserKeepsPublishedWithAnalysis(t *testing.T) {
+	doc := cdxVulnDocument(`{
+		"id": "CVE-2024-0001",
+		"published": "2024-02-03T04:05:06Z",
+		"ratings": [{"method": "CVSSv31", "score": 5.0}],
+		"analysis": {"state": "exploitable"},
+		"affects": [{"ref": "app"}]
+	}`)
+
+	parser := NewCycloneDXParser()
+	if err := parser.Parse(logging.WithLogger(context.Background()), doc); err != nil {
+		t.Fatalf("Parse() error = %v, want nil", err)
+	}
+	predicates := parser.GetPredicates(logging.WithLogger(context.Background()))
+
+	want := time.Date(2024, 2, 3, 4, 5, 6, 0, time.UTC)
+	if len(predicates.Vex) != 1 {
+		t.Fatalf("expected 1 VEX ingest, got %d", len(predicates.Vex))
+	}
+	if got := predicates.Vex[0].VexData.Status; got != model.VexStatusAffected {
+		t.Errorf("Vex Status = %v, want %v", got, model.VexStatusAffected)
+	}
+	if got := predicates.Vex[0].VexData.KnownSince; !got.Equal(want) {
+		t.Errorf("Vex KnownSince = %v, want %v", got, want)
+	}
+	if len(predicates.CertifyVuln) != 1 {
+		t.Fatalf("expected 1 certifyVuln ingest, got %d", len(predicates.CertifyVuln))
+	}
+	if got := predicates.CertifyVuln[0].VulnData.TimeScanned; !got.Equal(want) {
+		t.Errorf("CertifyVuln TimeScanned = %v, want %v", got, want)
+	}
+	if len(predicates.VulnMetadata) != 1 {
+		t.Fatalf("expected 1 vulnMetadata ingest, got %d", len(predicates.VulnMetadata))
+	}
+	if got := predicates.VulnMetadata[0].VulnMetadata.Timestamp; !got.Equal(want) {
+		t.Errorf("VulnMetadata Timestamp = %v, want %v", got, want)
+	}
+}
+
+func TestCycloneDXParserRejectsMalformedPublished(t *testing.T) {
+	tests := []struct {
+		name          string
+		vulnerability string
+	}{
+		{
+			name: "without analysis",
+			vulnerability: `{
+				"id": "CVE-2024-0001",
+				"published": "not-a-date",
+				"affects": [{"ref": "app"}]
+			}`,
+		},
+		{
+			name: "with analysis",
+			vulnerability: `{
+				"id": "CVE-2024-0001",
+				"published": "not-a-date",
+				"analysis": {"state": "exploitable"},
+				"affects": [{"ref": "app"}]
+			}`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			parser := NewCycloneDXParser()
+			err := parser.Parse(logging.WithLogger(context.Background()), cdxVulnDocument(tt.vulnerability))
+			if err == nil {
+				t.Fatal("Parse() error = nil, want an error for a malformed published time")
+			}
+		})
+	}
+}
+
 func guacPkgHelper(name string, version string) *model.PkgInputSpec {
 	pkgURL := guacCDXPkgPurl(name, version, "", false)
 	pkg, _ := asmhelpers.PurlToPkg(pkgURL)

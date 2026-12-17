@@ -597,7 +597,7 @@ func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
 		if vulnerability.Published != "" {
 			publishedTime, err = time.Parse(time.RFC3339, vulnerability.Published)
 			if err != nil {
-				return fmt.Errorf("failed to pase time: %s, with error: %w", vulnerability.Published, err)
+				return fmt.Errorf("failed to parse time: %s, with error: %w", vulnerability.Published, err)
 			}
 		}
 		if vulnerability.Analysis != nil {
