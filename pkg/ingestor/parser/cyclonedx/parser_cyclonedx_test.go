@@ -255,6 +255,59 @@ func Test_cyclonedxParser(t *testing.T) {
 	}
 }
 
+func TestCycloneDXMetadataComponentNesting(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	const bom = `{
+		"bomFormat":"CycloneDX","specVersion":"1.5","version":1,
+		"metadata":{"component":{"type":"application","bom-ref":"root","name":"root","purl":"pkg:npm/root@1",
+			"licenses":[{"license":{"id":"MIT"}}],
+			"components":[{"type":"library","bom-ref":"child","name":"child","purl":"pkg:npm/child@2",
+				"licenses":[{"license":{"id":"Apache-2.0"}}],
+				"components":[{"type":"library","bom-ref":"grandchild","name":"grandchild","purl":"pkg:npm/grandchild@3",
+					"licenses":[{"license":{"id":"BSD-3-Clause"}}]}]
+			}]
+		}},
+		"components":[{"type":"library","bom-ref":"other","name":"other","purl":"pkg:npm/other@4"}],
+		"dependencies":[{"ref":"root","dependsOn":["child","other"]},{"ref":"child","dependsOn":["grandchild"]}]
+	}`
+	parser := NewCycloneDXParser()
+	if err := parser.Parse(ctx, &processor.Document{
+		Blob: []byte(bom), Format: processor.FormatJSON, Type: processor.DocumentCycloneDX,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	preds := parser.GetPredicates(ctx)
+	type edge struct {
+		from, to string
+		kind     model.DependencyType
+	}
+	wantEdges := map[edge]int{
+		{"root", "child", model.DependencyTypeDirect}:        1,
+		{"root", "other", model.DependencyTypeDirect}:        1,
+		{"child", "grandchild", model.DependencyTypeDirect}:  1,
+		{"root", "grandchild", model.DependencyTypeIndirect}: 1,
+	}
+	gotEdges := map[edge]int{}
+	for _, dep := range preds.IsDependency {
+		gotEdges[edge{dep.Pkg.Name, dep.DepPkg.Name, dep.IsDependency.DependencyType}]++
+	}
+	if diff := cmp.Diff(wantEdges, gotEdges); diff != "" {
+		t.Errorf("dependency edges (-want +got):\n%s", diff)
+	}
+
+	wantLegal := map[string]int{"root": 1, "child": 1, "grandchild": 1}
+	gotLegal := map[string]int{}
+	for _, legal := range preds.CertifyLegal {
+		gotLegal[legal.Pkg.Name]++
+	}
+	if diff := cmp.Diff(wantLegal, gotLegal); diff != "" {
+		t.Errorf("packages with legal predicates (-want +got):\n%s", diff)
+	}
+	if got := len(preds.HasSBOM); got != 1 {
+		t.Errorf("got %d HasSBOM predicates, want one for the root", got)
+	}
+}
+
 func TestDependencyClassificationIgnoresCycloneDXEntryOrder(t *testing.T) {
 	ctx := logging.WithLogger(context.Background())
 	components := []cdx.Component{

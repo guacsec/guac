@@ -178,6 +178,9 @@ func (c *cyclonedxParser) getTopLevelPackage() error {
 				return fmt.Errorf("failed to get license information for top level package with error: %w", err)
 			}
 		}
+		if err := traverseComponents(*c, c.cdxBom.Metadata.Component.Components); err != nil {
+			return fmt.Errorf("failed to parse nested components of top level package: %w", err)
+		}
 		return nil
 	} else {
 		// currently GUAC does not support CycloneDX component field in metadata or the BOM ref being nil.
