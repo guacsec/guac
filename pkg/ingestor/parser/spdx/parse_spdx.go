@@ -330,8 +330,8 @@ func (s *spdxParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 				logger.Errorf("error generating spdx edge %v", err)
 				continue
 			}
-			if p != nil {
-				preds.IsDependency = append(preds.IsDependency, *p)
+			if len(p) > 0 {
+				preds.IsDependency = append(preds.IsDependency, p...)
 			}
 		}
 		for _, fileNode := range foundFileNodes {
@@ -340,8 +340,8 @@ func (s *spdxParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 				logger.Errorf("error generating spdx edge %v", err)
 				continue
 			}
-			if p != nil {
-				preds.IsDependency = append(preds.IsDependency, *p)
+			if len(p) > 0 {
+				preds.IsDependency = append(preds.IsDependency, p...)
 			}
 		}
 	}
