@@ -18,13 +18,17 @@ package open_vex
 import (
 	"context"
 	"reflect"
+	"regexp"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/guacsec/guac/internal/testing/testdata"
 	"github.com/guacsec/guac/pkg/assembler"
 	"github.com/guacsec/guac/pkg/handler/processor"
 	"github.com/guacsec/guac/pkg/ingestor/parser/common"
+	"github.com/openvex/go-vex/pkg/vex"
 )
 
 func Test_openVEXParser_Parse(t *testing.T) {
@@ -45,12 +49,73 @@ func Test_openVEXParser_Parse(t *testing.T) {
 			},
 			wantErr: false,
 		},
+		{
+			name: "missing document timestamp is rejected",
+			args: args{
+				ctx: context.Background(),
+				doc: &processor.Document{Blob: withoutDocTimestamp(testdata.NotAffectedOpenVEXExample)},
+			},
+			wantErr: true,
+		},
+		{
+			name: "null document timestamp is rejected",
+			args: args{
+				ctx: context.Background(),
+				doc: &processor.Document{Blob: []byte(strings.Replace(string(testdata.AffectedOpenVex),
+					docTimestamp.FindString(string(testdata.AffectedOpenVex)), `"timestamp": null,`, 1))},
+			},
+			wantErr: true,
+		},
+		{
+			name: "statement timestamp stands in for a missing document timestamp",
+			args: args{
+				ctx: context.Background(),
+				doc: &processor.Document{Blob: []byte(strings.Replace(string(withoutDocTimestamp(testdata.AffectedOpenVex)),
+					`"status":`, `"timestamp": "2023-01-20T00:00:00Z", "status":`, 1))},
+			},
+			wantErr: false,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			newParser := NewOpenVEXParser()
 			if err := newParser.Parse(tt.args.ctx, tt.args.doc); (err != nil) != tt.wantErr {
 				t.Errorf("Parse() error = %v, wantErr %v", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+// docTimestamp matches the document-level timestamp line of the example documents.
+var docTimestamp = regexp.MustCompile(`"timestamp": "[^"]*",`)
+
+func withoutDocTimestamp(doc []byte) []byte {
+	return []byte(docTimestamp.ReplaceAllString(string(doc), ""))
+}
+
+func Test_statementTimestamp(t *testing.T) {
+	docTime := time.Date(2023, 1, 9, 0, 0, 0, 0, time.UTC)
+	statementTime := time.Date(2023, 1, 20, 0, 0, 0, 0, time.UTC)
+	tests := []struct {
+		name      string
+		doc       *time.Time
+		statement *time.Time
+		want      time.Time
+		wantErr   bool
+	}{
+		{name: "statement timestamp wins", doc: &docTime, statement: &statementTime, want: statementTime},
+		{name: "inherits the document timestamp", doc: &docTime, want: docTime},
+		{name: "statement timestamp only", statement: &statementTime, want: statementTime},
+		{name: "no timestamp", wantErr: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := statementTimestamp(&vex.VEX{Metadata: vex.Metadata{Timestamp: tt.doc}}, &vex.Statement{Timestamp: tt.statement})
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("statementTimestamp() error = %v, wantErr %v", err, tt.wantErr)
+			}
+			if !got.Equal(tt.want) {
+				t.Errorf("statementTimestamp() = %v, want %v", got, tt.want)
 			}
 		})
 	}
