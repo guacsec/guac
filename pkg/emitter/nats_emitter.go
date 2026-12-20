@@ -37,7 +37,7 @@ const (
 	consumerMaxWaiting int = 100
 )
 
-type jetStream struct {
+type JetStream struct {
 	// url of the NATS server to connect to
 	url string
 	// creds is the user credentials file for NATS authentication
@@ -52,9 +52,9 @@ type jetStream struct {
 	js nats.JetStreamContext
 }
 
-// NewJetStream initializes jetStream to connect to NATS
-func NewJetStream(url string, creds string, nKeyFile string) *jetStream {
-	return &jetStream{
+// NewJetStream initializes JetStream to connect to NATS
+func NewJetStream(url string, creds string, nKeyFile string) *JetStream {
+	return &JetStream{
 		url:      url,
 		creds:    creds,
 		nKeyFile: nKeyFile,
@@ -62,7 +62,7 @@ func NewJetStream(url string, creds string, nKeyFile string) *jetStream {
 }
 
 // JetStreamInit initializes NATS and enabled Jet Stream to be used for GUAC
-func (j *jetStream) JetStreamInit(ctx context.Context) error {
+func (j *JetStream) JetStreamInit(ctx context.Context) error {
 	var err error
 	// Connect Options.
 	var opts []nats.Option
@@ -131,14 +131,14 @@ func createStreamOrExists(ctx context.Context, js nats.JetStreamContext) error {
 }
 
 // Close closes the NATS connection
-func (j *jetStream) Close() {
+func (j *JetStream) Close() {
 	if j.nc != nil {
 		j.nc.Close()
 	}
 }
 
 // RecreateStream deletes the current existing stream and recreates it
-func (j *jetStream) RecreateStream(ctx context.Context) error {
+func (j *JetStream) RecreateStream(ctx context.Context) error {
 	if j.js != nil {
 		err := j.js.DeleteStream(streamName)
 		if err != nil && !errors.Is(err, nats.ErrStreamNotFound) {
