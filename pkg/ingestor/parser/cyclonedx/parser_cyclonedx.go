@@ -594,6 +594,12 @@ func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
 		}
 		var vd model.VexStatementInputSpec
 		publishedTime := zeroTime
+		if vulnerability.Published != "" {
+			publishedTime, err = time.Parse(time.RFC3339, vulnerability.Published)
+			if err != nil {
+				return fmt.Errorf("failed to parse time: %s, with error: %w", vulnerability.Published, err)
+			}
+		}
 		if vulnerability.Analysis != nil {
 			if vexStatus, ok := vexStatusMap[vulnerability.Analysis.State]; ok {
 				vd.Status = vexStatus
@@ -607,12 +613,6 @@ func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
 				vd.VexJustification = model.VexJustificationNotProvided
 			}
 
-			if vulnerability.Published != "" {
-				publishedTime, err = time.Parse(time.RFC3339, vulnerability.Published)
-				if err != nil {
-					return fmt.Errorf("failed to pase time: %s, with error: %w", vulnerability.Published, err)
-				}
-			}
 			vd.KnownSince = publishedTime
 			vd.Statement = vulnerability.Description
 
