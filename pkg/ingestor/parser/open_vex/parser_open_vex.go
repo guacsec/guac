@@ -75,6 +75,8 @@ func (c *openVEXParser) Parse(ctx context.Context, doc *processor.Document) erro
 		return fmt.Errorf("failed to unmarshal openVEX document: %w", err)
 	}
 
+	// The timestamp is only required per statement, so a document without statements
+	// is ingested as is, even when it has no timestamp either.
 	for _, s := range openVex.Statements {
 		knownSince, err := statementTimestamp(openVex, &s)
 		if err != nil {

@@ -17,6 +17,7 @@ package open_vex
 
 import (
 	"context"
+	"encoding/json"
 	"reflect"
 	"regexp"
 	"strings"
@@ -91,6 +92,46 @@ var docTimestamp = regexp.MustCompile(`"timestamp": "[^"]*",`)
 
 func withoutDocTimestamp(doc []byte) []byte {
 	return []byte(docTimestamp.ReplaceAllString(string(doc), ""))
+}
+
+func Test_openVEXParser_Parse_timestampPerStatement(t *testing.T) {
+	var doc vex.VEX
+	if err := json.Unmarshal(testdata.AffectedOpenVex, &doc); err != nil {
+		t.Fatal(err)
+	}
+	if len(doc.Statements) == 0 {
+		t.Fatal("the example has no statements")
+	}
+	doc.Timestamp = nil
+	statementTime := time.Date(2023, 1, 20, 0, 0, 0, 0, time.UTC)
+
+	t.Run("a later statement without a timestamp fails the whole document", func(t *testing.T) {
+		first := doc.Statements[0]
+		first.Timestamp = &statementTime
+		second := doc.Statements[0]
+		second.Timestamp = nil
+		mixed := doc
+		mixed.Statements = []vex.Statement{first, second}
+		blob, err := json.Marshal(mixed)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := NewOpenVEXParser().Parse(context.Background(), &processor.Document{Blob: blob}); err == nil {
+			t.Error("Parse() succeeded, want an error so that the document isn't partly ingested")
+		}
+	})
+
+	t.Run("a document without statements parses without a timestamp", func(t *testing.T) {
+		empty := doc
+		empty.Statements = nil
+		blob, err := json.Marshal(empty)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := NewOpenVEXParser().Parse(context.Background(), &processor.Document{Blob: blob}); err != nil {
+			t.Errorf("Parse() error = %v", err)
+		}
+	})
 }
 
 func Test_statementTimestamp(t *testing.T) {
