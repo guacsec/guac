@@ -20,6 +20,7 @@ import (
 
 	"github.com/guacsec/guac/pkg/handler/processor"
 	jsonReader "github.com/spdx/tools-golang/json"
+	"github.com/spdx/tools-golang/tagvalue"
 )
 
 type spdxTypeGuesser struct{}
@@ -36,6 +37,13 @@ func (*spdxTypeGuesser) GuessDocumentType(blob []byte, format processor.FormatTy
 			if spdxDoc.DocumentNamespace != "" {
 				return processor.DocumentSPDX
 			}
+		}
+	default:
+		// tag-value SPDX has no format guesser of its own; it can be guessed
+		// as unknown, or as XML when it contains <text> blocks.
+		spdxDoc, err := tagvalue.Read(bytes.NewReader(blob))
+		if err == nil && spdxDoc.DocumentNamespace != "" {
+			return processor.DocumentSPDX
 		}
 	}
 	return processor.DocumentUnknown
