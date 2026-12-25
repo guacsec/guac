@@ -79,10 +79,13 @@ type DepsClient struct {
 	dependencies   map[string]*pb.Dependencies
 }
 
-var registerOnce sync.Once
+var (
+	registerOnce   sync.Once
+	depsMetrics    metrics.MetricCollector
+	depsMetricsErr error
+)
 
 func NewDepsClient(ctx context.Context) (*DepsClient, error) {
-	ctx = metrics.WithMetrics(ctx, prometheusPrefix)
 	// Get the system certificates.
 
 	sysPool, err := x509.SystemCertPool()
@@ -104,9 +107,8 @@ func NewDepsClient(ctx context.Context) (*DepsClient, error) {
 	}
 	client := pb.NewInsightsClient(conn)
 
-	// Initialize the Metrics collector
-	metricsCollector := metrics.FromContext(ctx, prometheusPrefix)
-	if err := registerMetricsOnce(ctx, metricsCollector); err != nil {
+	metricsCollector, err := sharedMetrics(ctx)
+	if err != nil {
 		return nil, fmt.Errorf("unable to register Metrics: %w", err)
 	}
 
@@ -696,13 +698,16 @@ func registerMetrics(ctx context.Context, m metrics.MetricCollector) error {
 	return nil
 }
 
-// registerMetricsOnce registers the Metrics for the collector once.
-func registerMetricsOnce(ctx context.Context, metricsCollector metrics.MetricCollector) error {
-	var err error
+// sharedMetrics returns the collector used by every DepsClient, creating it and
+// registering its counters on first use. A DepsClient is created per ingested
+// document, so a collector per client left every client after the first without
+// registered counters ("counter ... not found").
+func sharedMetrics(ctx context.Context) (metrics.MetricCollector, error) {
 	registerOnce.Do(func() {
-		err = registerMetrics(ctx, metricsCollector)
+		depsMetrics = metrics.NewPrometheus(prometheusPrefix)
+		depsMetricsErr = registerMetrics(ctx, depsMetrics)
 	})
-	return err
+	return depsMetrics, depsMetricsErr
 }
 
 // returns mappings of purls to VersionKeys and PkgInputSpec, not including the purls that:
