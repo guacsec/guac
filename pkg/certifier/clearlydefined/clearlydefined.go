@@ -51,13 +51,14 @@ var json = jsoniter.ConfigCompatibleWithStandardLibrary
 var (
 	rateLimit         = 250
 	rateLimitInterval = time.Minute / time.Duration(rateLimit)
+	// baseDelay is the unit of the retry backoff; a variable so tests can shorten it
+	baseDelay = 1 * time.Second
 )
 
 const (
 	PRODUCER_ID string = "guacsec/guac"
 	CDCollector string = "clearlydefined"
 	maxRetries         = 10
-	baseDelay          = 1 * time.Second
 
 	// CDQueryErrorsCounter is the name of the counter metric that tracks
 	// failed queries to clearly defined.
@@ -132,7 +133,7 @@ func getDefinitions(ctx context.Context, client *http.Client, purls []string, co
 		return nil, fmt.Errorf("error marshalling coordinates: %w", err)
 	}
 
-	// retries if a 429, 408, 504 or 524 is encountered
+	// retries on transport errors and on 408, 429, 502, 503, 504 or 524
 	backoffOperation := func() (*http.Response, error) {
 		return client.Post("https://api.clearlydefined.io/definitions", "application/json", bytes.NewBuffer(jsonData))
 	}
@@ -345,29 +346,42 @@ type retryFunc func() (*http.Response, error)
 func retryWithBackoff(ctx context.Context, operation retryFunc) retryFunc {
 	logger := logging.FromContext(ctx)
 	return func() (*http.Response, error) {
-		var collectedResp *http.Response
+		var lastErr error
 		for i := 0; i < maxRetries; i++ {
 			resp, err := operation()
-			if err != nil {
-				return nil, fmt.Errorf("error making POST request: %w", err)
+			switch {
+			case err != nil:
+				// connection resets and similar transport errors are transient
+				lastErr = fmt.Errorf("error making POST request: %w", err)
+			case resp.StatusCode == http.StatusOK:
+				return resp, nil
+			case isRetryableStatus(resp.StatusCode):
+				_ = resp.Body.Close()
+				lastErr = fmt.Errorf("unexpected status code: %d", resp.StatusCode)
+			default:
+				_ = resp.Body.Close()
+				return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 			}
-			if resp.StatusCode != http.StatusOK {
-				if resp.StatusCode != http.StatusTooManyRequests && resp.StatusCode != http.StatusRequestTimeout &&
-					resp.StatusCode != http.StatusGatewayTimeout && resp.StatusCode != 524 {
-					// 524 is a timeout error that occurs when a web server takes too long to respond to a request
-					// otherwise return an error
-					return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
-				} else {
-					secRetry := math.Pow(2, float64(i))
-					logger.Infof("Retrying operation in %f seconds\n", secRetry)
-					delay := time.Duration(secRetry) * baseDelay
-					time.Sleep(delay)
-				}
-			} else {
-				collectedResp = resp
+			if i == maxRetries-1 {
 				break
 			}
+			secRetry := math.Pow(2, float64(i))
+			logger.Infof("Retrying operation in %f seconds\n", secRetry)
+			delay := time.Duration(secRetry) * baseDelay
+			time.Sleep(delay)
 		}
-		return collectedResp, nil
+		return nil, fmt.Errorf("giving up after %d attempts: %w", maxRetries, lastErr)
 	}
+}
+
+// isRetryableStatus reports whether a status code means the server is
+// overloaded or temporarily unavailable, so the request may succeed later.
+func isRetryableStatus(code int) bool {
+	switch code {
+	case http.StatusTooManyRequests, http.StatusRequestTimeout, http.StatusBadGateway,
+		http.StatusServiceUnavailable, http.StatusGatewayTimeout,
+		524: // 524 is a timeout error that occurs when a web server takes too long to respond to a request
+		return true
+	}
+	return false
 }
