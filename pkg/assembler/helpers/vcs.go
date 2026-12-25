@@ -57,34 +57,40 @@ func VcsToSrc(vcsUri string) (*model.SourceInputSpec, error) {
 		m.Type = schemeSp[0]
 	}
 	m.Namespace = u.Host
-	idx := strings.LastIndex(u.Path, "/")
 
-	if idx > 0 {
-		m.Name = u.Path[idx+1:]
-		m.Namespace += u.Path[:idx]
-	} else {
-		m.Name = strings.TrimPrefix(u.Path, "/")
-	}
-
-	sp := strings.Split(m.Name, "@")
-	if len(sp) > 2 {
-		return nil, fmt.Errorf("uri contains more than 1 @")
-	}
-
-	m.Name = sp[0]
-	if len(sp) == 2 {
-		tag := sp[1]
-		if isCommit(tag) {
-			m.Commit = &tag
-		} else {
-			m.Tag = &tag
+	// The revision follows the repository path and may itself contain
+	// slashes (for example refs/tags/v1.0.0), so separate it before
+	// splitting the repository path into namespace and name.
+	path := u.Path
+	revision := ""
+	if idx := strings.Index(path, "@"); idx >= 0 {
+		revision = path[idx+1:]
+		path = path[:idx]
+		if strings.Contains(revision, "@") {
+			return nil, fmt.Errorf("uri contains more than 1 @")
 		}
+	}
+
+	idx := strings.LastIndex(path, "/")
+	if idx > 0 {
+		m.Name = path[idx+1:]
+		m.Namespace += path[:idx]
+	} else {
+		m.Name = strings.TrimPrefix(path, "/")
 	}
 
 	// Based on the issue https://github.com/guacsec/guac/issues/1413, we need to ensure
 	// that the .git suffix is removed from the repository name. This is because some
 	// repository URLs might include the .git suffix which is not expected by certain endpoints.
 	m.Name = strings.TrimSuffix(m.Name, ".git")
+
+	if revision != "" {
+		if isCommit(revision) {
+			m.Commit = &revision
+		} else {
+			m.Tag = &revision
+		}
+	}
 
 	return m, nil
 }
