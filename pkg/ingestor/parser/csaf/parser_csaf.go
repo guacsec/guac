@@ -18,6 +18,7 @@ package csaf
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strconv"
 
 	jsoniter "github.com/json-iterator/go"
@@ -50,7 +51,7 @@ var (
 		"under_investigation": generated.VexStatusUnderInvestigation,
 		"first_affected":      generated.VexStatusAffected,
 		"last_affected":       generated.VexStatusAffected,
-		"recommended":         generated.VexStatusAffected,
+		"recommended":         generated.VexStatusFixed, // versions with a fix, CSAF 2.0 section 3.2.3.9
 	}
 )
 
@@ -299,6 +300,11 @@ func (c *csafParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 		for _, status := range statuses {
 			products := v.ProductStatus[status]
 			for _, product := range products {
+				// a vendor can recommend a version that is still affected
+				// (CSAF 2.0 section 6.1.6), the affected status wins then
+				if status == "recommended" && listedAsAffected(v.ProductStatus, product) {
+					continue
+				}
 				vi := c.generateVexIngest(ctx, vuln, &v, status, product)
 				if vi == nil {
 					continue
@@ -315,7 +321,7 @@ func (c *csafParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 						VulnData:      &vulnData,
 					}
 					cvs = append(cvs, cv)
-				case "known_not_affected", "fixed":
+				case "known_not_affected", "fixed", "recommended":
 					vulnData := generated.ScanMetadataInput{
 						TimeScanned: c.csaf.Document.Tracking.CurrentReleaseDate,
 					}
@@ -336,4 +342,15 @@ func (c *csafParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 	rv.Vex = vis
 	rv.CertifyVuln = cvs
 	return rv
+}
+
+// listedAsAffected reports whether the product is also listed under one of the
+// affected statuses of the vulnerability.
+func listedAsAffected(productStatus map[string][]string, product string) bool {
+	for _, status := range []string{"known_affected", "first_affected", "last_affected"} {
+		if slices.Contains(productStatus[status], product) {
+			return true
+		}
+	}
+	return false
 }

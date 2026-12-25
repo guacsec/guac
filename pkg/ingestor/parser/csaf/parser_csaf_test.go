@@ -27,6 +27,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 	"github.com/guacsec/guac/internal/testing/testdata"
 	"github.com/guacsec/guac/pkg/assembler"
+	"github.com/guacsec/guac/pkg/assembler/clients/generated"
 	"github.com/guacsec/guac/pkg/handler/processor"
 	"github.com/guacsec/guac/pkg/logging"
 )
@@ -72,6 +73,58 @@ func Test_csafParser(t *testing.T) {
 				t.Errorf("csaf.GetPredicate mismatch values (+got, -expected): %s", d)
 			}
 		})
+	}
+}
+
+func Test_csafParser_recommended(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	purls := map[string]string{
+		"fixed-ref": "pkg:rpm/suse/perl-base@5.26.1-150300.17.26.1",
+		"still-ref": "pkg:rpm/suse/perl@5.26.1-150300.17.26.1",
+	}
+	tree := csaf.ProductBranch{
+		Relationships: []csaf.Relationship{
+			{FullProductName: csaf.Product{ID: "SLES:perl-base"}, ProductRef: "fixed-ref"},
+			{FullProductName: csaf.Product{ID: "SLES:perl"}, ProductRef: "still-ref"},
+		},
+	}
+	for ref, purl := range purls {
+		tree.Branches = append(tree.Branches, csaf.ProductBranch{
+			Name:    ref,
+			Product: csaf.Product{ID: ref, IdentificationHelper: map[string]string{"purl": purl}},
+		})
+	}
+	c := &csafParser{identifierStrings: &common.IdentifierStrings{}, csaf: &csaf.CSAF{
+		ProductTree: tree,
+		Vulnerabilities: []csaf.Vulnerability{{
+			CVE: "CVE-2026-19487",
+			ProductStatus: map[string][]string{
+				"recommended":    {"SLES:perl-base", "SLES:perl"},
+				"known_affected": {"SLES:perl"},
+			},
+		}},
+	}}
+
+	preds := c.GetPredicates(ctx)
+
+	got := map[string]generated.VexStatus{}
+	for _, v := range preds.Vex {
+		got[v.Pkg.Name] = v.VexData.Status
+	}
+	want := map[string]generated.VexStatus{
+		"perl-base": generated.VexStatusFixed,
+		"perl":      generated.VexStatusAffected,
+	}
+	if d := cmp.Diff(want, got); d != "" {
+		t.Errorf("unexpected VEX statuses (-want +got): %s", d)
+	}
+
+	noVuln := map[string]bool{}
+	for _, cv := range preds.CertifyVuln {
+		noVuln[cv.Pkg.Name] = cv.Vulnerability.Type == "NoVuln"
+	}
+	if d := cmp.Diff(map[string]bool{"perl-base": true, "perl": false}, noVuln); d != "" {
+		t.Errorf("unexpected CertifyVuln nodes (-want +got): %s", d)
 	}
 }
 
