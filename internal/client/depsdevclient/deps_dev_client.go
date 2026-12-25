@@ -483,7 +483,7 @@ func (d *DepsClient) collectAdditionalMetadata(ctx context.Context, pkgType stri
 
 	for _, link := range versionResponse.Links {
 		if link.Label == sourceRepo {
-			src, err := helpers.VcsToSrc(link.Url)
+			src, err := helpers.VcsToSrc(normalizeSourceRepoURL(link.Url))
 			if err != nil {
 				logger.Infof("unable to parse source url: %v, error: %v", link.Url, err)
 				continue
@@ -671,7 +671,7 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 	// There cannot be more than one link with the same label.
 	for _, link := range versionResponse.Links {
 		if link.Label == sourceRepo {
-			src, err := helpers.VcsToSrc(link.Url)
+			src, err := helpers.VcsToSrc(normalizeSourceRepoURL(link.Url))
 			if err != nil {
 				continue
 			}
@@ -685,6 +685,16 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 		}
 	}
 	return nil
+}
+
+// normalizeSourceRepoURL converts bare git:// URLs returned by deps.dev
+// (case-insensitively) into SPDX VCS syntax (git+git://) expected by helpers.VcsToSrc.
+func normalizeSourceRepoURL(rawURL string) string {
+	const prefix = "git://"
+	if len(rawURL) >= len(prefix) && strings.EqualFold(rawURL[:len(prefix)], prefix) {
+		return "git+git://" + rawURL[len(prefix):]
+	}
+	return rawURL
 }
 
 // registerMetrics registers the Metrics for the collector.
