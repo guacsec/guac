@@ -255,6 +255,59 @@ func Test_cyclonedxParser(t *testing.T) {
 	}
 }
 
+func TestCycloneDXMetadataComponentNesting(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	const bom = `{
+		"bomFormat":"CycloneDX","specVersion":"1.5","version":1,
+		"metadata":{"component":{"type":"application","bom-ref":"root","name":"root","purl":"pkg:npm/root@1",
+			"licenses":[{"license":{"id":"MIT"}}],
+			"components":[{"type":"library","bom-ref":"child","name":"child","purl":"pkg:npm/child@2",
+				"licenses":[{"license":{"id":"Apache-2.0"}}],
+				"components":[{"type":"library","bom-ref":"grandchild","name":"grandchild","purl":"pkg:npm/grandchild@3",
+					"licenses":[{"license":{"id":"BSD-3-Clause"}}]}]
+			}]
+		}},
+		"components":[{"type":"library","bom-ref":"other","name":"other","purl":"pkg:npm/other@4"}],
+		"dependencies":[{"ref":"root","dependsOn":["child","other"]},{"ref":"child","dependsOn":["grandchild"]}]
+	}`
+	parser := NewCycloneDXParser()
+	if err := parser.Parse(ctx, &processor.Document{
+		Blob: []byte(bom), Format: processor.FormatJSON, Type: processor.DocumentCycloneDX,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	preds := parser.GetPredicates(ctx)
+	type edge struct {
+		from, to string
+		kind     model.DependencyType
+	}
+	wantEdges := map[edge]int{
+		{"root", "child", model.DependencyTypeDirect}:        1,
+		{"root", "other", model.DependencyTypeDirect}:        1,
+		{"child", "grandchild", model.DependencyTypeDirect}:  1,
+		{"root", "grandchild", model.DependencyTypeIndirect}: 1,
+	}
+	gotEdges := map[edge]int{}
+	for _, dep := range preds.IsDependency {
+		gotEdges[edge{dep.Pkg.Name, dep.DepPkg.Name, dep.IsDependency.DependencyType}]++
+	}
+	if diff := cmp.Diff(wantEdges, gotEdges); diff != "" {
+		t.Errorf("dependency edges (-want +got):\n%s", diff)
+	}
+
+	wantLegal := map[string]int{"root": 1, "child": 1, "grandchild": 1}
+	gotLegal := map[string]int{}
+	for _, legal := range preds.CertifyLegal {
+		gotLegal[legal.Pkg.Name]++
+	}
+	if diff := cmp.Diff(wantLegal, gotLegal); diff != "" {
+		t.Errorf("packages with legal predicates (-want +got):\n%s", diff)
+	}
+	if got := len(preds.HasSBOM); got != 1 {
+		t.Errorf("got %d HasSBOM predicates, want one for the root", got)
+	}
+}
+
 func TestDependencyClassificationIgnoresCycloneDXEntryOrder(t *testing.T) {
 	ctx := logging.WithLogger(context.Background())
 	components := []cdx.Component{
@@ -523,7 +576,7 @@ func Test_cyclonedxParser_addRootPackage(t *testing.T) {
 						Source:    "test",
 					},
 				},
-				packagePackages:   map[string][]*model.PkgInputSpec{},
+				packagePackages:   map[componentIdentity][]*model.PkgInputSpec{},
 				identifierStrings: &common.IdentifierStrings{},
 			}
 			c.cdxBom = tt.cdxBom
@@ -534,7 +587,7 @@ func Test_cyclonedxParser_addRootPackage(t *testing.T) {
 			if err != nil {
 				t.Errorf("Failed to parse purl %v %v", tt.wantPurl, err)
 			}
-			if d := cmp.Diff(*wantPackage, *c.packagePackages[tt.cdxBom.Metadata.Component.BOMRef][0]); len(d) != 0 {
+			if d := cmp.Diff(*wantPackage, *c.packagePackages[c.rootIdentity][0]); len(d) != 0 {
 				t.Errorf("addRootPackage failed to produce expected package for %v", tt.name)
 				t.Errorf("spdx.GetPredicate mismatch values (+got, -expected): %s", d)
 			}
@@ -544,9 +597,10 @@ func Test_cyclonedxParser_addRootPackage(t *testing.T) {
 
 func Test_cyclonedxParser_getComponentPackages(t *testing.T) {
 	tests := []struct {
-		name     string
-		cdxBom   *cdx.BOM
-		wantPurl []string
+		name       string
+		cdxBom     *cdx.BOM
+		wantPurl   []string
+		wantGroups map[string][]string
 	}{{
 		name: "purl provided",
 		cdxBom: &cdx.BOM{
@@ -674,14 +728,17 @@ func Test_cyclonedxParser_getComponentPackages(t *testing.T) {
 		name: "nested components",
 		cdxBom: &cdx.BOM{
 			Components: &[]cdx.Component{{
-				Name: "/home/work/test/build/webserver",
-				Type: cdx.ComponentTypeFile,
+				BOMRef: "webserver",
+				Name:   "/home/work/test/build/webserver",
+				Type:   cdx.ComponentTypeFile,
 				Components: &[]cdx.Component{{
+					BOMRef:     "static",
 					Name:       "gcr.io/distroless/static:nonroot",
 					Type:       cdx.ComponentTypeContainer,
 					Version:    "sha256:6ad5b696af3ca05a048bd29bf0f623040462638cb0b29c8d702cbb2805687388",
 					PackageURL: "pkg:oci/static@sha256:6ad5b696af3ca05a048bd29bf0f623040462638cb0b29c8d702cbb2805687388?repository_url=gcr.io/distroless/static&tag=nonroot",
 					Components: &[]cdx.Component{{
+						BOMRef:  "guacsec",
 						Name:    "ghcr.io/guacsec/guac/guacsec",
 						Type:    cdx.ComponentTypeLibrary,
 						Version: "sha256:1304f174557314a7ed9eddb4eab12fed12cb0cd9809e4c28f29af86979a3c870",
@@ -694,6 +751,11 @@ func Test_cyclonedxParser_getComponentPackages(t *testing.T) {
 			"pkg:oci/static@sha256:6ad5b696af3ca05a048bd29bf0f623040462638cb0b29c8d702cbb2805687388?repository_url=gcr.io/distroless/static&tag=nonroot",
 			"pkg:guac/pkg/ghcr.io/guacsec/guac/guacsec@sha256:1304f174557314a7ed9eddb4eab12fed12cb0cd9809e4c28f29af86979a3c870",
 		},
+		wantGroups: map[string][]string{
+			"webserver": {"pkg:guac/files/home/work/test/build/webserver"},
+			"static":    {"pkg:oci/static@sha256:6ad5b696af3ca05a048bd29bf0f623040462638cb0b29c8d702cbb2805687388?repository_url=gcr.io/distroless/static&tag=nonroot"},
+			"guacsec":   {"pkg:guac/pkg/ghcr.io/guacsec/guac/guacsec@sha256:1304f174557314a7ed9eddb4eab12fed12cb0cd9809e4c28f29af86979a3c870"},
+		},
 	}}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -704,26 +766,47 @@ func Test_cyclonedxParser_getComponentPackages(t *testing.T) {
 						Source:    "test",
 					},
 				},
-				packagePackages:   map[string][]*model.PkgInputSpec{},
+				packagePackages:   map[componentIdentity][]*model.PkgInputSpec{},
 				identifierStrings: &common.IdentifierStrings{},
 			}
 			c.cdxBom = tt.cdxBom
 			if err := c.getPackages(); err != nil {
 				t.Errorf("Failed to getTopLevelPackage %s", err)
 			}
-			wantPackage := make([]*model.PkgInputSpec, len(tt.wantPurl))
-			for i, item := range tt.wantPurl {
-				pkg, err := asmhelpers.PurlToPkg(item)
-				if err != nil {
-					t.Errorf("Failed to parse purl %v %v", tt.wantPurl, err)
+			purlsToPackages := func(purls []string) []*model.PkgInputSpec {
+				pkgs := make([]*model.PkgInputSpec, len(purls))
+				for i, item := range purls {
+					pkg, err := asmhelpers.PurlToPkg(item)
+					if err != nil {
+						t.Errorf("Failed to parse purl %v %v", purls, err)
+					}
+					pkgs[i] = pkg
 				}
-				wantPackage[i] = pkg
+				return pkgs
 			}
 
-			for _, comp := range *tt.cdxBom.Components {
-				if d := cmp.Diff(wantPackage, c.packagePackages[comp.BOMRef]); len(d) != 0 {
-					t.Errorf("addRootPackage failed to produce expected package for %v", tt.name)
-					t.Errorf("spdx.GetPredicate mismatch values (+got, -expected): %s", d)
+			if tt.wantGroups != nil {
+				if len(c.packagePackages) != len(tt.wantGroups) {
+					t.Errorf("expected %d component package groups for %v, got %d", len(tt.wantGroups), tt.name, len(c.packagePackages))
+				}
+				for ref, wantPurls := range tt.wantGroups {
+					identity := componentIdentity{bomRef: ref}
+					if d := cmp.Diff(purlsToPackages(wantPurls), c.packagePackages[identity]); len(d) != 0 {
+						t.Errorf("addRootPackage failed to produce expected package group for %v ref %q", tt.name, ref)
+						t.Errorf("component package grouping mismatch (+got, -expected): %s", d)
+					}
+				}
+				return
+			}
+
+			wantPackage := purlsToPackages(tt.wantPurl)
+			if len(c.packagePackages) != 1 {
+				t.Errorf("expected one package group for %v, got %d", tt.name, len(c.packagePackages))
+			}
+			for identity, gotPackage := range c.packagePackages {
+				if d := cmp.Diff(wantPackage, gotPackage); len(d) != 0 {
+					t.Errorf("addRootPackage failed to produce expected package group for %v (%+v)", tt.name, identity)
+					t.Errorf("component package grouping mismatch (+got, -expected): %s", d)
 				}
 			}
 
@@ -874,7 +957,7 @@ func Test_cyclonedxParser_getLicenseInformation(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			c := &cyclonedxParser{
-				packageLegals: map[string][]*model.CertifyLegalInputSpec{},
+				packageLegals: map[componentIdentity][]*model.CertifyLegalInputSpec{},
 				licenseInLine: map[string]string{},
 			}
 			comp := cdx.Component{
@@ -887,7 +970,7 @@ func Test_cyclonedxParser_getLicenseInformation(t *testing.T) {
 			if err := c.getLicenseInformation(comp); err != nil {
 				t.Fatalf("getLicenseInformation returned an error: %v", err)
 			}
-			got := c.packageLegals["comp-ref"]
+			got := c.packageLegals[componentIdentity{bomRef: "comp-ref"}]
 			if tt.wantNoLegalNode {
 				if len(got) != 0 {
 					t.Fatalf("expected no CertifyLegal, got %q", got[0].DeclaredLicense)
