@@ -290,10 +290,12 @@ func (c *csafParser) GetPredicates(ctx context.Context) *assembler.IngestPredica
 	var vis []assembler.VexIngest
 	var cvs []assembler.CertifyVulnIngest
 
+	logger := logging.FromContext(ctx)
 	for _, v := range c.csaf.Vulnerabilities {
 		vuln, err := helpers.CreateVulnInput(v.CVE)
 		if err != nil {
-			return nil
+			logger.Warnf("[csaf] skipping vulnerability without a usable CVE: %v", err)
+			continue
 		}
 
 		statuses := []string{"fixed", "known_not_affected", "known_affected", "first_affected", "first_fixed", "last_affected", "recommended", "under_investigation"}

@@ -128,6 +128,44 @@ func Test_csafParser_recommended(t *testing.T) {
 	}
 }
 
+func Test_csafParser_vulnWithoutCVE(t *testing.T) {
+	ctx := logging.WithLogger(context.Background())
+	tree := csaf.ProductBranch{
+		Relationships: []csaf.Relationship{
+			{FullProductName: csaf.Product{ID: "SLES:perl"}, ProductRef: "valid-ref"},
+		},
+		Branches: []csaf.ProductBranch{
+			{
+				Name:    "valid-ref",
+				Product: csaf.Product{ID: "valid-ref", IdentificationHelper: map[string]string{"purl": "pkg:rpm/suse/perl@5.26.1"}},
+			},
+		},
+	}
+	c := &csafParser{identifierStrings: &common.IdentifierStrings{}, csaf: &csaf.CSAF{
+		ProductTree: tree,
+		Vulnerabilities: []csaf.Vulnerability{{
+			// CSAF allows an entry that is identified by "ids" only
+			CVE: "",
+		}, {
+			CVE: "CVE-2026-19487",
+			ProductStatus: map[string][]string{
+				"known_affected": {"SLES:perl"},
+			},
+		}},
+	}}
+
+	preds := c.GetPredicates(ctx)
+	if preds == nil {
+		t.Fatal("GetPredicates() = nil, want predicates for the valid vulnerability")
+	}
+	if len(preds.Vex) != 1 {
+		t.Fatalf("GetPredicates() returned %d VEX ingests, want 1", len(preds.Vex))
+	}
+	if preds.Vex[0].Vulnerability.VulnerabilityID != "cve-2026-19487" {
+		t.Errorf("Vex[0].Vulnerability.VulnerabilityID = %q, want %q", preds.Vex[0].Vulnerability.VulnerabilityID, "cve-2026-19487")
+	}
+}
+
 func Test_findProductRef(t *testing.T) {
 	defaultTestTree := csaf.ProductBranch{
 		Name: "node1",
