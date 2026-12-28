@@ -19,7 +19,6 @@ import (
 	"context"
 	"fmt"
 	"slices"
-	"strconv"
 
 	jsoniter "github.com/json-iterator/go"
 
@@ -55,18 +54,36 @@ var (
 	}
 )
 
+type csafFullProduct struct {
+	ID                   string `json:"product_id"`
+	IdentificationHelper struct {
+		PURL string `json:"purl"`
+	} `json:"product_identification_helper"`
+}
+
+// csafDocument extends csaf.CSAF to capture product_tree.full_product_names,
+// which github.com/openvex/go-vex/pkg/csaf does not model on ProductBranch.
+type csafDocument struct {
+	csaf.CSAF
+	ProductTree struct {
+		csaf.ProductBranch
+		FullProductNames []csafFullProduct `json:"full_product_names"`
+	} `json:"product_tree"`
+}
+
+type csafProductIndex struct {
+	purlByID       map[string]string
+	productRefByID map[string]string
+	resolvedPurl   map[string]string
+}
+
 type csafParser struct {
 	doc               *processor.Document
 	identifierStrings *common.IdentifierStrings
 
-	csaf *csaf.CSAF
-}
-
-type visitedProductRef struct {
-	productName string
-	productID   string
-	name        string
-	category    string
+	csaf             *csaf.CSAF
+	fullProductNames []csafFullProduct
+	productIndex     *csafProductIndex
 }
 
 func NewCsafParser() common.DocumentParser {
@@ -80,16 +97,22 @@ func (c *csafParser) initializeCSAFParser() {
 	c.doc = nil
 	c.identifierStrings = &common.IdentifierStrings{}
 	c.csaf = nil
+	c.fullProductNames = nil
+	c.productIndex = nil
 }
 
 // Parse breaks out the document into the graph components
 func (c *csafParser) Parse(ctx context.Context, doc *processor.Document) error {
 	c.initializeCSAFParser()
 	c.doc = doc
-	err := json.Unmarshal(doc.Blob, &c.csaf)
+	var parsed csafDocument
+	err := json.Unmarshal(doc.Blob, &parsed)
 	if err != nil {
 		return fmt.Errorf("failed to parse CSAF: %w", err)
 	}
+	parsed.CSAF.ProductTree = parsed.ProductTree.ProductBranch
+	c.csaf = &parsed.CSAF
+	c.fullProductNames = parsed.ProductTree.FullProductNames
 
 	return nil
 }
@@ -105,73 +128,117 @@ func (c *csafParser) GetIdentifiers(ctx context.Context) (*common.IdentifierStri
 	return c.identifierStrings, nil
 }
 
-// findPurl searches the given CSAF product tree recursively to find the
-// purl for the specified product reference.
-//
-// It recursively calls itself on each child branch of the tree in a
-// depth first search manner if the nodes name isn't equal to product_ref.
-func findPurl(ctx context.Context, tree csaf.ProductBranch, product_ref string) *string {
-	return findPurlSearch(ctx, tree, product_ref, make(map[string]bool))
+// indexProductBranch traverses the CSAF product tree once, recording product
+// purls (from branches and relationship full_product_name entries) and
+// relationship product_reference links keyed by product_id.
+func indexProductBranch(tree *csaf.ProductBranch, idx *csafProductIndex, visited map[*csaf.ProductBranch]bool) {
+	if tree.Product.ID != "" {
+		if purl := tree.Product.IdentificationHelper["purl"]; purl != "" {
+			if _, exists := idx.purlByID[tree.Product.ID]; !exists {
+				idx.purlByID[tree.Product.ID] = purl
+			}
+		}
+	}
+
+	for _, r := range tree.Relationships {
+		if r.FullProductName.ID == "" {
+			continue
+		}
+		if purl := r.FullProductName.IdentificationHelper["purl"]; purl != "" {
+			if _, exists := idx.purlByID[r.FullProductName.ID]; !exists {
+				idx.purlByID[r.FullProductName.ID] = purl
+			}
+		}
+		if r.ProductRef != "" {
+			if _, exists := idx.productRefByID[r.FullProductName.ID]; !exists {
+				idx.productRefByID[r.FullProductName.ID] = r.ProductRef
+			}
+		}
+	}
+
+	for i := range tree.Branches {
+		child := &tree.Branches[i]
+		if visited[child] {
+			continue
+		}
+		visited[child] = true
+		indexProductBranch(child, idx, visited)
+	}
 }
 
-func findPurlSearch(ctx context.Context, tree csaf.ProductBranch, product_ref string, visited map[string]bool) *string {
-	if tree.Name == product_ref {
-		purl := tree.Product.IdentificationHelper["purl"]
+func (c *csafParser) ensureProductIndex() *csafProductIndex {
+	if c.productIndex != nil {
+		return c.productIndex
+	}
+
+	idx := &csafProductIndex{
+		purlByID:       make(map[string]string),
+		productRefByID: make(map[string]string),
+		resolvedPurl:   make(map[string]string),
+	}
+	for _, p := range c.fullProductNames {
+		if p.ID != "" && p.IdentificationHelper.PURL != "" {
+			if _, exists := idx.purlByID[p.ID]; !exists {
+				idx.purlByID[p.ID] = p.IdentificationHelper.PURL
+			}
+		}
+	}
+	if c.csaf != nil {
+		indexProductBranch(&c.csaf.ProductTree, idx, make(map[*csaf.ProductBranch]bool))
+	}
+	c.productIndex = idx
+	return idx
+}
+
+// resolvePurl resolves the purl for productID across full_product_names,
+// branches, and relationships, following product_reference chains when a
+// relationship's full_product_name does not carry a purl directly.
+func (c *csafParser) resolvePurl(productID string) *string {
+	if productID == "" {
+		return nil
+	}
+	idx := c.ensureProductIndex()
+
+	if purl, ok := idx.purlByID[productID]; ok {
+		return &purl
+	}
+	if purl, ok := idx.resolvedPurl[productID]; ok {
+		if purl == "" {
+			return nil
+		}
 		return &purl
 	}
 
-	for i, b := range tree.Branches {
-		key := fmt.Sprintf("%v-%v-%v", tree.Name, strconv.Itoa(i), b.Name)
-		if visited[key] {
-			continue
+	seen := make(map[string]bool)
+	var path []string
+	cur := productID
+	resolved := ""
+
+	for cur != "" && !seen[cur] {
+		if purl, ok := idx.purlByID[cur]; ok {
+			resolved = purl
+			break
 		}
-		visited[key] = true
-		purl := findPurlSearch(ctx, b, product_ref, visited)
-		if purl != nil {
-			return purl
+		if purl, ok := idx.resolvedPurl[cur]; ok {
+			resolved = purl
+			break
 		}
+		next, ok := idx.productRefByID[cur]
+		if !ok {
+			break
+		}
+		seen[cur] = true
+		path = append(path, cur)
+		cur = next
 	}
 
-	return nil
-}
-
-// findProductRef searches for a product reference string for the given product ID
-// by recursively traversing the CSAF product tree.
-//
-// findProductRefSearch was separated from findProductRef so that the code can use
-// a visited map and avoid infinite recursion.
-//
-// It returns a pointer to the product reference string if found,
-// otherwise nil.
-func findProductRef(ctx context.Context, tree csaf.ProductBranch, product_id string) *string {
-	return findProductRefSearch(ctx, tree, product_id, make(map[visitedProductRef]bool))
-}
-
-// findProductRefSearch recursively searches the product tree for a product
-// reference matching the given product ID. It does this with a visited map to
-// avoid infinite recursion.
-//
-// It returns a pointer to the product reference string if found,
-// otherwise nil.
-func findProductRefSearch(ctx context.Context, tree csaf.ProductBranch, product_id string, visited map[visitedProductRef]bool) *string {
-	if visited[visitedProductRef{tree.Product.Name, tree.Product.ID, tree.Name, tree.Category}] {
+	for _, id := range path {
+		idx.resolvedPurl[id] = resolved
+	}
+	if resolved == "" {
 		return nil
 	}
-	visited[visitedProductRef{tree.Product.Name, tree.Product.ID, tree.Name, tree.Category}] = true
-
-	for _, r := range tree.Relationships {
-		if r.FullProductName.ID == product_id {
-			return &r.ProductRef
-		}
-	}
-
-	for _, b := range tree.Branches {
-		pref := findProductRefSearch(ctx, b, product_id, visited)
-		if pref != nil {
-			return pref
-		}
-	}
-	return nil
+	return &resolved
 }
 
 // findActionStatement searches the given Vulnerability tree to find the action statement
@@ -210,14 +277,9 @@ func findImpactStatement(tree *csaf.Vulnerability, product_id string) *string {
 // given ID in the CSAF document. It returns a pointer to the package
 // specification and the purl it was built from if found, otherwise an error.
 func (c *csafParser) findPkgSpec(ctx context.Context, product_id string) (*generated.PkgInputSpec, string, error) {
-	pref := findProductRef(ctx, c.csaf.ProductTree, product_id)
-	if pref == nil {
-		return nil, "", fmt.Errorf("unable to locate product reference for id %s", product_id)
-	}
-
-	purl := findPurl(ctx, c.csaf.ProductTree, *pref)
+	purl := c.resolvePurl(product_id)
 	if purl == nil {
-		return nil, "", fmt.Errorf("unable to locate product url for reference %s", *pref)
+		return nil, "", fmt.Errorf("unable to locate product url for id %s", product_id)
 	}
 
 	pkg, err := helpers.PurlToPkg(*purl)
