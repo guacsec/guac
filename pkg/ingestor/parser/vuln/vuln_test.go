@@ -348,6 +348,68 @@ func TestParser(t *testing.T) {
 		wantIVs: []assembler.VulnEqualIngest{},
 		wantErr: false,
 	}, {
+		name: "missing scanFinishedOn falls back to scanStartedOn",
+		doc: &processor.Document{
+			Blob: []byte(strings.Replace(string(testdata.ITE6NoVulnExample),
+				`,
+      "scanFinishedOn": "2022-11-21T17:45:50.52Z"`, "", 1)),
+			Format: processor.FormatJSON,
+			Type:   processor.DocumentITE6Vul,
+			SourceInformation: processor.SourceInformation{
+				Collector: "TestCollector",
+				Source:    "TestSource",
+			},
+		},
+		wantCVs: []assembler.CertifyVulnIngest{{
+			Pkg: &generated.PkgInputSpec{
+				Type:      "maven",
+				Namespace: ptrfrom.String("org.apache.logging.log4j"),
+				Name:      "log4j-core",
+				Version:   ptrfrom.String("2.8.1"),
+				Subpath:   ptrfrom.String(""),
+			},
+			Vulnerability: &generated.VulnerabilityInputSpec{Type: "noVuln"},
+			VulnData: &generated.ScanMetadataInput{
+				TimeScanned:    tm,
+				ScannerUri:     "osv.dev",
+				ScannerVersion: "0.0.14",
+			},
+		}},
+		wantIVs: []assembler.VulnEqualIngest{},
+		wantErr: false,
+	}, {
+		name: "missing scan metadata does not panic",
+		doc: &processor.Document{
+			Blob: []byte(`{
+  "_type": "https://in-toto.io/Statement/v0.1",
+  "subject": [{"uri": "pkg:maven/org.apache.logging.log4j/log4j-core@2.8.1"}],
+  "predicateType": "https://in-toto.io/attestation/vulns/v0.1",
+  "predicate": {"scanner": {"uri": "osv.dev", "version": "0.0.14"}}
+}`),
+			Format: processor.FormatJSON,
+			Type:   processor.DocumentITE6Vul,
+			SourceInformation: processor.SourceInformation{
+				Collector: "TestCollector",
+				Source:    "TestSource",
+			},
+		},
+		wantCVs: []assembler.CertifyVulnIngest{{
+			Pkg: &generated.PkgInputSpec{
+				Type:      "maven",
+				Namespace: ptrfrom.String("org.apache.logging.log4j"),
+				Name:      "log4j-core",
+				Version:   ptrfrom.String("2.8.1"),
+				Subpath:   ptrfrom.String(""),
+			},
+			Vulnerability: &generated.VulnerabilityInputSpec{Type: "noVuln"},
+			VulnData: &generated.ScanMetadataInput{
+				ScannerUri:     "osv.dev",
+				ScannerVersion: "0.0.14",
+			},
+		}},
+		wantIVs: []assembler.VulnEqualIngest{},
+		wantErr: false,
+	}, {
 		name: "valid v0.2 vulnerability certifier document",
 		doc: &processor.Document{
 			Blob:   testdata.ITE6VulnV02Example,
