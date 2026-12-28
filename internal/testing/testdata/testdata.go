@@ -2989,7 +2989,13 @@ var (
 			  "DepPackages":null,
 			  "IsDepPackages":null,
 			  "Scorecard":null,
-			  "Source":null,
+			  "Source":{
+				 "commit":null,
+				 "name":"loose-envify",
+				 "namespace":"github.com/zertosh",
+				 "tag":null,
+				 "type":"git"
+			  },
 			  "UpdateTime":"2022-11-21T17:45:50.52Z"
 		   },
 		   {

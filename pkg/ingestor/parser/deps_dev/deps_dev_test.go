@@ -186,6 +186,28 @@ func Test_depsDevParser_Parse(t *testing.T) {
 					Pkg: &model.PkgInputSpec{
 						Type:      "npm",
 						Namespace: ptrfrom.String(""),
+						Name:      "loose-envify",
+						Version:   ptrfrom.String("1.4.0"),
+						Subpath:   ptrfrom.String(""),
+					},
+					PkgMatchFlag: model.MatchFlags{
+						Pkg: model.PkgMatchTypeAllVersions,
+					},
+					Src: &model.SourceInputSpec{
+						Type:      "git",
+						Namespace: "github.com/zertosh",
+						Name:      "loose-envify",
+					},
+					HasSourceAt: &model.HasSourceAtInputSpec{
+						KnownSince:    tm.UTC(),
+						Justification: "collected via deps.dev",
+						Origin:        "",
+						Collector:     "",
+					},
+				}, {
+					Pkg: &model.PkgInputSpec{
+						Type:      "npm",
+						Namespace: ptrfrom.String(""),
 						Name:      "object-assign",
 						Version:   ptrfrom.String("4.1.1"),
 						Subpath:   ptrfrom.String(""),
