@@ -90,7 +90,7 @@ jobs:
       - name: Install atlas
         uses: ariga/setup-atlas@faac62728ba43fdb33f8a304971906342cc5b724 # v0.7
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # 9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # 10.0.0
         with:
           only-new-issues: true
           skip-cache: true
