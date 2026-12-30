@@ -54,14 +54,45 @@ var justificationsMap = map[cdx.ImpactAnalysisJustification]model.VexJustificati
 
 type cyclonedxParser struct {
 	doc               *processor.Document
-	packagePackages   map[string][]*model.PkgInputSpec
-	packageArtifacts  map[string][]*model.ArtifactInputSpec
-	packageLegals     map[string][]*model.CertifyLegalInputSpec
+	packagePackages   map[componentIdentity][]*model.PkgInputSpec
+	packageArtifacts  map[componentIdentity][]*model.ArtifactInputSpec
+	packageLegals     map[componentIdentity][]*model.CertifyLegalInputSpec
 	licenseInLine     map[string]string
 	identifierStrings *common.IdentifierStrings
 	cdxBom            *cdx.BOM
 	vulnData          vulnData
 	timestamp         time.Time
+	rootIdentity      componentIdentity
+	anonymousCount    int
+}
+
+// componentIdentity is the internal identity of a CycloneDX component.
+// Explicit bom-ref values live in the bomRef field; components without the
+// optional bom-ref receive an ordinal in a separate field. Because explicit
+// references and anonymous components occupy different fields, an explicit
+// bom-ref string can never collide with an internally generated identity and
+// no naming convention for synthetic reference strings is required.
+type componentIdentity struct {
+	bomRef  string
+	ordinal int
+}
+
+func (c *cyclonedxParser) identityFor(bomRef string) componentIdentity {
+	if bomRef != "" {
+		return componentIdentity{bomRef: bomRef}
+	}
+	c.anonymousCount++
+	return componentIdentity{ordinal: c.anonymousCount}
+}
+
+// explicitIdentity returns the identity namespace for an explicit bom-ref.
+// Dependency and vulnerability references are only resolved through this
+// namespace; components without bom-ref are never matched by arbitrary text.
+func explicitIdentity(bomRef string) (componentIdentity, bool) {
+	if bomRef == "" {
+		return componentIdentity{}, false
+	}
+	return componentIdentity{bomRef: bomRef}, true
 }
 
 type vulnData struct {
@@ -74,9 +105,9 @@ var errUnsupportedLicenseVersion error = errors.New("GUAC CycloneDX license inge
 
 func NewCycloneDXParser() common.DocumentParser {
 	return &cyclonedxParser{
-		packagePackages:   map[string][]*model.PkgInputSpec{},
-		packageArtifacts:  map[string][]*model.ArtifactInputSpec{},
-		packageLegals:     map[string][]*model.CertifyLegalInputSpec{},
+		packagePackages:   map[componentIdentity][]*model.PkgInputSpec{},
+		packageArtifacts:  map[componentIdentity][]*model.ArtifactInputSpec{},
+		packageLegals:     map[componentIdentity][]*model.CertifyLegalInputSpec{},
 		licenseInLine:     map[string]string{},
 		identifierStrings: &common.IdentifierStrings{},
 	}
@@ -85,14 +116,16 @@ func NewCycloneDXParser() common.DocumentParser {
 // initializeCDXParser clears out all values for the next iteration
 func (c *cyclonedxParser) initializeCDXParser() {
 	c.doc = nil
-	c.packagePackages = map[string][]*model.PkgInputSpec{}
-	c.packageArtifacts = map[string][]*model.ArtifactInputSpec{}
-	c.packageLegals = map[string][]*model.CertifyLegalInputSpec{}
+	c.packagePackages = map[componentIdentity][]*model.PkgInputSpec{}
+	c.packageArtifacts = map[componentIdentity][]*model.ArtifactInputSpec{}
+	c.packageLegals = map[componentIdentity][]*model.CertifyLegalInputSpec{}
 	c.licenseInLine = map[string]string{}
 	c.identifierStrings = &common.IdentifierStrings{}
 	c.cdxBom = nil
 	c.vulnData = vulnData{}
 	c.timestamp = time.Now()
+	c.rootIdentity = componentIdentity{}
+	c.anonymousCount = 0
 }
 
 // Parse breaks out the document into the graph components
@@ -140,6 +173,8 @@ func (c *cyclonedxParser) getTopLevelPackage() error {
 	}
 
 	if c.cdxBom.Metadata.Component != nil {
+		rootIdentity := c.identityFor(c.cdxBom.Metadata.Component.BOMRef)
+		c.rootIdentity = rootIdentity
 		purl := c.cdxBom.Metadata.Component.PackageURL
 		if c.cdxBom.Metadata.Component.PackageURL == "" {
 			switch c.cdxBom.Metadata.Component.Type {
@@ -159,7 +194,7 @@ func (c *cyclonedxParser) getTopLevelPackage() error {
 		}
 		c.identifierStrings.PurlStrings = append(c.identifierStrings.PurlStrings, purl)
 
-		c.packagePackages[c.cdxBom.Metadata.Component.BOMRef] = append(c.packagePackages[c.cdxBom.Metadata.Component.BOMRef], topPackage)
+		c.packagePackages[rootIdentity] = append(c.packagePackages[rootIdentity], topPackage)
 
 		// if checksums exists create an artifact for each of them
 		if c.cdxBom.Metadata.Component.Hashes != nil {
@@ -168,15 +203,18 @@ func (c *cyclonedxParser) getTopLevelPackage() error {
 					Algorithm: strings.ToLower(string(checksum.Algorithm)),
 					Digest:    checksum.Value,
 				}
-				c.packageArtifacts[c.cdxBom.Metadata.Component.BOMRef] = append(c.packageArtifacts[c.cdxBom.Metadata.Component.BOMRef], artifact)
+				c.packageArtifacts[rootIdentity] = append(c.packageArtifacts[rootIdentity], artifact)
 			}
 		}
 
 		// get top level licenses
 		if c.cdxBom.Metadata.Component != nil {
-			if err := c.getLicenseInformation(*c.cdxBom.Metadata.Component); err != nil {
+			if err := c.getLicenseInformationWithIdentity(*c.cdxBom.Metadata.Component, rootIdentity); err != nil {
 				return fmt.Errorf("failed to get license information for top level package with error: %w", err)
 			}
+		}
+		if err := traverseComponents(c, c.cdxBom.Metadata.Component.Components); err != nil {
+			return fmt.Errorf("failed to parse nested components of top level package: %w", err)
 		}
 		return nil
 	} else {
@@ -214,10 +252,10 @@ func parseContainerType(name string, version string, topLevel bool) string {
 }
 
 func (c *cyclonedxParser) getPackages() error {
-	return traverseComponents(*c, c.cdxBom.Components)
+	return traverseComponents(c, c.cdxBom.Components)
 }
 
-func traverseComponents(c cyclonedxParser, components *[]cdx.Component) error {
+func traverseComponents(c *cyclonedxParser, components *[]cdx.Component) error {
 	if components != nil {
 		for _, comp := range *components {
 			// skipping over the "operating-system" type as it does not contain
@@ -242,7 +280,8 @@ func traverseComponents(c cyclonedxParser, components *[]cdx.Component) error {
 			if err != nil {
 				return err
 			}
-			c.packagePackages[comp.BOMRef] = append(c.packagePackages[comp.BOMRef], pkg)
+			identity := c.identityFor(comp.BOMRef)
+			c.packagePackages[identity] = append(c.packagePackages[identity], pkg)
 			c.identifierStrings.PurlStrings = append(c.identifierStrings.PurlStrings, purl)
 
 			// if checksums exists create an artifact for each of them
@@ -252,11 +291,11 @@ func traverseComponents(c cyclonedxParser, components *[]cdx.Component) error {
 						Algorithm: strings.ToLower(string(checksum.Algorithm)),
 						Digest:    checksum.Value,
 					}
-					c.packageArtifacts[comp.BOMRef] = append(c.packageArtifacts[comp.BOMRef], artifact)
+					c.packageArtifacts[identity] = append(c.packageArtifacts[identity], artifact)
 				}
 			}
 			// get other component packages
-			if err := c.getLicenseInformation(comp); err != nil {
+			if err := c.getLicenseInformationWithIdentity(comp, identity); err != nil {
 				return fmt.Errorf("failed to get license information for component package with error: %w", err)
 			}
 
@@ -269,6 +308,10 @@ func traverseComponents(c cyclonedxParser, components *[]cdx.Component) error {
 }
 
 func (c *cyclonedxParser) getLicenseInformation(comp cdx.Component) error {
+	return c.getLicenseInformationWithIdentity(comp, c.identityFor(comp.BOMRef))
+}
+
+func (c *cyclonedxParser) getLicenseInformationWithIdentity(comp cdx.Component, identity componentIdentity) error {
 	// legal information from CDX component
 	if comp.Licenses != nil {
 		compLicenses := *comp.Licenses
@@ -283,7 +326,7 @@ func (c *cyclonedxParser) getLicenseInformation(comp cdx.Component) error {
 					TimeScanned:       c.timestamp,
 					Attribution:       comp.Copyright,
 				}
-				c.packageLegals[comp.BOMRef] = append(c.packageLegals[comp.BOMRef], cl)
+				c.packageLegals[identity] = append(c.packageLegals[identity], cl)
 			} else {
 				// skip if the license is not set or the SPDX expression is not set
 				if compLicenses[0].License == nil {
@@ -298,7 +341,7 @@ func (c *cyclonedxParser) getLicenseInformation(comp cdx.Component) error {
 						TimeScanned:       c.timestamp,
 						Attribution:       comp.Copyright,
 					}
-					c.packageLegals[comp.BOMRef] = append(c.packageLegals[comp.BOMRef], cl)
+					c.packageLegals[identity] = append(c.packageLegals[identity], cl)
 				}
 			}
 		} else {
@@ -329,7 +372,7 @@ func (c *cyclonedxParser) getLicenseInformation(comp cdx.Component) error {
 					TimeScanned:       c.timestamp,
 					Attribution:       comp.Copyright,
 				}
-				c.packageLegals[comp.BOMRef] = append(c.packageLegals[comp.BOMRef], cl)
+				c.packageLegals[identity] = append(c.packageLegals[identity], cl)
 			}
 		}
 	}
@@ -393,29 +436,29 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	preds := &assembler.IngestPredicates{}
 	var topLevelArts []*model.ArtifactInputSpec
 	var topLevelPkgs []*model.PkgInputSpec
-	var rootRef string
+	var rootIdentity componentIdentity
 
 	if c.cdxBom.Metadata != nil && c.cdxBom.Metadata.Component != nil {
-		rootRef = c.cdxBom.Metadata.Component.BOMRef
+		rootIdentity = c.rootIdentity
 		if c.cdxBom.Metadata.Component.Type == cdx.ComponentTypeContainer {
-			if pkgs, exists := c.packagePackages[rootRef]; exists {
+			if pkgs, exists := c.packagePackages[rootIdentity]; exists {
 				topLevelPkgs = append(topLevelPkgs, pkgs...)
 			}
 
-			if topLevelPkgs[0].Version != nil && *topLevelPkgs[0].Version != "" {
+			if len(topLevelPkgs) > 0 && topLevelPkgs[0].Version != nil && *topLevelPkgs[0].Version != "" {
 				artInput, err := getArtifactInput(*topLevelPkgs[0].Version)
 				if err != nil {
 					logger.Infof("CDX artifact was not parsable: %v", err)
 				} else {
 					topLevelArts = append(topLevelArts, artInput)
 					// append to packageArtifacts so that isOccurrence is created
-					c.packageArtifacts[rootRef] = append(c.packageArtifacts[rootRef], artInput)
+					c.packageArtifacts[rootIdentity] = append(c.packageArtifacts[rootIdentity], artInput)
 					logger.Infof("getArtInput %v", artInput)
 				}
 			}
 		} else {
-			topLevelArts = c.packageArtifacts[rootRef]
-			topLevelPkgs = c.packagePackages[rootRef]
+			topLevelArts = c.packageArtifacts[rootIdentity]
+			topLevelPkgs = c.packagePackages[rootIdentity]
 		}
 	}
 
@@ -424,7 +467,7 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	// see https://github.com/CycloneDX/specification/issues/33
 	if len(topLevelArts) > 0 || len(topLevelPkgs) > 0 {
 		if c.cdxBom.Dependencies == nil {
-			preds.IsDependency = append(preds.IsDependency, common.CreateTopLevelIsDeps(topLevelPkgs[0], c.packagePackages, nil, "top-level package GUAC heuristic connecting to each file/package")...)
+			preds.IsDependency = append(preds.IsDependency, common.CreateTopLevelIsDeps(topLevelPkgs[0], packageGroupsByKey(c.packagePackages), nil, "top-level package GUAC heuristic connecting to each file/package")...)
 		}
 
 		if len(topLevelArts) > 0 {
@@ -475,11 +518,15 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	}
 
 	hasRoot := len(topLevelPkgs) > 0
+	rootRef := ""
+	if c.cdxBom.Metadata != nil && c.cdxBom.Metadata.Component != nil {
+		rootRef = c.cdxBom.Metadata.Component.BOMRef
+	}
 	var reachable map[string]bool
 	if hasRoot {
 		reachable = c.reachablePackageRefs(rootRef)
 	}
-	accountForPackages := map[string]bool{}
+	accountForPackages := map[componentIdentity]bool{}
 
 	// Note: some sboms do not account for all packages via c.cdxBom.Dependencies.
 	// in that case they need to map to the top level package dependency.
@@ -488,11 +535,15 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	// top level package.
 	for _, deps := range *c.cdxBom.Dependencies {
 		dependencyType := model.DependencyTypeUnknown
-		currPkg, found := c.packagePackages[deps.Ref]
+		currIdentity, currExplicit := explicitIdentity(deps.Ref)
+		if !currExplicit {
+			continue
+		}
+		currPkg, found := c.packagePackages[currIdentity]
 		if !found {
 			continue
 		}
-		accountForPackages[deps.Ref] = true
+		accountForPackages[currIdentity] = true
 		switch {
 		case hasRoot && deps.Ref == rootRef:
 			dependencyType = model.DependencyTypeDirect
@@ -510,8 +561,12 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 		}
 		if deps.Dependencies != nil {
 			for _, depPkgRef := range *deps.Dependencies {
-				if depPkg, exist := c.packagePackages[depPkgRef]; exist {
-					accountForPackages[depPkgRef] = true
+				depIdentity, depExplicit := explicitIdentity(depPkgRef)
+				if !depExplicit {
+					continue
+				}
+				if depPkg, exist := c.packagePackages[depIdentity]; exist {
+					accountForPackages[depIdentity] = true
 					for _, packNode := range currPkg {
 						p, err := common.GetIsDep(packNode, depPkg, []*model.PkgInputSpec{}, "CDX BOM Dependency", model.DependencyTypeDirect)
 						if err != nil {
@@ -547,11 +602,11 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 	}
 
 	// remove all accounted for packages from packagePackages map to determine if there are any that still need to be accounted for
-	for pkgRef := range accountForPackages {
-		delete(c.packagePackages, pkgRef)
+	for identity := range accountForPackages {
+		delete(c.packagePackages, identity)
 	}
 	// create a isDependency with the remainder to the top level as an unknown dependency type.
-	preds.IsDependency = append(preds.IsDependency, common.CreateTopLevelIsDeps(topLevelPkgs[0], c.packagePackages, nil, "top-level package GUAC heuristic connecting to each file/package")...)
+	preds.IsDependency = append(preds.IsDependency, common.CreateTopLevelIsDeps(topLevelPkgs[0], packageGroupsByKey(c.packagePackages), nil, "top-level package GUAC heuristic connecting to each file/package")...)
 
 	return preds
 }
@@ -572,13 +627,30 @@ func (c *cyclonedxParser) reachablePackageRefs(rootRef string) map[string]bool {
 		ref := pending[last]
 		pending = pending[:last]
 		for _, child := range children[ref] {
-			if _, exists := c.packagePackages[child]; exists && !reachable[child] {
+			childIdentity, explicit := explicitIdentity(child)
+			if !explicit {
+				continue
+			}
+			if _, exists := c.packagePackages[childIdentity]; exists && !reachable[child] {
 				reachable[child] = true
 				pending = append(pending, child)
 			}
 		}
 	}
 	return reachable
+}
+
+// packageGroupsByKey converts identity-grouped packages into a temporary
+// string-keyed map for the existing top-level heuristic helper. Keys carry no
+// identity semantics; only the group values are consumed by the helper.
+func packageGroupsByKey(groups map[componentIdentity][]*model.PkgInputSpec) map[string][]*model.PkgInputSpec {
+	byKey := make(map[string][]*model.PkgInputSpec, len(groups))
+	i := 0
+	for _, pkgs := range groups {
+		byKey[fmt.Sprintf("%d", i)] = pkgs
+		i++
+	}
+	return byKey
 }
 
 func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
@@ -658,8 +730,10 @@ func (c *cyclonedxParser) getVulnerabilities(ctx context.Context) error {
 			}
 		} else {
 			if strings.Contains(vulnerability.BOMRef, "pkg:") {
-				for _, foundPkgElement := range c.packagePackages[vulnerability.BOMRef] {
-					foundVexIngest = append(foundVexIngest, assembler.VexIngest{VexData: &vd, Vulnerability: vuln, Pkg: foundPkgElement})
+				if identity, explicit := explicitIdentity(vulnerability.BOMRef); explicit {
+					for _, foundPkgElement := range c.packagePackages[identity] {
+						foundVexIngest = append(foundVexIngest, assembler.VexIngest{VexData: &vd, Vulnerability: vuln, Pkg: foundPkgElement})
+					}
 				}
 			}
 		}
@@ -711,8 +785,10 @@ func (c *cyclonedxParser) getAffectedPackages(ctx context.Context, vulnInput *mo
 
 	var foundVexIngest []assembler.VexIngest
 
-	for _, foundPkgElement := range c.packagePackages[affectsObj.Ref] {
-		foundVexIngest = append(foundVexIngest, assembler.VexIngest{VexData: &vexData, Vulnerability: vulnInput, Pkg: foundPkgElement})
+	if identity, explicit := explicitIdentity(affectsObj.Ref); explicit {
+		for _, foundPkgElement := range c.packagePackages[identity] {
+			foundVexIngest = append(foundVexIngest, assembler.VexIngest{VexData: &vexData, Vulnerability: vulnInput, Pkg: foundPkgElement})
+		}
 	}
 
 	if len(foundVexIngest) > 0 {
