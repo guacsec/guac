@@ -903,3 +903,55 @@ func Test_cyclonedxParser_getLicenseInformation(t *testing.T) {
 		})
 	}
 }
+
+func Test_parseContainerType(t *testing.T) {
+	tests := []struct {
+		name     string
+		image    string
+		version  string
+		topLevel bool
+		wantPurl string
+	}{{
+		name:     "1 segment with tag",
+		image:    "hello-app:1.0",
+		topLevel: true,
+		wantPurl: "pkg:guac/cdx/hello-app?tag=1.0",
+	}, {
+		name:     "2 segments with tag",
+		image:    "google-samples/hello-app:1.0",
+		topLevel: true,
+		wantPurl: "pkg:guac/cdx/google-samples/hello-app?tag=1.0",
+	}, {
+		name:     "3 segments with tag",
+		image:    "ghcr.io/google-samples/hello-app:1.0",
+		topLevel: true,
+		wantPurl: "pkg:guac/cdx/ghcr.io/google-samples/hello-app?tag=1.0",
+	}, {
+		name:     "5 segments with tag",
+		image:    "us-docker.pkg.dev/google-samples/containers/gke/hello-app:1.0",
+		topLevel: true,
+		wantPurl: "pkg:guac/cdx/us-docker.pkg.dev/google-samples/containers/gke/hello-app?tag=1.0",
+	}, {
+		name:     "4 segments with tag and version, not top level",
+		image:    "registry.example.com/team/project/app:v2",
+		version:  "sha256:abc",
+		wantPurl: "pkg:guac/pkg/registry.example.com/team/project/app@sha256:abc?tag=v2",
+	}, {
+		name:     "4 segments without tag",
+		image:    "registry.example.com/team/project/app",
+		topLevel: true,
+		wantPurl: "pkg:guac/cdx/registry.example.com/team/project/app",
+	}, {
+		name:     "registry with port keeps the port segment",
+		image:    "localhost:5000/team/project/app:v2",
+		topLevel: true,
+		wantPurl: "pkg:guac/cdx/localhost%3A5000/team/project/app?tag=v2",
+	}}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := parseContainerType(tt.image, tt.version, tt.topLevel); got != tt.wantPurl {
+				t.Errorf("parseContainerType(%q) = %q, want %q", tt.image, got, tt.wantPurl)
+			}
+		})
+	}
+}

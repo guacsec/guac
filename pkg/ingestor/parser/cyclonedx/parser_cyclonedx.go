@@ -189,28 +189,17 @@ func (c *cyclonedxParser) getTopLevelPackage() error {
 func parseContainerType(name string, version string, topLevel bool) string {
 	splitImage := strings.Split(name, "/")
 	splitTag := strings.Split(splitImage[len(splitImage)-1], ":")
-	var repositoryURL string
 	var tag string
 
-	switch len(splitImage) {
-	case 3:
-		repositoryURL = splitImage[0] + "/" + splitImage[1] + "/" + splitTag[0]
-	case 2:
-		repositoryURL = splitImage[0] + "/" + splitTag[0]
-	case 1:
-		repositoryURL = splitImage[0]
-	default:
-		repositoryURL = ""
-	}
+	// The tag belongs to the last path segment only. Strip it from the name
+	// whatever the number of segments, so that the name never keeps ":tag".
+	splitImage[len(splitImage)-1] = splitTag[0]
+	repositoryURL := strings.Join(splitImage, "/")
 
 	if len(splitTag) == 2 {
 		tag = splitTag[1]
 	}
-	if repositoryURL != "" {
-		return guacCDXPkgPurl(repositoryURL, version, tag, topLevel)
-	} else {
-		return guacCDXPkgPurl(name, version, tag, topLevel)
-	}
+	return guacCDXPkgPurl(repositoryURL, version, tag, topLevel)
 }
 
 func (c *cyclonedxParser) getPackages() error {
