@@ -178,6 +178,9 @@ func TestOCIRegistryCollectionPipeline(t *testing.T) {
 		!errors.Is(err, collector.ErrCollectorOverwrite) {
 		t.Fatalf("could not register collector: %v", err)
 	}
+	// The collector registry is global, so later tests in this package would
+	// otherwise also run this collector against the closed mock registry.
+	t.Cleanup(func() { collector.DeregisterDocumentCollector(OCIRegistryCollector) })
 
 	// Run collection with timeout
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
@@ -435,5 +438,91 @@ func TestOCICollectorBuildxIndexAttestation(t *testing.T) {
 	}
 	if !c.isDigestCollected(registryHost+"/app", attestationDigest.String()) {
 		t.Errorf("attestation manifest %s not marked as collected", attestationDigest)
+	}
+}
+
+// A manifest the registry lists by digest exists, so failing to get it must be
+// reported instead of silently dropping the document.
+func TestOCICollectorReportsMissingListedManifest(t *testing.T) {
+	ctx := context.Background()
+
+	imageBytes, err := json.Marshal(v1.Manifest{
+		Versioned: v1.ManifestSchemaVersion,
+		MediaType: mediatype.OCI1Manifest,
+		Config: descriptor.Descriptor{
+			MediaType: mediatype.OCI1ImageConfig,
+			Digest:    digest.FromString("mock image config"),
+			Size:      1,
+		},
+	})
+	if err != nil {
+		t.Fatalf("failed to marshal image manifest: %v", err)
+	}
+	imageDigest := digest.FromBytes(imageBytes)
+	attestationDigest := digest.FromString("attestation manifest the registry cannot serve")
+
+	indexBytes, err := json.Marshal(v1.Index{
+		Versioned: v1.ManifestSchemaVersion,
+		MediaType: mediatype.OCI1ManifestList,
+		Manifests: []descriptor.Descriptor{
+			{
+				MediaType: mediatype.OCI1Manifest,
+				Digest:    imageDigest,
+				Size:      int64(len(imageBytes)),
+				Platform:  &platform.Platform{OS: "linux", Architecture: "amd64"},
+			},
+			{
+				MediaType: mediatype.OCI1Manifest,
+				Digest:    attestationDigest,
+				Size:      1,
+				Platform:  &platform.Platform{OS: "unknown", Architecture: "unknown"},
+				Annotations: map[string]string{
+					dockerReferenceTypeAnnotation: dockerAttestationManifest,
+					"vnd.docker.reference.digest": imageDigest.String(),
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatalf("failed to marshal image index: %v", err)
+	}
+	indexDigest := digest.FromBytes(indexBytes)
+
+	registry := mockregistry.NewMockRegistry(&mockregistry.RegistryContent{
+		Repositories: map[string]*mockregistry.RepositoryContent{
+			"app": {
+				Tags: map[string]string{"latest": indexDigest.String()},
+				Manifests: map[string]mockregistry.ManifestContent{
+					indexDigest.String(): {Content: indexBytes, MediaType: mediatype.OCI1ManifestList, Digest: indexDigest},
+					imageDigest.String(): {Content: imageBytes, MediaType: mediatype.OCI1Manifest, Digest: imageDigest},
+				},
+			},
+		},
+	})
+	defer registry.Close()
+
+	parsedURL, err := url.Parse(registry.URL())
+	if err != nil {
+		t.Fatalf("failed to parse mock registry URL: %v", err)
+	}
+	registryHost := parsedURL.Host
+
+	ds, err := inmemsource.NewInmemDataSources(&datasource.DataSources{
+		OciDataSources: []datasource.Source{{Value: registryHost + "/app:latest"}},
+	})
+	if err != nil {
+		t.Fatalf("failed to create data source: %v", err)
+	}
+	rcOpts := append(getRegClientOptions(), regclient.WithConfigHost(config.Host{
+		Name:     registryHost,
+		Hostname: registryHost,
+		TLS:      config.TLSDisabled,
+	}))
+	c := NewOCICollector(ctx, ds, false, 0, rcOpts...)
+
+	docChannel := make(chan *processor.Document, 10)
+	err = c.RetrieveArtifacts(ctx, docChannel)
+	if err == nil || !strings.Contains(err.Error(), attestationDigest.String()) {
+		t.Fatalf("RetrieveArtifacts() error = %v, want an error naming %s", err, attestationDigest)
 	}
 }

@@ -270,6 +270,7 @@ func (failingTransport) RoundTrip(*http.Request) (*http.Response, error) {
 }
 
 func TestCDCertifier_RecordsErrorMetric(t *testing.T) {
+	shortenBackoff(t)
 	ctx := logging.WithLogger(context.Background())
 	ctx = metrics.WithMetrics(ctx, "cd_test")
 	collector := metrics.FromContext(ctx, "cd_test")
@@ -297,4 +298,49 @@ func TestCDCertifier_RecordsErrorMetric(t *testing.T) {
 		# TYPE guac_cd_test_clearlydefined_query_errors counter
 		guac_cd_test_clearlydefined_query_errors 1
 	`)))
+}
+
+// ClearlyDefined sometimes answers 502 or resets the connection; those requests
+// succeed when retried.
+func TestRetryWithBackoff_RetriesTransientFailures(t *testing.T) {
+	shortenBackoff(t)
+	ctx := logging.WithLogger(context.Background())
+	for name, first := range map[string]func() (*http.Response, error){
+		"bad gateway": func() (*http.Response, error) {
+			return &http.Response{StatusCode: http.StatusBadGateway, Body: http.NoBody}, nil
+		},
+		"connection reset": func() (*http.Response, error) {
+			return nil, errors.New("read: connection reset by peer")
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			calls := 0
+			resp, err := retryWithBackoff(ctx, func() (*http.Response, error) {
+				calls++
+				if calls == 1 {
+					return first()
+				}
+				return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
+			})()
+			require.NoError(t, err)
+			assert.Equal(t, http.StatusOK, resp.StatusCode)
+			assert.Equal(t, 2, calls)
+		})
+	}
+}
+
+func TestRetryWithBackoff_DoesNotRetryClientErrors(t *testing.T) {
+	calls := 0
+	_, err := retryWithBackoff(context.Background(), func() (*http.Response, error) {
+		calls++
+		return &http.Response{StatusCode: http.StatusBadRequest, Body: http.NoBody}, nil
+	})()
+	require.Error(t, err)
+	assert.Equal(t, 1, calls)
+}
+
+func shortenBackoff(t *testing.T) {
+	old := baseDelay
+	baseDelay = time.Millisecond
+	t.Cleanup(func() { baseDelay = old })
 }
