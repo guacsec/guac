@@ -29,6 +29,7 @@ type assembler struct{} //nolint: unused
 // ingestion of the software trees are implicit and handled by the
 // client library.
 type IngestPredicates struct {
+	SafetyAssertions []SafetyAssertionIngest  `json:"safetyAssertions,omitempty"`
 	CertifyScorecard []CertifyScorecardIngest `json:"certifyScorecard,omitempty"`
 	IsDependency     []IsDependencyIngest     `json:"isDependency,omitempty"`
 	IsOccurrence     []IsOccurrenceIngest     `json:"isOccurrence,omitempty"`
@@ -46,6 +47,10 @@ type IngestPredicates struct {
 	VulnMetadata     []VulnMetadataIngest     `json:"vulnMetadata,omitempty"`
 	HasMetadata      []HasMetadataIngest      `json:"hasMetadata,omitempty"`
 	CertifyLegal     []CertifyLegalIngest     `json:"certifyLegal,omitempty"`
+}
+
+type SafetyAssertionIngest struct {
+	SafetyAssertion *generated.SafetyAssertionInputSpec `json:"safetyAssertion,omitempty"`
 }
 
 type CertifyScorecardIngest struct {
