@@ -170,7 +170,7 @@ func retrieve(s S3Collector, ctx context.Context, docChannel chan<- *processor.D
 				docChannel <- doc
 			}
 
-			if len(files) < MaxKeys {
+			if token == nil {
 				break
 			}
 
