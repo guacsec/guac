@@ -522,7 +522,11 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 							preds.IsDependency = append(preds.IsDependency, *p)
 						}
 
-						if hasRoot && deps.Ref != rootRef {
+						// A disconnected branch can refer to a package that also has a
+						// known path from the root. In that case, the UNKNOWN heuristic
+						// must not add an ambiguous root edge for that same BOM ref.
+						if hasRoot && deps.Ref != rootRef &&
+							(dependencyType != model.DependencyTypeUnknown || !reachable[depPkgRef]) {
 							justificationStr := "CDX BOM Dependency"
 							if dependencyType == model.DependencyTypeUnknown {
 								justificationStr = "top-level package GUAC heuristic connecting to each file/package"
