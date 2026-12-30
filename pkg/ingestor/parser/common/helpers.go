@@ -26,35 +26,28 @@ import (
 	"github.com/guacsec/guac/pkg/handler/processor"
 )
 
+// GetIsDep returns one IsDependency edge from foundNode to every related file
+// node or, when there are none, to every related package node. A related
+// element can map to several nodes (one per purl or per checksum), and each of
+// them is a dependency target.
 // TODO: change the DependencyType based on the relationship, currently set to unknown
-func GetIsDep(foundNode *model.PkgInputSpec, relatedPackNodes []*model.PkgInputSpec, relatedFileNodes []*model.PkgInputSpec, justification string, dependency model.DependencyType) (*assembler.IsDependencyIngest, error) {
+func GetIsDep(foundNode *model.PkgInputSpec, relatedPackNodes []*model.PkgInputSpec, relatedFileNodes []*model.PkgInputSpec, justification string, dependency model.DependencyType) ([]assembler.IsDependencyIngest, error) {
+	related := relatedPackNodes
 	if len(relatedFileNodes) > 0 {
-		for _, rfileNode := range relatedFileNodes {
-
-			// TODO: Check is this always just expected to be one?
-			return &assembler.IsDependencyIngest{
-				Pkg:    foundNode,
-				DepPkg: rfileNode,
-				IsDependency: &model.IsDependencyInputSpec{
-					DependencyType: dependency,
-					Justification:  justification,
-				},
-			}, nil
-		}
-	} else if len(relatedPackNodes) > 0 {
-		for _, rpackNode := range relatedPackNodes {
-			return &assembler.IsDependencyIngest{
-				Pkg:    foundNode,
-				DepPkg: rpackNode,
-				IsDependency: &model.IsDependencyInputSpec{
-					DependencyType: dependency,
-					Justification:  justification,
-				},
-			}, nil
-
-		}
+		related = relatedFileNodes
 	}
-	return nil, nil
+	var isDeps []assembler.IsDependencyIngest
+	for _, rnode := range related {
+		isDeps = append(isDeps, assembler.IsDependencyIngest{
+			Pkg:    foundNode,
+			DepPkg: rnode,
+			IsDependency: &model.IsDependencyInputSpec{
+				DependencyType: dependency,
+				Justification:  justification,
+			},
+		})
+	}
+	return isDeps, nil
 }
 
 // TODO: change the DependencyType based on the relationship, currently set to unknown

@@ -504,8 +504,8 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 				logger.Errorf("error generating CycloneDX edge %v", err)
 				continue
 			}
-			if p != nil {
-				preds.IsDependency = append(preds.IsDependency, *p)
+			if len(p) > 0 {
+				preds.IsDependency = append(preds.IsDependency, p...)
 			}
 		}
 		if deps.Dependencies != nil {
@@ -518,8 +518,8 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 							logger.Errorf("error generating CycloneDX edge %v", err)
 							continue
 						}
-						if p != nil {
-							preds.IsDependency = append(preds.IsDependency, *p)
+						if len(p) > 0 {
+							preds.IsDependency = append(preds.IsDependency, p...)
 						}
 
 						if hasRoot && deps.Ref != rootRef {
@@ -532,8 +532,8 @@ func (c *cyclonedxParser) GetPredicates(ctx context.Context) *assembler.IngestPr
 								logger.Errorf("error generating CycloneDX edge %v", err)
 								continue
 							}
-							if p != nil {
-								preds.IsDependency = append(preds.IsDependency, *p)
+							if len(p) > 0 {
+								preds.IsDependency = append(preds.IsDependency, p...)
 							}
 						}
 					}
