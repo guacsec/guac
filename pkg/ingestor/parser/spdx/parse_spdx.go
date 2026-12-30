@@ -32,6 +32,7 @@ import (
 	"github.com/spdx/tools-golang/json"
 	spdx "github.com/spdx/tools-golang/spdx"
 	spdx_common "github.com/spdx/tools-golang/spdx/v2/common"
+	"github.com/spdx/tools-golang/tagvalue"
 )
 
 type spdxParser struct {
@@ -89,6 +90,7 @@ func (s *spdxParser) Parse(ctx context.Context, doc *processor.Document) error {
 	if err != nil {
 		return fmt.Errorf("failed to parse SPDX document: %w", err)
 	}
+	hoistPackageFiles(spdxDoc)
 	s.spdxDoc = spdxDoc
 	if spdxDoc.CreationInfo == nil {
 		return fmt.Errorf("SPDX document missing required \"creationInfo\" section")
@@ -256,7 +258,49 @@ func (s *spdxParser) getFiles(topLevelSPDXIDs []string) error {
 }
 
 func parseSpdxBlob(p []byte) (*spdx.Document, error) {
-	return json.Read(bytes.NewReader(p))
+	doc, err := json.Read(bytes.NewReader(p))
+	if err == nil {
+		return doc, nil
+	}
+	// fall back to tag-value, which is e.g. what Zephyr's "west spdx" emits
+	if tvDoc, tvErr := tagvalue.Read(bytes.NewReader(p)); tvErr == nil {
+		return tvDoc, nil
+	}
+	return nil, err
+}
+
+// hoistPackageFiles moves files nested under a package (as produced by the
+// tag-value reader, where files follow the package that contains them) to the
+// document level and records the implied CONTAINS relationship, matching what
+// the JSON reader produces for a package's "hasFiles". Like the JSON reader,
+// it does not add a CONTAINS relationship that the document already states.
+func hoistPackageFiles(doc *spdx.Document) {
+	type edge struct{ a, b spdx_common.DocElementID }
+	contains := map[edge]bool{}
+	for _, rel := range doc.Relationships {
+		if rel != nil && rel.Relationship == spdx_common.TypeRelationshipContains {
+			contains[edge{rel.RefA, rel.RefB}] = true
+		}
+	}
+	for _, pac := range doc.Packages {
+		for _, file := range pac.Files {
+			doc.Files = append(doc.Files, file)
+			e := edge{
+				spdx_common.MakeDocElementID("", string(pac.PackageSPDXIdentifier)),
+				spdx_common.MakeDocElementID("", string(file.FileSPDXIdentifier)),
+			}
+			if contains[e] {
+				continue
+			}
+			contains[e] = true
+			doc.Relationships = append(doc.Relationships, &spdx.Relationship{
+				RefA:         e.a,
+				RefB:         e.b,
+				Relationship: spdx_common.TypeRelationshipContains,
+			})
+		}
+		pac.Files = nil
+	}
 }
 
 func (s *spdxParser) GetPredicates(ctx context.Context) *assembler.IngestPredicates {

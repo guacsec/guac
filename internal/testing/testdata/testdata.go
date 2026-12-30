@@ -55,6 +55,11 @@ var (
 	//go:embed exampledata/invalid-spdx-identifier-spdx.json
 	SpdxInvalidSPDXIdentifierExample []byte
 
+	// Tag-value SPDX, trimmed from a Zephyr "west spdx" app document
+	// published at https://zephyr-dashboard.renode.io/
+	//go:embed exampledata/zephyr-app.spdx
+	SpdxZephyrTagValue []byte
+
 	// Example scorecard
 	//go:embed exampledata/kubernetes-scorecard.json
 	ScorecardExample []byte
