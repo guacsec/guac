@@ -18,6 +18,7 @@ package open_vex
 import (
 	"context"
 	"fmt"
+	"time"
 
 	json "github.com/json-iterator/go"
 	"github.com/openvex/go-vex/pkg/vex"
@@ -74,13 +75,20 @@ func (c *openVEXParser) Parse(ctx context.Context, doc *processor.Document) erro
 		return fmt.Errorf("failed to unmarshal openVEX document: %w", err)
 	}
 
+	// The timestamp is only required per statement, so a document without statements
+	// is ingested as is, even when it has no timestamp either.
 	for _, s := range openVex.Statements {
+		knownSince, err := statementTimestamp(openVex, &s)
+		if err != nil {
+			return err
+		}
+
 		vuln, err := helpers.CreateVulnInput(string(s.Vulnerability.Name))
 		if err != nil {
 			return fmt.Errorf("failed to create vulnerability input: %w", err)
 		}
 
-		vi, err := c.generateVexIngest(vuln, &s, string(s.Status), openVex)
+		vi, err := c.generateVexIngest(vuln, &s, string(s.Status), openVex, knownSince)
 		if err != nil {
 			return fmt.Errorf("failed to generate vex ingest: %w", err)
 		}
@@ -90,7 +98,7 @@ func (c *openVEXParser) Parse(ctx context.Context, doc *processor.Document) erro
 
 			if s.Status == vex.StatusAffected || s.Status == vex.StatusUnderInvestigation {
 				vulnData := generated.ScanMetadataInput{
-					TimeScanned: *openVex.Timestamp,
+					TimeScanned: knownSince,
 				}
 				cv := assembler.CertifyVulnIngest{
 					Pkg:           ingest.Pkg,
@@ -116,12 +124,25 @@ func (c *openVEXParser) GetIdentifiers(ctx context.Context) (*common.IdentifierS
 	return c.identifierStrings, nil
 }
 
-func (c *openVEXParser) generateVexIngest(vulnInput *generated.VulnerabilityInputSpec, vexStatement *vex.Statement, status string, openVex *vex.VEX) ([]assembler.VexIngest, error) {
+// statementTimestamp returns when the statement was known to be true. OpenVEX lets a
+// statement carry its own timestamp and otherwise inherits the document's, which the
+// spec requires; a document without either is rejected instead of ingested undated.
+func statementTimestamp(openVex *vex.VEX, s *vex.Statement) (time.Time, error) {
+	if s.Timestamp != nil {
+		return *s.Timestamp, nil
+	}
+	if openVex.Timestamp != nil {
+		return *openVex.Timestamp, nil
+	}
+	return time.Time{}, fmt.Errorf("openVEX statement for %s has no timestamp and the document has none", s.Vulnerability.Name)
+}
+
+func (c *openVEXParser) generateVexIngest(vulnInput *generated.VulnerabilityInputSpec, vexStatement *vex.Statement, status string, openVex *vex.VEX, knownSince time.Time) ([]assembler.VexIngest, error) {
 	var vi []assembler.VexIngest
 
 	for _, p := range vexStatement.Products {
 		vd := generated.VexStatementInputSpec{}
-		vd.KnownSince = *openVex.Timestamp
+		vd.KnownSince = knownSince
 		vd.Origin = openVex.ID
 
 		ingest := assembler.VexIngest{}

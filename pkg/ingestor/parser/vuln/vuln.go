@@ -34,6 +34,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	jsoniter "github.com/json-iterator/go"
 
@@ -118,11 +119,25 @@ func parseSubject(s *attestation_vuln.VulnerabilityStatement) ([]*generated.PkgI
 
 func parseMetadata(s *attestation_vuln.VulnerabilityStatement) *generated.ScanMetadataInput {
 	return &generated.ScanMetadataInput{
-		TimeScanned:    *s.Predicate.Metadata.ScanFinishedOn,
+		TimeScanned:    scanTime(s.Predicate.Metadata),
 		DbUri:          s.Predicate.Scanner.Database.Uri,
 		DbVersion:      s.Predicate.Scanner.Database.Version,
 		ScannerUri:     s.Predicate.Scanner.Uri,
 		ScannerVersion: s.Predicate.Scanner.Version,
+	}
+}
+
+// scanTime returns when the scan finished. Both scan times are optional in the
+// predicate, so it falls back to the start time and then to the zero time, as the SLSA
+// parser does for a missing BuildFinishedOn.
+func scanTime(m attestation_vuln.Metadata) time.Time {
+	switch {
+	case m.ScanFinishedOn != nil:
+		return *m.ScanFinishedOn
+	case m.ScanStartedOn != nil:
+		return *m.ScanStartedOn
+	default:
+		return time.Time{}
 	}
 }
 
