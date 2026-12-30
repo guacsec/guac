@@ -62,7 +62,11 @@ type fileOptions struct {
 var filesCmd = &cobra.Command{
 	Use:   "files [flags] file_path",
 	Short: "take a folder of files and create a GUAC graph, this command talks directly to the graphQL endpoint",
-	Run: func(cmd *cobra.Command, args []string) {
+	// Ingestion failures are returned from RunE so guacone exits non-zero.
+	// Execute prints the error, so cobra should not print it or the usage.
+	SilenceUsage:  true,
+	SilenceErrors: true,
+	RunE: func(cmd *cobra.Command, args []string) error {
 		opts, err := validateFilesFlags(
 			viper.GetString("verifier-key-path"),
 			viper.GetString("verifier-key-id"),
@@ -179,14 +183,16 @@ var filesCmd = &cobra.Command{
 
 		if err := collector.Collect(ctx, emit, errHandler); err != nil {
 			logger.Errorf("collector exited with error: %v", err)
+			gotErr = true
 		}
 
 		if gotErr {
 			logger.Errorf("completed ingestion with error, %v of %v were successful - the following files did not ingest successfully:  %v",
 				totalSuccess, totalNum, strings.Join(filesWithErrors, " "))
-		} else {
-			logger.Infof("completed ingesting %v documents of %v", totalSuccess, totalNum)
+			return fmt.Errorf("ingestion completed with errors: %v of %v documents ingested", totalSuccess, totalNum)
 		}
+		logger.Infof("completed ingesting %v documents of %v", totalSuccess, totalNum)
+		return nil
 	},
 }
 
