@@ -767,8 +767,9 @@ var (
 			{
 				Src: &model.SourceInputSpec{
 					Type:      "git",
-					Namespace: "github.com/octocat/hello-world@refs/heads",
-					Name:      "main",
+					Namespace: "github.com/octocat",
+					Name:      "hello-world",
+					Tag:       ptrfrom.String("refs/heads/main"),
 				},
 				Artifact: &model.ArtifactInputSpec{
 					Algorithm: "gitCommit",

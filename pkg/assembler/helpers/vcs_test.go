@@ -81,6 +81,16 @@ func TestVcsUriToSrc(t *testing.T) {
 			wantErr: true,
 		},
 		{
+			uri:      "git+https://github.com/guacsec/guac@refs/tags/v1.0.1",
+			wantErr:  false,
+			expected: src("git", "github.com/guacsec", "guac", nil, strP("refs/tags/v1.0.1")),
+		},
+		{
+			uri:      "git+https://github.com/golang/tools.git@gopls/v0.16.0",
+			wantErr:  false,
+			expected: src("git", "github.com/golang", "tools", nil, strP("gopls/v0.16.0")),
+		},
+		{
 			uri:      "git+https://github.com/kubernetes/kubernetes.git",
 			wantErr:  false,
 			expected: src("git", "github.com/kubernetes", "kubernetes", nil, nil),
