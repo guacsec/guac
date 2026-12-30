@@ -483,7 +483,7 @@ func (d *DepsClient) collectAdditionalMetadata(ctx context.Context, pkgType stri
 
 	for _, link := range versionResponse.Links {
 		if link.Label == sourceRepo {
-			src, err := helpers.VcsToSrc(link.Url)
+			src, err := helpers.VcsToSrc(normalizeSourceRepoURL(link.Url))
 			if err != nil {
 				logger.Infof("unable to parse source url: %v, error: %v", link.Url, err)
 				continue
@@ -671,7 +671,7 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 	// There cannot be more than one link with the same label.
 	for _, link := range versionResponse.Links {
 		if link.Label == sourceRepo {
-			src, err := helpers.VcsToSrc(link.Url)
+			src, err := helpers.VcsToSrc(normalizeSourceRepoURL(link.Url))
 			if err != nil {
 				continue
 			}
@@ -685,6 +685,44 @@ func (d *DepsClient) projectKey(versionResponse *pb.Version) *pb.ProjectKey {
 		}
 	}
 	return nil
+}
+
+// normalizeSourceRepoURL rewrites SOURCE_REPO URL forms returned by deps.dev
+// that helpers.VcsToSrc rejects into forms it accepts:
+//
+//	git://host/path      -> git+git://host/path
+//	http://host/path     -> https://host/path (VcsToSrc still checks the host)
+//	user@host:owner/repo -> git+ssh://user@host/owner/repo
+//
+// Schemes are matched case-insensitively.
+func normalizeSourceRepoURL(rawURL string) string {
+	switch {
+	case hasPrefixFold(rawURL, "git://"):
+		return "git+git://" + rawURL[len("git://"):]
+	case hasPrefixFold(rawURL, "http://"):
+		return "https://" + rawURL[len("http://"):]
+	case isSCPLikeURL(rawURL):
+		user, rest, _ := strings.Cut(rawURL, "@")
+		host, path, _ := strings.Cut(rest, ":")
+		return "git+ssh://" + user + "@" + host + "/" + strings.TrimPrefix(path, "/")
+	}
+	return rawURL
+}
+
+// hasPrefixFold reports whether s begins with prefix, ignoring ASCII case.
+func hasPrefixFold(s, prefix string) bool {
+	return len(s) >= len(prefix) && strings.EqualFold(s[:len(prefix)], prefix)
+}
+
+// isSCPLikeURL reports whether s uses git's scp-like syntax (user@host:path),
+// which has no scheme and cannot be parsed by net/url.
+func isSCPLikeURL(s string) bool {
+	if strings.Contains(s, "://") {
+		return false
+	}
+	at := strings.Index(s, "@")
+	colon := strings.Index(s, ":")
+	return at > 0 && colon > at+1 && colon < len(s)-1 && !strings.Contains(s[:at], "/")
 }
 
 // registerMetrics registers the Metrics for the collector.
