@@ -19,22 +19,26 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
+	"github.com/ossf/osv-schema/bindings/go/osvschema"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
+	"google.golang.org/protobuf/encoding/protojson"
+	"osv.dev/bindings/go/api"
 
-	osv_models "github.com/google/osv-scanner/pkg/models"
-	osv_scanner "github.com/google/osv-scanner/pkg/osv"
 	"github.com/guacsec/guac/pkg/assembler/clients/generated"
 	attestation_vuln "github.com/guacsec/guac/pkg/certifier/attestation/vuln"
 	"github.com/guacsec/guac/pkg/certifier/components/root_package"
@@ -231,7 +235,7 @@ func Test_createAttestation(t *testing.T) {
 	currentTime := time.Now()
 	type args struct {
 		purl  string
-		vulns []osv_models.Vulnerability
+		vulns []*osvschema.Vulnerability
 	}
 	tests := []struct {
 		name string
@@ -242,9 +246,9 @@ func Test_createAttestation(t *testing.T) {
 			name: "default",
 			args: args{
 				purl: "",
-				vulns: []osv_models.Vulnerability{
+				vulns: []*osvschema.Vulnerability{
 					{
-						ID: "testId",
+						Id: "testId",
 					},
 				},
 			},
@@ -270,12 +274,12 @@ func Test_createAttestation(t *testing.T) {
 			name: "with severity and score",
 			args: args{
 				purl: "",
-				vulns: []osv_models.Vulnerability{
+				vulns: []*osvschema.Vulnerability{
 					{
-						ID: "CVE-2024-3094",
-						Severity: []osv_models.Severity{
+						Id: "CVE-2024-3094",
+						Severity: []*osvschema.Severity{
 							{
-								Type:  osv_models.SeverityCVSSV3,
+								Type:  osvschema.Severity_CVSS_V3,
 								Score: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
 							},
 						},
@@ -351,22 +355,23 @@ func TestOSVCertifierRateLimiter(t *testing.T) {
 
 	// Set up a mock OSV server
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		response := osv_scanner.BatchedResponse{
-			Results: []osv_scanner.MinimalResponse{
+		response := &api.BatchVulnerabilityList{
+			Results: []*api.VulnerabilityList{
 				{
-					Vulns: []osv_scanner.MinimalVulnerability{
+					Vulns: []*osvschema.Vulnerability{
 						{
-							ID: "TestID",
+							Id: "TestID",
 						},
 					},
 				},
 			},
 		}
-		err := json.NewEncoder(w).Encode(response)
+		payload, err := protojson.Marshal(response)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
+		_, _ = w.Write(payload)
 	}))
 	defer server.Close()
 
@@ -429,4 +434,262 @@ func TestOSVCertifier_RecordsErrorMetric(t *testing.T) {
 		# TYPE guac_osv_test_osv_query_errors counter
 		guac_osv_test_osv_query_errors 1
 	`)))
+}
+
+func withMockOSVBaseURL(t *testing.T, url string) {
+	t.Helper()
+	prev := osvBaseURL
+	osvBaseURL = url
+	t.Cleanup(func() {
+		osvBaseURL = prev
+	})
+}
+
+func parseAttestationsByPURL(t *testing.T, docs []*processor.Document) map[string]*attestation_vuln.VulnerabilityStatement {
+	t.Helper()
+	out := make(map[string]*attestation_vuln.VulnerabilityStatement, len(docs))
+	for _, doc := range docs {
+		var stmt attestation_vuln.VulnerabilityStatement
+		require.NoError(t, json.Unmarshal(doc.Blob, &stmt))
+		require.Len(t, stmt.Subject, 1)
+		out[stmt.Subject[0].Uri] = &stmt
+	}
+	return out
+}
+
+func vulnIDsFromStatement(stmt *attestation_vuln.VulnerabilityStatement) []string {
+	ids := make([]string, 0, len(stmt.Predicate.Scanner.Result))
+	for _, r := range stmt.Predicate.Scanner.Result {
+		ids = append(ids, r.Id)
+	}
+	return ids
+}
+
+func TestEvaluateOSVResponse_Pagination(t *testing.T) {
+	const (
+		purlMultiPage  = "pkg:deb/debian/curl@7.52.1-5%2Bdeb9u8?arch=amd64"
+		purlSingle     = "pkg:golang/example.com/single@v1.0.0"
+		purlEmptyFirst = "pkg:golang/example.com/delayed@v2.0.0"
+	)
+
+	var batchCalls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v1/querybatch" {
+			http.NotFound(w, r)
+			return
+		}
+		batchCalls.Add(1)
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		var req api.BatchQuery
+		if err := protojson.Unmarshal(body, &req); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+
+		resp := &api.BatchVulnerabilityList{
+			Results: make([]*api.VulnerabilityList, 0, len(req.GetQueries())),
+		}
+		for _, q := range req.GetQueries() {
+			purl := q.GetPackage().GetPurl()
+			token := q.GetPageToken()
+			switch {
+			case purl == purlMultiPage && token == "":
+				resp.Results = append(resp.Results, &api.VulnerabilityList{
+					Vulns:         []*osvschema.Vulnerability{{Id: "OSV-1"}, {Id: "OSV-2"}},
+					NextPageToken: "curl-page-2",
+				})
+			case purl == purlMultiPage && token == "curl-page-2":
+				resp.Results = append(resp.Results, &api.VulnerabilityList{
+					Vulns:         []*osvschema.Vulnerability{{Id: "OSV-3"}},
+					NextPageToken: "curl-page-3",
+				})
+			case purl == purlMultiPage && token == "curl-page-3":
+				resp.Results = append(resp.Results, &api.VulnerabilityList{
+					Vulns: []*osvschema.Vulnerability{{Id: "OSV-4"}},
+				})
+			case purl == purlSingle && token == "":
+				resp.Results = append(resp.Results, &api.VulnerabilityList{
+					Vulns: []*osvschema.Vulnerability{{Id: "OSV-SINGLE"}},
+				})
+			case purl == purlEmptyFirst && token == "":
+				resp.Results = append(resp.Results, &api.VulnerabilityList{
+					NextPageToken: "delayed-page-2",
+				})
+			case purl == purlEmptyFirst && token == "delayed-page-2":
+				resp.Results = append(resp.Results, &api.VulnerabilityList{
+					Vulns: []*osvschema.Vulnerability{{Id: "OSV-DELAYED-1"}, {Id: "OSV-DELAYED-2"}},
+				})
+			default:
+				http.Error(w, "unexpected query purl="+purl+" token="+token, http.StatusBadRequest)
+				return
+			}
+		}
+
+		payload, err := protojson.Marshal(resp)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(payload)
+	}))
+	defer server.Close()
+	withMockOSVBaseURL(t, server.URL)
+
+	purls := []string{purlMultiPage, purlSingle, purlEmptyFirst}
+	docs, err := EvaluateOSVResponse(context.Background(), server.Client(), purls, nil, false)
+	require.NoError(t, err)
+	require.Len(t, docs, 3)
+	assert.Equal(t, int32(3), batchCalls.Load(), "expected 3 batch requests across 3 pages")
+
+	byPURL := parseAttestationsByPURL(t, docs)
+	assert.Equal(t, []string{"OSV-1", "OSV-2", "OSV-3", "OSV-4"}, vulnIDsFromStatement(byPURL[purlMultiPage]))
+	assert.Equal(t, []string{"OSV-SINGLE"}, vulnIDsFromStatement(byPURL[purlSingle]))
+	assert.Equal(t, []string{"OSV-DELAYED-1", "OSV-DELAYED-2"}, vulnIDsFromStatement(byPURL[purlEmptyFirst]))
+}
+
+func TestEvaluateOSVResponse_PaginationWithMetadata(t *testing.T) {
+	const (
+		purlA = "pkg:deb/debian/curl@7.52.1-5%2Bdeb9u8?arch=amd64"
+		purlB = "pkg:deb/debian/curl@7.52.1-5%2Bdeb9u8?arch=arm64"
+	)
+
+	var hydrateCalls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.URL.Path == "/v1/querybatch":
+			body, err := io.ReadAll(r.Body)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			var req api.BatchQuery
+			if err := protojson.Unmarshal(body, &req); err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			resp := &api.BatchVulnerabilityList{
+				Results: make([]*api.VulnerabilityList, 0, len(req.GetQueries())),
+			}
+			for _, q := range req.GetQueries() {
+				if q.GetPageToken() == "" {
+					resp.Results = append(resp.Results, &api.VulnerabilityList{
+						Vulns:         []*osvschema.Vulnerability{{Id: "CVE-2024-0001"}},
+						NextPageToken: "next",
+					})
+				} else {
+					resp.Results = append(resp.Results, &api.VulnerabilityList{
+						Vulns: []*osvschema.Vulnerability{{Id: "CVE-2024-0002"}},
+					})
+				}
+			}
+			payload, err := protojson.Marshal(resp)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			_, _ = w.Write(payload)
+
+		case strings.HasPrefix(r.URL.Path, "/v1/vulns/"):
+			hydrateCalls.Add(1)
+			id := strings.TrimPrefix(r.URL.Path, "/v1/vulns/")
+			vuln := &osvschema.Vulnerability{
+				Id: id,
+				Severity: []*osvschema.Severity{
+					{
+						Type:  osvschema.Severity_CVSS_V3,
+						Score: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+					},
+				},
+			}
+			payload, err := protojson.Marshal(vuln)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			_, _ = w.Write(payload)
+
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+	withMockOSVBaseURL(t, server.URL)
+
+	docs, err := EvaluateOSVResponse(context.Background(), server.Client(), []string{purlA, purlB}, nil, true)
+	require.NoError(t, err)
+	require.Len(t, docs, 2)
+	// Two PURLs share the same 2 vulnerability IDs across 2 pages; each unique ID should be hydrated once.
+	assert.Equal(t, int32(2), hydrateCalls.Load())
+
+	byPURL := parseAttestationsByPURL(t, docs)
+	for _, purl := range []string{purlA, purlB} {
+		stmt := byPURL[purl]
+		require.NotNil(t, stmt)
+		assert.Equal(t, []string{"CVE-2024-0001", "CVE-2024-0002"}, vulnIDsFromStatement(stmt))
+		for _, res := range stmt.Predicate.Scanner.Result {
+			require.Len(t, res.Severity, 1)
+			assert.Equal(t, string(generated.VulnerabilityScoreTypeCvssv3), res.Severity[0].Method)
+			assert.Equal(t, "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", res.Severity[0].Score)
+		}
+	}
+}
+
+func TestEvaluateOSVResponse_PaginationError(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		var req api.BatchQuery
+		if err := protojson.Unmarshal(body, &req); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		if req.GetQueries()[0].GetPageToken() != "" {
+			http.Error(w, "invalid page token", http.StatusBadRequest)
+			return
+		}
+		resp := &api.BatchVulnerabilityList{
+			Results: []*api.VulnerabilityList{
+				{
+					Vulns:         []*osvschema.Vulnerability{{Id: "OSV-PARTIAL"}},
+					NextPageToken: "broken-token",
+				},
+			},
+		}
+		payload, err := protojson.Marshal(resp)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		_, _ = w.Write(payload)
+	}))
+	defer server.Close()
+	withMockOSVBaseURL(t, server.URL)
+
+	docs, err := EvaluateOSVResponse(context.Background(), server.Client(), []string{"pkg:golang/example.com/foo@v1.0.0"}, nil, false)
+	require.Error(t, err)
+	assert.Nil(t, docs)
+	assert.Contains(t, err.Error(), "osv.dev batched request failed")
+}
+
+func TestEvaluateOSVResponse_SkipsGuacPurls(t *testing.T) {
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		http.Error(w, "should not be called", http.StatusInternalServerError)
+	}))
+	defer server.Close()
+	withMockOSVBaseURL(t, server.URL)
+
+	docs, err := EvaluateOSVResponse(context.Background(), server.Client(), []string{"pkg:guac/pkg/example@1.0.0"}, nil, false)
+	require.NoError(t, err)
+	assert.Empty(t, docs)
+	assert.Equal(t, int32(0), calls.Load())
 }
