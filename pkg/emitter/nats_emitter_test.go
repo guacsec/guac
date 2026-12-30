@@ -19,6 +19,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"go/ast"
+	"reflect"
 	"testing"
 
 	jsoniter "github.com/json-iterator/go"
@@ -194,4 +196,17 @@ func testSubscribe(ctx context.Context, transportFunc func(processor.DocumentTre
 		return fmt.Errorf("failed to close subscriber with error: %w", err)
 	}
 	return nil
+}
+
+// TestNewJetStreamReturnsExportedType makes sure callers outside this package can name the
+// type returned by the exported constructor (for example to store it in a struct or pass it
+// to a function).
+func TestNewJetStreamReturnsExportedType(t *testing.T) {
+	ret := reflect.TypeOf(NewJetStream).Out(0)
+	if ret.Kind() == reflect.Ptr {
+		ret = ret.Elem()
+	}
+	if !ast.IsExported(ret.Name()) {
+		t.Errorf("NewJetStream returns the unexported type %q; exported functions should return exported types", ret.Name())
+	}
 }
